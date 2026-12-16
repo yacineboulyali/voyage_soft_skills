@@ -1,0 +1,88 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'">
+<title>رحلة الكفاءات · Voyage</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:840px;padding:24px 16px;background:#faf6ec;color:#123e40;font:17px/1.65 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{margin-bottom:24px}h1{font-size:clamp(21px,4vw,32px);margin:0}h2{font-size:23px;line-height:1.55}button,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #ddd9ca;border-radius:14px;padding:10px 16px;cursor:pointer}button:hover,button:focus-visible{border-color:#007869;box-shadow:0 3px 0 #00786933}.active,.next{background:#09665f;color:white;border-color:transparent}nav button{flex:auto}article{margin:20px 0;background:white;border-radius:24px;padding:clamp(18px,4vw,34px);box-shadow:0 6px 24px #5637110a}.hero{background:radial-gradient(circle at 95% 150%,#e2a752 0 18%,transparent 18.3%),linear-gradient(130deg,#103e40,#137e73);color:white;padding:24px;border-radius:23px;margin:20px 0}.hero h2{margin:0;font-size:32px}.wide,textarea{display:block;width:100%;text-align:start;margin:11px 0;padding:16px}.wide{font-weight:600}small{font-size:14px;opacity:.82}b{color:#99601a}progress{width:100%;accent-color:#008577}p{white-space:pre-line}.note{background:#f6f2e7;border-radius:14px;padding:16px}select{max-width:100%}button:disabled{cursor:default}footer{text-align:center;font-size:14px}
+</style>
+<header><h1></h1><button id="lang"></button></header><main>…</main><footer></footer>
+<script>
+/*engine*/
+</script><script>
+const bytes=Uint8Array.from(atob(/*data*/),c=>c.charCodeAt(0));
+const main=document.querySelector('main'),lang=document.querySelector('#lang');
+let db,ar=true,city=0,questions=[],index=0,score=0,graded=0,mission,historyMap={},persistent=true;
+try{historyMap=JSON.parse(localStorage.getItem('voyage303')||'{}')}catch{persistent=false}
+const t=(a,b)=>ar?a:b;
+const field=(x,k)=>x?.[k+'_'+t('ar','fr')]||x?.[k+'_fr']||x?.[k]||'';
+function el(tag,text='',cls='',parent=main){
+ const n=document.createElement(tag);n.textContent=text;n.className=cls;parent.append(n);return n
+}
+function btn(text,action,cls='',parent){const b=el('button',text,cls,parent);b.onclick=action;return b}
+function query(table,where='',params=[]){
+ return db.exec('SELECT content FROM '+table+' '+where+' ORDER BY sort_order',params)[0].values.map(([s])=>JSON.parse(s))
+}
+function reset(){
+ main.replaceChildren();scrollTo(0,0);document.documentElement.dir=t('rtl','ltr');document.documentElement.lang=t('ar','fr');
+ document.querySelector('h1').textContent=t('رحلة الكفاءات','Le Voyage des Compétences');
+ lang.textContent=t('Français','العربية');
+ document.querySelector('footer').textContent=t('٦ مدن · ٣٠ مهمة · ٣٠٣ أسئلة · دون اتصال','6 villes · 30 missions · 303 questions · Hors ligne');
+}
+function home(){
+ reset();lang.hidden=false;const cities=query('challenges'),c=cities[city],nav=el('nav');
+ cities.forEach((v,i)=>btn(field(v,'name'),()=>{city=i;home()},city===i?'active':'',nav));
+ const hero=el('div','','hero');el('small',t('المحطة ','Étape ')+(city+1)+' / 6','',hero);el('h2',field(c,'name'),'',hero);el('span',field(c,'headline'),'',hero);
+ if(ar)el('small','تظهر الأسئلة بالفرنسية عند غياب النص العربي.');
+ query('missions','WHERE challenge_id=?',[c.id]).forEach((m,i)=>{
+ const count=db.exec('SELECT count(*) FROM questions WHERE mission_id=?',[m.id])[0].values[0][0];
+ const b=btn('',()=>{mission=m;questions=query('questions','WHERE mission_id=?',[m.id]);score=graded=index=0;play()},'wide');
+ el('b','0'+(i+1)+'  ·  ','',b);el('span',field(m,'title'),'',b).dir='auto';
+ el('small','  ·  '+count+t(' سؤال',' questions')+(historyMap[m.id]?'   ✓ '+historyMap[m.id]:''),'',b)
+ });
+ if(!persistent)el('p',t('الحفظ غير متاح','Sauvegarde indisponible'))
+}
+lang.onclick=()=>{ar=!ar;home()};
+function play(){
+ reset();lang.hidden=true;btn(t('المدن','Villes'),home);const box=el('article');
+ el('small',field(mission,'title')+' · '+(index+1)+' / '+questions.length,'',box);
+ const bar=el('progress','','',box);bar.max=questions.length;bar.value=index+1;
+ const q=questions[index],o=q.options||{},area=el('div','','',box);
+ el('h2',field(q,'question'),'',area).dir='auto';
+ const controls=el('div','','',area);
+ function reveal(pass,answer=''){
+  controls.querySelectorAll('button,textarea,select').forEach(n=>n.disabled=true);
+  if(pass!==null){graded++;if(pass)score++}
+  el('h3',pass===null?t('مراجعة ذاتية','Autoévaluation'):pass?t('إجابة صحيحة ✓','Bonne réponse ✓'):t('إجابة غير صحيحة','Réponse incorrecte'),'',box);
+  if(answer)el('p',answer,'',box).dir='auto';
+  el('p',q.explanation[t('ar','fr')]||q.explanation.fr,'note',box).dir='auto';
+  btn(index+1===questions.length?t('النتيجة','Résultat'):t('التالي','Suivant'),()=>++index===questions.length?end():play(),'next',box).scrollIntoView({block:'nearest'})
+ }
+ const label=x=>field(x,'label')||field(x,'text')||(typeof x==='string'?x:'');
+ function choice(list,key,done){
+  if(!Array.isArray(list)||!key||!list.every(label)||list.filter(x=>x.id===key).length!==1)return false;
+  list.forEach(x=>btn(label(x),()=>done(x.id===key,label(list.find(y=>y.id===key))),'wide',controls).dir='auto');return true
+ }
+ if(o.steps?.length&&o.steps.every(s=>s.correct&&s.responses?.some(x=>x.id===s.correct)&&s.responses.every(label))){
+  let step=0,passed=true,answers=[];
+  function show(){const s=o.steps[step];controls.replaceChildren();el('p',field(s,'question'),'',controls).dir='auto';
+   choice(s.responses,s.correct,(ok,ans)=>{passed=passed&&ok;answers.push(ans);if(++step<o.steps.length)show();else reveal(passed,answers.join(' · '))})}
+  show();return
+ }
+ if(o.pairs?.length&&o.pairs.every(x=>field(x,'left')&&field(x,'right'))){
+  const rights=o.pairs.map(x=>field(x,'right'));
+  const picks=o.pairs.map(x=>{const r=el('p','','row',controls);el('span',field(x,'left'),'',r);const s=el('select','','',r);el('option','—','',s);[...new Set(rights)].sort().forEach(v=>el('option',v,'',s));return s});
+  btn(t('تحقق','Vérifier'),()=>reveal(picks.every((s,i)=>s.value===rights[i]),o.pairs.map((x,i)=>field(x,'left')+' — '+rights[i]).join('\n')),'next',controls);return
+ }
+ const list=['vrai','faux'].includes(q.correct_answer)?[{id:'vrai',label:t('صحيح','Vrai')},{id:'faux',label:t('خطأ','Faux')}]:o;
+ if(choice(list,q.correct_answer,reveal))return;
+ const words=(Array.isArray(o)?o:o.bank||o.order||[]);if(Array.isArray(words))el('p',words.map(label).filter(Boolean).sort().join(' · '),'',controls).dir='auto';
+ el('textarea','','',controls).placeholder=t('اكتب إجابتك ثم قارنها بالشرح','Votre réponse avant de lire la correction');
+ btn(t('عرض الشرح','Voir la correction'),()=>reveal(null,q.correct_answer),'next',controls)
+}
+function end(){
+ reset();const result=score+' / '+graded;
+ try{historyMap[mission.id]=graded?result:'✓';localStorage.setItem('voyage303',JSON.stringify(historyMap))}catch{persistent=false}
+ el('h2',field(mission,'title'));el('p',t('التصحيح التلقائي ','Correction automatique ')+result+' · '+t('مراجعة ذاتية ','Autoévaluation ')+(questions.length-graded),'note');
+ btn(t('العودة للمهمات','Retour aux missions'),home,'next')
+}
+initSqlJs().then(SQL=>{db=new SQL.Database(bytes);home()}).catch(e=>main.textContent=e.message)
+</script></html>

@@ -1,0 +1,3 @@
+const {generateSW}=require('workbox-build');
+const dir='build/voyage-mobile';
+generateSW({globDirectory:dir,globPatterns:['index.html','favicon.png','manifest.webmanifest','assets/**/*.{css,js,gif,mp4,png,jpg}','situation/**/*','audio/**/*'],maximumFileSizeToCacheInBytes:32000000,swDest:dir+'/sw.js',skipWaiting:true,clientsClaim:true,cleanupOutdatedCaches:true,navigateFallback:'/index.html',inlineWorkboxRuntime:true}).then(({count,size,warnings})=>console.log(count,size,warnings))

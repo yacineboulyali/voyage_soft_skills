@@ -1,0 +1,379 @@
+[
+  {
+    "id": "550e8400-e29b-41d4-a716-446655442222",
+    "actor": 0,
+    "title": [
+      "Ministère",
+      "الوزارة"
+    ],
+    "line": [
+      "Deux dossiers urgents, un seul créneau. Le directeur veut une réponse avant midi.",
+      "ملفان عاجلان وموعد واحد. يريد المدير جوابا قبل الظهر."
+    ],
+    "key": "f1"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655443333",
+    "actor": 0,
+    "title": [
+      "Université Mohammed V",
+      "جامعة محمد الخامس"
+    ],
+    "line": [
+      "Deux étudiants rédigent la même partie et personne ne prépare la démonstration.",
+      "طالبان يكتبان الجزء نفسه ولا أحد يحضر العرض."
+    ],
+    "key": "f2"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655444444",
+    "actor": 0,
+    "title": [
+      "Espoir Maroc",
+      "جمعية أمل المغرب"
+    ],
+    "line": [
+      "Notre bénévole la plus sollicitée veut partir. Trois ateliers dépendent d’elle.",
+      "تفكر متطوعة في الانسحاب بسبب ضغط العمل. نعتمد عليها في ثلاث ورشات."
+    ],
+    "key": "f3"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655445555",
+    "actor": 0,
+    "title": [
+      "Wilaya de Rabat",
+      "ولاية الرباط"
+    ],
+    "line": [
+      "Deux communes demandent le même véhicule. Les chiffres reçus se contredisent.",
+      "تطلب جماعتان السيارة نفسها والأرقام التي وصلتنا متناقضة."
+    ],
+    "key": "f4"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738c01",
+    "actor": 1,
+    "title": [
+      "Talassemtane",
+      "تلاسمطان"
+    ],
+    "line": [
+      "Le brouillard monte. Deux marcheurs veulent continuer et les autres hésitent.",
+      "يشتد الضباب. يريد شخصان مواصلة السير والبقية مترددون."
+    ],
+    "key": "m5"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738c02",
+    "actor": 1,
+    "title": [
+      "Tissage du Rif",
+      "نسيج الريف"
+    ],
+    "line": [
+      "Une commande double vient d’arriver. Les débutantes n’ont pas encore de rôle.",
+      "تضاعف حجم الطلبية ولم نحدد بعد دور المتدربات."
+    ],
+    "key": "m6"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738c03",
+    "actor": 1,
+    "title": [
+      "Du souk au restaurant",
+      "من السوق إلى المطعم"
+    ],
+    "line": [
+      "Le fournisseur augmente son prix ce matin. Le restaurant ouvre dans deux heures.",
+      "رفع المورد السعر هذا الصباح ويفتح المطعم بعد ساعتين."
+    ],
+    "key": "m7"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738c04",
+    "actor": 1,
+    "title": [
+      "Herboristerie",
+      "محل الأعشاب"
+    ],
+    "line": [
+      "Une livraison est perdue. Après deux échecs, l’équipe veut abandonner.",
+      "ضاعت شحنة جديدة. بعد محاولتين فاشلتين يريد الفريق الاستسلام."
+    ],
+    "key": "m8"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738c05",
+    "actor": 1,
+    "title": [
+      "Festival du Rif",
+      "مهرجان الريف"
+    ],
+    "line": [
+      "La route est coupée. Les artistes sont bloqués et le public arrive.",
+      "الطريق مقطوع والفنانون عالقون والجمهور يصل الآن."
+    ],
+    "key": "m9"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-44665544f111",
+    "actor": 1,
+    "title": [
+      "Calligraphie",
+      "ورشة الخط"
+    ],
+    "line": [
+      "Les lettres sont belles, mais les pages ne vont pas ensemble. Le client arrive demain.",
+      "الحروف جميلة لكن الصفحات غير متناسقة. سيصل الزبون غدا."
+    ],
+    "key": "m10"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-44665544f222",
+    "actor": 1,
+    "title": [
+      "Tanneries Chouara",
+      "دباغة الشوارة"
+    ],
+    "line": [
+      "Depuis trois semaines, les erreurs augmentent en fin de journée. Les artisans sont épuisés.",
+      "منذ ثلاثة أسابيع تتزايد الأخطاء آخر النهار. الحرفيون مرهقون."
+    ],
+    "key": "m11"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-44665544f333",
+    "actor": 1,
+    "title": [
+      "Université de Fès",
+      "جامعة فاس"
+    ],
+    "line": [
+      "Tout le jury approuve le premier projet. Une étudiante hésite à parler.",
+      "وافقت اللجنة كلها على المشروع الأول. تتردد طالبة في الكلام."
+    ],
+    "key": "m12"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-44665544f444",
+    "actor": 1,
+    "title": [
+      "Bou Inania",
+      "البوعنانية"
+    ],
+    "line": [
+      "Le bois arrive en retard. Trois ateliers attendent de commencer la restauration.",
+      "تأخر وصول الخشب. تنتظر ثلاث ورشات بدء الترميم."
+    ],
+    "key": "m13"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-44665544f555",
+    "actor": 1,
+    "title": [
+      "Festival de Fès",
+      "مهرجان فاس"
+    ],
+    "line": [
+      "Les commerçants réclament une soirée de plus. Les voisins veulent du calme.",
+      "يريد التجار ليلة إضافية ويطالب السكان بالهدوء."
+    ],
+    "key": "m14"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738a01",
+    "actor": 0,
+    "title": [
+      "Startup du Guéliz",
+      "شركة ناشئة بكليز"
+    ],
+    "line": [
+      "Les inscriptions progressent, mais les clients ne reviennent pas. Notre budget est limité.",
+      "يرتفع عدد المسجلين لكن الزبائن لا يعودون. ميزانيتنا محدودة."
+    ],
+    "key": "f15"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738a02",
+    "actor": 0,
+    "title": [
+      "Riad de luxe",
+      "رياض فاخر"
+    ],
+    "line": [
+      "La réception et la cuisine ont compris deux horaires différents pour le même groupe.",
+      "فهم فريق الاستقبال وفريق المطبخ توقيتين مختلفين للمجموعة نفسها."
+    ],
+    "key": "f16"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738a03",
+    "actor": 0,
+    "title": [
+      "Souk Semmarine",
+      "سوق السمارين"
+    ],
+    "line": [
+      "Un acheteur propose une grosse commande à moitié prix. Il veut une réponse immédiate.",
+      "يقترح مشتر طلبية كبيرة بنصف السعر ويريد جوابا فوريا."
+    ],
+    "key": "f17"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738a04",
+    "actor": 0,
+    "title": [
+      "Palais Selman",
+      "قصر السلمان"
+    ],
+    "line": [
+      "La pluie menace la réception en plein air. Les invités arrivent ce soir.",
+      "تهدد الأمطار الحفل في الهواء الطلق. يصل الضيوف هذا المساء."
+    ],
+    "key": "f18"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738a05",
+    "actor": 0,
+    "title": [
+      "Palais des congrès",
+      "قصر المؤتمرات"
+    ],
+    "line": [
+      "Deux salles restent disponibles. La moins chère manque de cabines de traduction.",
+      "بقيت قاعتان. القاعة الأرخص لا تكفي للترجمة الفورية."
+    ],
+    "key": "f19"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738b01",
+    "actor": 2,
+    "title": [
+      "Base du désert",
+      "قاعدة الصحراء"
+    ],
+    "line": [
+      "Le réseau tombe pendant un exercice. Chaque équipe attend des consignes différentes.",
+      "انقطعت الشبكة أثناء تمرين. تنتظر كل فرقة تعليمات مختلفة."
+    ],
+    "key": "f20"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738b02",
+    "actor": 2,
+    "title": [
+      "Étoiles du Sahara",
+      "نجوم الصحراء"
+    ],
+    "line": [
+      "Seules trois membres prennent la parole. Plusieurs artisanes ne lisent pas les comptes rendus.",
+      "ثلاث عضوات فقط يشاركن في النقاش. لا تقرأ بعض الحرفيات المحاضر."
+    ],
+    "key": "f21"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738b03",
+    "actor": 2,
+    "title": [
+      "Dispensaire mobile",
+      "المستوصف المتنقل"
+    ],
+    "line": [
+      "Deux villages attendent la tournée. Le véhicule ne peut faire qu’un trajet aujourd’hui.",
+      "تنتظر قريتان الجولة. لا تستطيع السيارة القيام بأكثر من رحلة اليوم."
+    ],
+    "key": "f22"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738b04",
+    "actor": 2,
+    "title": [
+      "Noor Sahara",
+      "نور الصحراء"
+    ],
+    "line": [
+      "Le rendement des panneaux baisse. Le budget ne permet aucun nouvel achat.",
+      "تراجع إنتاج الألواح ولا تسمح الميزانية بشراء معدات جديدة."
+    ],
+    "key": "f23"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738b05",
+    "actor": 2,
+    "title": [
+      "Plan provincial",
+      "مخطط الإقليم"
+    ],
+    "line": [
+      "Le budget ne finance qu’un projet pilote. Les quartiers ont des priorités différentes.",
+      "تكفي الميزانية لمشروع تجريبي واحد. تختلف أولويات الأحياء."
+    ],
+    "key": "f24"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738d01",
+    "actor": 3,
+    "title": [
+      "Port de Dakhla",
+      "ميناء الداخلة"
+    ],
+    "line": [
+      "Le départ est suspendu. Quatre personnes parlent en même temps et les familles appellent.",
+      "توقف الإبحار. يتحدث أربعة أشخاص في وقت واحد وتتصل العائلات."
+    ],
+    "key": "m25"
+  },
+  {
+    "id": "98b50e2d-dc99-43ef-b387-052637738d02",
+    "actor": 3,
+    "title": [
+      "Lagune de Dakhla",
+      "خليج الداخلة"
+    ],
+    "line": [
+      "Les prises diminuent. Deux équipes proposent des explications opposées.",
+      "تراجعت كميات الصيد ويقدم فريقان تفسيرين متعارضين."
+    ],
+    "key": "m26"
+  },
+  {
+    "id": "eab76c75-3644-4e72-95b2-264520cdeef0",
+    "actor": 3,
+    "title": [
+      "Ferme d’algues",
+      "مزرعة الطحالب"
+    ],
+    "line": [
+      "Un client offre le double pour nos algues brutes. Notre atelier local risque de fermer.",
+      "يعرض الزبون ضعف الثمن مقابل الطحالب الخام وقد تغلق ورشتنا المحلية."
+    ],
+    "key": "m27"
+  },
+  {
+    "id": "f83e1989-e001-470a-bda4-722124c346f1",
+    "actor": 3,
+    "title": [
+      "Parc éolien",
+      "محطة الرياح"
+    ],
+    "line": [
+      "Des habitants signalent du bruit la nuit. La réunion publique commence dans dix minutes.",
+      "يشتكي السكان من الضجيج ليلا. يبدأ اللقاء بعد عشر دقائق."
+    ],
+    "key": "m28"
+  },
+  {
+    "id": "0f576c5b-6cba-4efc-a85d-ddc0aa307dc3",
+    "actor": 3,
+    "title": [
+      "Dakhla 2040",
+      "الداخلة ٢٠٤٠"
+    ],
+    "line": [
+      "Pêcheurs, chercheurs et jeunes entrepreneurs doivent présenter une vision commune demain.",
+      "على الصيادين والباحثين والمقاولين الشباب تقديم رؤية مشتركة غدا."
+    ],
+    "key": "m29"
+  }
+]

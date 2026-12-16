@@ -1,0 +1,29 @@
+Réserver la place au premier service qui répond|أحجز الموعد لأول مصلحة ترد|Vérifier seulement la signature du dossier retenu|أتحقق من توقيع الملف المختار فقط
+Désigner le meilleur rédacteur pour tout présenter|أكلف أفضل كاتب بتقديم كل شيء|Compter les diapositives préparées|أحصي الشرائح المعدة
+Reporter les trois ateliers sans consulter les bénévoles|أؤجل الورشات دون استشارة المتطوعين|Mesurer uniquement la présence du public|أقيس حضور الجمهور فقط
+Laisser la première commune fixer le trajet|أترك للجماعة الأولى تحديد المسار|Vérifier le départ sans confirmer la seconde demande|أتحقق من الانطلاق دون متابعة الطلب الثاني
+Laisser la majorité imposer le rythme|أترك للأغلبية فرض الإيقاع|Demander uniquement au premier marcheur de confirmer|أطلب التأكيد من أول مشارك فقط
+Affecter les débutantes aux finitions sans accompagnement|أسند اللمسات الأخيرة للمبتدئات دون مرافقة|Compter les pièces sans contrôler le tissage|أعد القطع دون فحص النسيج
+Commander pour la semaine sans vérifier les réserves|أطلب حاجات أسبوع دون فحص المخزون|Vérifier le prix mais pas la livraison|أراجع السعر دون وقت التسليم
+Répartir la perte sans discuter des causes|أقسم الخسارة دون بحث الأسباب|Mesurer uniquement les nouvelles commandes|أحصي الطلبيات الجديدة فقط
+Annoncer une nouvelle heure sans joindre les artistes|أعلن ساعة جديدة دون الاتصال بالفنانين|Prévenir la scène mais pas le public|أبلغ المنصة دون الجمهور
+Laisser chaque calligraphe choisir ses marges|أترك لكل خطاط اختيار هوامشه|Examiner uniquement la première page|أفحص الصفحة الأولى فقط
+Demander au plus rapide de fixer le rythme|أطلب من الأسرع فرض الوتيرة|Suivre le volume produit sans les erreurs|أتابع حجم الإنتاج دون الأخطاء
+Demander un vote à main levée après le président|أطلب رفع الأيدي بعد إعلان رأي الرئيس|Retenir uniquement le nombre de voix initial|أكتفي بعدد الأصوات الأولية
+Mobiliser toutes les équipes sur la livraison|أحشد كل الفرق لاستقبال الشحنة|Regarder uniquement le nombre de tâches terminées|أراجع عدد الأشغال المنجزة فقط
+Faire voter les organisateurs seuls|أحصر التصويت في المنظمين|Mesurer uniquement le chiffre d’affaires|أقيس رقم المعاملات فقط
+Refondre toutes les fonctions en même temps|أغير كل الوظائف دفعة واحدة|Mesurer les téléchargements le premier jour|أقيس تحميلات اليوم الأول
+Faire passer le message par un client|أطلب من زبون نقل التوقيت|Vérifier le planning de la cuisine uniquement|أراجع جدول المطبخ وحده
+Accorder la remise contre une promesse orale|أمنح التخفيض مقابل وعد شفهي|Comparer le chiffre d’affaires sans les coûts|أقارن المبيعات دون التكاليف
+Prévenir uniquement le responsable du buffet|أخبر مسؤول المأدبة فقط|Compter les chaises sans tester les accès|أعد الكراسي دون اختبار المداخل
+Laisser le prestataire choisir les pondérations|أترك للمورد تحديد الأوزان|Évaluer seulement le tarif de location|أراجع ثمن الكراء وحده
+Transmettre les consignes au groupe le plus proche|أنقل التعليمات للفريق الأقرب فقط|Compter les messages émis|أحصي الرسائل المرسلة
+Confier le vote aux seules lectrices|أحصر التصويت في القارئات|Vérifier le nombre de copies distribuées|أراجع عدد النسخ الموزعة
+Déléguer la priorité au conducteur seul|أترك تحديد الأولوية للسائق وحده|Confirmer le départ sans informer les villages|أؤكد الانطلاق دون إبلاغ القريتين
+Changer plusieurs paramètres à la fois|أغير عدة عوامل دفعة واحدة|Comparer un jour couvert à un jour dégagé|أقارن يوما غائما بيوم مشمس
+Confier le choix au quartier le plus peuplé|أترك القرار للحي الأكثر سكانا|Évaluer uniquement le budget dépensé|أقيس المصاريف وحدها
+Laisser chaque équipage annoncer son estimation|أترك لكل طاقم إعلان تقديره|Compter les appels sans vérifier le message|أحصي المكالمات دون التحقق من مضمونها
+Retenir uniquement les données du site le plus proche|أعتمد بيانات الموقع الأقرب فقط|Tester les hypothèses sur une seule sortie|أختبر الفرضيات برحلة واحدة
+Engager tout le stock avant de consulter l’atelier|ألتزم بكل المخزون قبل استشارة الورشة|Comparer les seules recettes de la première vente|أقارن عائد البيع الأول فقط
+Réserver les mesures aux seules heures de bureau|أحصر القياس في أوقات العمل|Présenter une moyenne annuelle sans horaires|أعرض متوسطا سنويا دون توقيت
+Demander au financeur de fixer seul les objectifs|أترك للممول تحديد الأهداف بمفرده|Compter les signatures sans calendrier|أحصي التوقيعات دون جدول زمني
