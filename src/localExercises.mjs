@@ -5,7 +5,7 @@ export function prepare(q, language, mapped) {
   const options = items => items.map((o,i)=>({
     id: String(o.id || i+1), text:label(o), label:String.fromCharCode(65+i), isError:!!o.is_error
   }));
-  const row = {...mapped, hint:q.hint?.[language] || q.hint?.fr,
+  const row = {...mapped, hint:undefined, feedbackPositive:undefined,feedbackNegative:undefined,
     explanation_fr:q.explanation?.fr, explanation_ar:q.explanation?.ar,
     fallback:ar && !q.question_ar};
   const reflection = () => ({...row, reflection:true});
@@ -49,16 +49,17 @@ export function prepare(q, language, mapped) {
     const presentation=q.presentation?.[language]||q.presentation?.fr||'';
     const template=presentation.replace(/_{3,}|\.{3,}/g,'[1]');
     row.content=[template.match(/\[\d+\]/g)?.length===parts.length?template:parts.map((_,i)=>'['+(i+1)+']').join(' ')];
-    row.options.reverse();
+    mix(row.options,q.id);
     return row;
   }
   row.options=options(raw?.errors||raw?.order||raw||[]);
+  if(raw?.errors)mix(row.options,q.id);
   if(!row.options.length || row.options.some(o=>!o.text))return reflection();
   if(q.type==='ranking'){
     const ids=parts.length?parts:raw.order?.map(o=>String(o.id));
     if(!ids || ids.length!==row.options.length || !row.options.every(o=>ids.includes(o.id)))return reflection();
     row.correctOptionId=ids.join(',');
-    row.options.reverse();
+    mix(row.options,q.id);
     return row;
   }
   if(q.type==='error_detection'){
@@ -79,4 +80,14 @@ export function sameSequence(actual,expected){
 
 export function sameSelection(actual,expected){
   return expected.length>0 && actual.length===expected.length && expected.every(id=>actual.includes(id));
+}
+
+// Keep a stable order during re-renders without exposing the key in reverse.
+function mix(values,id){
+  let seed=String(id).split('').reduce((v,c)=>Math.imul(v,31)+c.charCodeAt(0)|0,7);
+  for(let i=values.length-1;i>0;i--){
+    seed=Math.imul(seed,1664525)+1013904223|0;
+    const j=(seed>>>0)%(i+1);
+    [values[i],values[j]]=[values[j],values[i]];
+  }
 }

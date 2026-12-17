@@ -1,4 +1,5 @@
 // Merge the bilingual teaching edition by UUID without modifying the source database.
+const pedagogy=require('./pedagogy.json');
 const {questions,terms}=require('./learning.json');
 function localize(item){
  if(!item || typeof item!=='object')return item;
@@ -28,6 +29,13 @@ module.exports=function enrich(row){
  if(patch.type||patch.options){
    q.feedback_positive=q.feedback_negative=q.hint=null;
    q.feedback_positive_ar=q.feedback_positive_fr=q.feedback_negative_ar=q.feedback_negative_fr='';
+ }
+ const review=pedagogy[q.id];
+ if(review){
+   Object.assign(q,review);
+   // Earlier hints and feedback may refer to a superseded answer or another mission.
+   q.hint=null;
+   q.explanation=review.explanation||null;
  }
  return q;
 };

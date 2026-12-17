@@ -18,7 +18,6 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { TrendingUp, CheckCircle2, Loader2, X, Map as MapIcon, Info, PartyPopper, Compass, Trophy, User, Settings, LayoutGrid, Sparkles, MessageSquare, RotateCcw, SkipForward, Clapperboard, Check, Wind, Lightbulb, Volume2, VolumeX, Music, Bell, Play, Save } from 'lucide-react';
 import { type City, type Challenge, type MissionCompletionSummary, type MissionQuestionResult, type Mission, DEFAULT_AVATAR_URL } from '../types';
-import { RABAT_EXPLANATIONS, CHEFCHAOUEN_EXPLANATIONS, FES_EXPLANATIONS, MARRAKECH_EXPLANATIONS, LAAYOUNE_EXPLANATIONS, DAKHLA_EXPLANATIONS } from '../constants/explanations';
 import { cn } from '../lib/utils';
 import { useSupabaseQuestions } from '../hooks/useSupabase';
 import { useAudio } from '../hooks/useAudio';
@@ -202,7 +201,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
     ? {...base,options:stage.options,correctOptionId:stage.correct} : base;
 
   // Timer & Skip state
-  const DEFAULT_QUESTION_TIME = 110; // seconds (1 minute 50 seconds)
+  const DEFAULT_QUESTION_TIME = Math.max(110,(base?.steps?.length||0)*45,(base?.options?.length||0)*20);
   const timer = useTimer({
     initialSeconds: DEFAULT_QUESTION_TIME,
     enabled: !showFeedback && !loadingQuestions && !!challenge && !challenge.reflection,
@@ -256,7 +255,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
     setHistory([]);
     setTimerStartTime(Date.now());
     setIsTimerPaused(false);
-  }, [currentIdx]);
+  }, [currentIdx,base?.id]);
 
   useEffect(() => {
     return () => {
@@ -445,6 +444,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
     timeoutHandledRef.current = true;
     playSound('wrong');
     setShowFeedback(true);
+    setShowExplanationModal(false);
 
     const timeSpent = (Date.now() - timerStartTime) / 1000;
     const timedOutResult: MissionQuestionResult = {
@@ -463,9 +463,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
     currentQuestionResultRef.current = timedOutResult;
     setQuestionResults((prev) => [...prev, timedOutResult]);
 
-    autoNextTimeoutRef.current = setTimeout(() => {
-      handleNext();
-    }, 1500);
+    // Keep the correction available until the learner chooses to move on.
   };
   const canConfirm = () => {
     if (!challenge) return false;
@@ -482,7 +480,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
   };
 
   const isCorrect = () => {
-    if (!challenge) return false;
+    if (!challenge || currentQuestionResultRef.current?.isTimedOut) return false;
     const type = challenge.type;
     if (type === 'error-detection') {
       const errorIds = normalizedOptions.filter(o => o.isError).map(o => o.id);
@@ -547,73 +545,21 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
     };
   };
 
-  // Helper to get explanation from JSON or DB
   const getExplanation = () => {
-    if (!challenge) return null;
-
-    if (language === 'ar' && challenge.explanation_ar) {
-      return challenge.explanation_ar;
+    if (!challenge) return '';
+    const ar=language==='ar';
+    const t=(fr:string,arabic:string)=>ar?arabic:fr;
+    if(!showFeedback){
+      switch(challenge.type){
+        case 'matching':return t('Associe chaque indice à une cible. Une cible peut être réutilisée.','اربط كل دليل بالهدف المناسب. يمكنك استعمال الهدف أكثر من مرة.');
+        case 'ranking':return t('Cherche les prérequis. Quelle action doit être terminée avant la suivante ?','ابحث عن الشروط المسبقة. ما الذي يجب إنجازه قبل الخطوة الموالية؟');
+        case 'error-detection':return t('Examine chaque proposition. Certaines pratiques sont utiles, laisse-les de côté.','افحص كل اقتراح. بعض الممارسات مفيدة فلا تخترها.');
+        case 'fill-in-blanks':return t('Lis chaque indice puis complète les cases dans l’ordre du texte.','اقرأ كل قرينة ثم أكمل الفراغات حسب تسلسل النص.');
+        case 'scenario-cascade':return t('À chaque étape, identifie ce qui vient de changer et qui doit être consulté.','في كل مرحلة حدّد ما تغيّر ومن ينبغي استشارته.');
+        default:return t('Quel fait du scénario justifie ton choix ? Écarte les suppositions sans preuve.','ما الواقعة التي تبرر اختيارك؟ استبعد الافتراضات غير المدعومة.');
+      }
     }
-
-    let cityData: any = null;
-    let missionCode = "";
-    const title = mission.title_fr?.toUpperCase() || "";
-
-    const cityId = city.id.toLowerCase();
-    if (cityId === 'rabat') {
-      cityData = RABAT_EXPLANATIONS["Rabat"];
-      if (title.includes("HÔPITAL") || title.includes("IBN SINA")) missionCode = "R1";
-      else if (title.includes("MINISTÈRE")) missionCode = "R2";
-      else if (title.includes("UNIVERSITÉ")) missionCode = "R3";
-      else if (title.includes("ONG ESPOIR") || title.includes("ENTREPRENEURIAT")) missionCode = "R4";
-      else if (title.includes("WILAYA") || title.includes("DÉFI FINAL")) missionCode = "R5";
-    } else if (cityId === 'chefchaouen') {
-      cityData = CHEFCHAOUEN_EXPLANATIONS["Chefchaouen"];
-      if (title.includes("TALASSEMTANE") || title.includes("RANDONNÉE")) missionCode = "C1";
-      else if (title.includes("COOPÉRATIVE") || title.includes("TISSEUSE")) missionCode = "C2";
-      else if (title.includes("SOUK") || title.includes("RESTAURANT")) missionCode = "C3";
-      else if (title.includes("HERBORISTERIE") || title.includes("RÉSILIENCE")) missionCode = "C4";
-      else if (title.includes("FESTIVAL") || title.includes("DÉFI FINAL")) missionCode = "C5";
-    } else if (cityId === 'fès' || cityId === 'fes') {
-      cityData = FES_EXPLANATIONS["Fès"];
-      if (title.includes("CALLIGRAPHIE") || title.includes("ATELIER")) missionCode = "F1";
-      else if (title.includes("TANNERIES") || title.includes("CHOUARA")) missionCode = "F2";
-      else if (title.includes("UNIVERSITÉ")) missionCode = "F3";
-      else if (title.includes("BOU INANIA") || title.includes("RESTAURATION")) missionCode = "F4";
-      else if (title.includes("FESTIVAL") || title.includes("DÉFI FINAL")) missionCode = "F5";
-    } else if (cityId === 'marrakech') {
-      cityData = MARRAKECH_EXPLANATIONS["Marrakech"];
-      if (title.includes("STARTUP") || title.includes("TECH")) missionCode = "M1";
-      else if (title.includes("RIAD") || title.includes("LUXE")) missionCode = "M2";
-      else if (title.includes("SOUK") || title.includes("SEMMARINE")) missionCode = "M3";
-      else if (title.includes("ÉVÉNEMENTIEL") || title.includes("PRESSION")) missionCode = "M4";
-      else if (title.includes("SOMMET") || title.includes("DÉFI FINAL")) missionCode = "M5";
-    } else if (cityId === 'laâyoune' || cityId === 'laayoune') {
-      cityData = LAAYOUNE_EXPLANATIONS["Laâyoune"];
-      if (title.includes("BASE") || title.includes("DÉSERT")) missionCode = "L1";
-      else if (title.includes("COOPÉRATIVE") || title.includes("FEMMES")) missionCode = "L2";
-      else if (title.includes("MÉDECIN")) missionCode = "L3";
-      else if (title.includes("FERME") || title.includes("SOLAIRE")) missionCode = "L4";
-      else if (title.includes("PLAN") || title.includes("DÉVELOPPEMENT") || title.includes("DÉFI FINAL")) missionCode = "L5";
-    } else if (cityId === 'dakhla') {
-      cityData = DAKHLA_EXPLANATIONS["Dakhla"];
-      if (title.includes("PORT") || title.includes("PÊCHE")) missionCode = "D1";
-      else if (title.includes("STATION") || title.includes("BIOLOGIE")) missionCode = "D2";
-      else if (title.includes("FERME D'ALGUES") || title.includes("CIRCULAIRE")) missionCode = "D3";
-      else if (title.includes("PARC ÉOLIEN") || title.includes("ÉNERGIE")) missionCode = "D4";
-      else if (title.includes("PALAIS") || title.includes("CONGRÈS") || title.includes("MAÎTRISE ABSOLUE")) missionCode = "D5";
-    }
-
-    if (cityData && missionCode && cityData[missionCode]) {
-      const exerciseKey = String(currentIdx + 1);
-      const explanationAr = cityData[missionCode].exercices?.[exerciseKey]?.explication_ar;
-      if (language === 'ar' && explanationAr) return explanationAr;
-      const explanation = cityData[missionCode].exercices?.[exerciseKey]?.explication;
-      if (explanation) return explanation;
-    }
-
-    // Fallback to database value
-    return challenge.explanation_fr || challenge.hint || "Pense aux principes de soft skills vus précédemment.";
+    return (ar?challenge.explanation_ar:challenge.explanation_fr)||'';
   };
 
   const buildQuestionResult = (): MissionQuestionResult | null => {
@@ -1543,7 +1489,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
           <motion.footer
             initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
             className={cn(
-              "fixed bottom-0 left-0 w-full z-50 p-2 pb-6 pt-8 flex flex-col items-center gap-6 shadow-[0_-20px_50px_rgba(0,0,0,0.1)]",
+              "fixed bottom-0 left-0 w-full z-50 max-h-[78dvh] overflow-y-auto p-2 pb-6 pt-8 flex flex-col items-center gap-6 shadow-[0_-20px_50px_rgba(0,0,0,0.1)]",
               isCorrect() ? "bg-voyage-sand border-t-4 border-voyage-accent" : "bg-[#FFF1EE] border-t-4 border-voyage-terracotta"
             )}
           >
@@ -1556,10 +1502,11 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
                   {isCorrect() ? (language === 'ar' ? 'ممتاز !' : 'Excellent !') : (language === 'ar' ? 'ليس تماماً...' : 'Pas tout à fait...')}
                 </h3>
                 <p className={cn("font-bold leading-relaxed", isCorrect() ? "text-voyage-primary/80" : "text-voyage-terracotta/80")}>
-                  {isCorrect()
-                    ? (challenge.feedbackPositive || (language === 'ar' ? "إجابة صحيحة! +١٠ نقطة خبرة" : "C'est la bonne réponse ! +10 XP"))
-                    : (challenge.feedbackNegative || (language === 'ar' ? "حاول مرة أخرى!" : "Retente ta chance !"))}
+                  {currentQuestionResultRef.current?.isTimedOut
+                    ? (language==='ar'?'انتهى الوقت. راجع الإجابة قبل المتابعة.':'Temps écoulé. Relis la réponse avant de continuer.')
+                    : (language==='ar'?'الإجابة المرجعية للموقف':'Réponse de référence pour cette situation')}
                 </p>
+                <p data-solution className="whitespace-pre-line break-words text-sm mt-2">{buildQuestionResult()?.correctAnswer}</p>
                 {getExplanation() && (
                   <div className={cn("mt-2 p-3 rounded-xl text-sm italic font-medium", isCorrect() ? "bg-voyage-primary/5 text-voyage-primary/70" : "bg-voyage-terracotta/5 text-voyage-terracotta/70")}>
                     {(getExplanation() || '')
@@ -1581,7 +1528,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
                   <div className="bg-white/40 backdrop-blur-sm px-4 py-2 rounded-2xl inline-flex items-center gap-2 border border-white/40">
                     <PartyPopper size={18} className="text-voyage-primary" />
                     <span className="text-voyage-primary font-black text-sm uppercase tracking-tight">
-                      {language === 'ar' ? '+١٥ نقطة خبرة' : '+15 XP'}
+                      { '+' + (challenge.xp_reward ?? 20) + (language === 'ar' ? ' نقطة خبرة' : ' XP') }
                     </span>
                   </div>
                 )}
@@ -1636,7 +1583,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
                 disabled={!canConfirm()} whileTap={{ scale: 0.95 }} data-check onClick={handleConfirm}
                 className={cn("grow text-xl py-5 font-black uppercase tracking-tight transition-all", canConfirm() ? "btn-voyage" : "bg-voyage-secondary/20 text-voyage-primary/30 border-voyage-secondary/10 cursor-not-allowed border-b-0")}
               >
-                {language === 'ar' ? 'تحقق' : 'Vérifier'}
+                {stage?.correct && currentStepIdx+1<(base.steps?.length||0) ? (language==='ar'?'المرحلة التالية':'Étape suivante') : (language === 'ar' ? 'تحقق' : 'Vérifier')}
               </motion.button>
             </div>
           </footer>
@@ -1650,7 +1597,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-110 flex items-center justify-center p-6 bg-voyage-primary-dark/60 backdrop-blur-md"
+            className="fixed inset-0 z-110 overflow-y-auto flex items-center justify-center p-6 bg-voyage-primary-dark/60 backdrop-blur-md"
             onClick={() => setShowExplanationModal(false)}
           >
             <motion.div
@@ -1684,6 +1631,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
 
                 <div className="bg-voyage-sand/30 p-6 rounded-3xl border-2 border-dashed border-voyage-accent/20">
                   <div className={cn("text-lg text-duo-eel leading-relaxed italic", language === 'ar' ? 'text-right' : 'text-justify')}>
+                    {showFeedback && <p className="whitespace-pre-line">{buildQuestionResult()?.correctAnswer}</p>}
                     {(getExplanation() || '')
                       .split(/([.;؛])/)
                       .reduce((acc, val, i) => {
