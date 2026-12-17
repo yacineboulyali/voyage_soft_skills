@@ -49,7 +49,6 @@ export default defineConfig(({mode}) => {
           manualChunks: {
             'vendor-react': ['react', 'react-dom'],
             'vendor-motion': ['motion'],
-            'vendor-charts': ['recharts'],
             'vendor-utils': ['lucide-react', 'clsx', 'tailwind-merge'],
             'vendor-supabase': ['@supabase/supabase-js'],
           }

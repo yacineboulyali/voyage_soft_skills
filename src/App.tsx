@@ -94,7 +94,7 @@ export default function App() {
   const [showLoadingModal, setShowLoadingModal] = useState(false);
 
   // Priority groups for the resource cache
-  const priorityGroups = useMemo(() => getAssetsByPriority(dynamicAssets), [dynamicAssets]);
+  const priorityGroups = useMemo(() => localMode ? [] : getAssetsByPriority(dynamicAssets), [dynamicAssets]);
 
   // NEW: unified cache-aware preloader
   const cacheState = useResourceCache(priorityGroups);

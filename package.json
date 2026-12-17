@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev:local": "vite --config vite.media.ts --host 127.0.0.1 --port 3012 --strictPort",
-    "build:local": "vite build --config vite.media.ts --outDir build/voyage-fluide && node scenario-tools/cache-smooth.cjs",
+    "build:local": "vite build --config vite.media.ts --outDir build/voyage-fluide && npm ci --prefix scenario-tools/pack --no-audit --no-fund && node scenario-tools/pack/media.mjs && node scenario-tools/cache-smooth.cjs",
     "preview:local": "vite preview --outDir build/voyage-fluide --host 127.0.0.1 --port 3013 --strictPort",
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "node build.js",
