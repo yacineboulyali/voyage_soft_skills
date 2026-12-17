@@ -1,3 +1,4 @@
+import reflection from '../reflection.json';
 import Portrait from './Portrait';
 import FieldScene from './FieldScene';
 import briefs from '../briefs.json';
@@ -25,6 +26,7 @@ function Reception({onClose,onNext}:ComponentProps<typeof Intro>){
  const [step,move]=useState(0),[path,setPath]=useState<number[]>([]);
 
  const sound=useRef<HTMLAudioElement>(null),panel=useRef<HTMLDivElement>(null);
+ const promptAt=(i:number)=>reflection.a0[2*i+Number(ar)];
  const heard=path[0]===1,verified=path[1]===2,help=path[2]===0;
  const resolved=verified||help;
  const ids=['a0','v1',heard?'v2':'v3','a4',resolved?'v5':'v6','a7'] as const;
@@ -39,7 +41,7 @@ function Reception({onClose,onNext}:ComponentProps<typeof Intro>){
  [t('Je marque une pause et demande à un collègue de confirmer l’orientation pendant que je réponds.','أتوقف لحظة وأطلب من زميلي تأكيد الوجهة بينما أردّ على الهاتف.'),t('Je réponds au téléphone en continuant à lui parler.','أردّ على الهاتف وأواصل الحديث معه في الوقت نفسه.'),t('Je laisse la file et cherche seul le guichet.','أترك الصف وأبحث عن الشباك وحدي.')]];
  const effects=[
  [t('Son attente se prolonge sans explication.','طال انتظاره دون تفسير.'),t('Il se sent écouté et précise sa demande.','شعر بأنك أنصتَّ إليه فوضّح طلبه.'),t('Le geste seul renforce sa frustration.','زادت حيرته لأن الإشارة وحدها لم تكفِ.')],
- [t('La destination reste incertaine.','لم تتأكد بعد من الوجهة.'),t('Tu ne maîtrises pas le délai promis.','لا تتحكم في مدة الانتظار التي وعدت بها.'),t('Ton collègue confirme la destination.','أكّد زميلك الوجهة الصحيحة.')],
+ [t('La destination reste incertaine.','لم تتأكد بعد من الوجهة.'),t('Tu ne maîtrises pas le délai promis.','لا تتحكم في مدة الانتظار التي وعدت بها.'),t('Ton collègue confirme la destination et renseigne le visiteur.','أكّد زميلك الوجهة وأرشد المرتفق إليها.')],
  [t('Le relais évite de diviser ton attention.','تقاسم العمل مع زميلك يحافظ على تركيزك.'),t('Deux conversations en même temps augmentent le risque d’oubli.','محادثتان في الوقت نفسه تزيدان احتمال النسيان.'),t('Sans relais, la file reste sans accueil.','بقي الصف دون استقبال لأنك غادرت دون تنسيق.')]];
  const skills=[t('Écoute','الإنصات'),t('Vérification','التحقق'),t('Gestion du stress','تدبير الضغط')];
  const good=[heard,verified,help];
@@ -77,6 +79,7 @@ function Reception({onClose,onNext}:ComponentProps<typeof Intro>){
  {step===5&&<>
  <h2>{t('Gestes mobilisés','الممارسات التي وظفتها')} · {good.filter(Boolean).length}/3</h2>
  {path.map((v,i)=><aside key={i}><strong>{skills[i]}</strong> · {effects[i][v]} {!good[i]&&<div>{t('À essayer','جرّب')} — {choices[i][[1,2,0][i]]}</div>}</aside>)}
+ {path.map((_,i)=><p className="reflection" key={i}><strong>{skills[i]}</strong> · {promptAt(i)}</p>)}
  <textarea aria-label={t('Ma réflexion','تأملي')} placeholder={t('La prochaine fois, je…','في المرة المقبلة سأ…')}/>
  <button className="sit-next" onClick={onNext}>{t('Passer aux exercices','الانتقال إلى التمارين')}</button>
  <button className="sit-choice" onClick={()=>{setPath([]);go(0)}}>{t('Rejouer la scène','إعادة الموقف')}</button></>}
