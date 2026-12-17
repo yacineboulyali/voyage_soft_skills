@@ -36,15 +36,23 @@ export default function Portrait({pose,voice,clip}:Props){
  if(!epoch)epoch=now;
  const dt=Math.min(80,now-last),t=(now-epoch)/1000;last=now;
  const a=voice.current;
- const target=a&&!a.paused&&!a.ended?(samples.charCodeAt(Math.floor(a.currentTime*50))||0)/255:0;
- open+=(target-open)*(1-Math.exp(-dt/(target>open?38:72)));
+ const pos=(a?.currentTime??0)*50;
+ const i=Math.floor(pos), mix=pos-i;
+ const target=a&&!a.paused&&!a.ended?
+ ((samples.charCodeAt(i)||0)*(1-mix)+(samples.charCodeAt(i+1)||0)*mix)/255:0;
+ open+=(target-open)*(1-Math.exp(-dt/(target>open?30:62)));
  accent+=(open-accent)*(1-Math.exp(-dt/175));
- const blink=Math.max(0,1-Math.abs((t+1.9)%3.93-3.6)/.107);
+ const phase=(t+1.9)%(3.55+x%7*.12)-3.25;
+ const blink=Math.cos(Math.min(1,Math.abs(phase)/(phase < 0 ? .085 : .145))*Math.PI/2)**2;
  c.clearRect(0,0,el.width,el.height);
  c.save();
  if(!reduced.matches){
  const entry=Math.exp(-t*13);
- c.translate(0,entry*6+1.65*Math.sin(2.35*t)+accent*2.8*Math.sin(t*6));
+ const beat=(a?.currentTime??0)*5.1;
+ const tilt=.004*Math.sin(1.5*t)+.018*accent*Math.sin(beat);
+ c.translate(x+.75*Math.sin(t*1.2),el.height+entry*5+1.45*Math.sin(2.2*t)+accent*3*Math.sin(beat+.7));
+ c.rotate(tilt);
+ c.translate(-x,-el.height);
  }
  c.drawImage(art,0,0);
  if(!reduced.matches){
@@ -64,7 +72,7 @@ export default function Portrait({pose,voice,clip}:Props){
  c.save();c.clip();c.fillStyle='#d47060';c.beginPath();c.ellipse(0,h*.86+curve,9,4,0,0,Math.PI*2);c.fill();
  c.fillStyle='#fff5dc';c.fillRect(-width,-6,2*width,6+curve);c.restore()}
  c.stroke();c.restore();
- if(blink>0)for(const [cx,cy] of [[ex,ey],[rx,ry]]){
+ if(blink>.001)for(const [cx,cy] of [[ex,ey],[rx,ry]]){
  c.save();c.translate(cx,cy);
  const k=pose.startsWith('actor0')?10:11;
  c.beginPath();c.ellipse(0,0,k,12,0,0,Math.PI*2);c.clip();
@@ -85,9 +93,25 @@ export default function Portrait({pose,voice,clip}:Props){
  if(rgb[0]>155)tint='rgb('+rgb.join(',')+')';
  }
  restart()};
+ art.fetchPriority='high';
  art.src='/situation/'+pose+'.png';
+ const audio=voice.current;
+ const caption=audio?.nextElementSibling as HTMLElement|null;
+ const progress=()=>{
+   if(!caption||!audio)return;
+   const pct=audio.duration?audio.currentTime/audio.duration*100:0;
+   caption.style.background='linear-gradient(to '+(caption.closest('[dir=rtl]')?'left':'right')+', #e6af54, #e6af54) '+(caption.closest('[dir=rtl]')?'right':'left')+' bottom / '+pct+'% 2px no-repeat';
+ };
+ audio?.addEventListener('timeupdate',progress);
+ progress();
+ const signal=()=>window.dispatchEvent(new CustomEvent('dialogue',{detail:!!audio&&!audio.paused&&!audio.ended&&audio.readyState>=3&&audio.volume>0}));
+ const events=['playing','pause','waiting','ended','volumechange'];
+ events.forEach(e=>audio?.addEventListener(e,signal));
  reduced.addEventListener('change',restart);
- return ()=>{disposed=true;cancelAnimationFrame(frame);reduced.removeEventListener('change',restart)}
+ return ()=>{disposed=true;audio?.removeEventListener('timeupdate',progress);
+ events.forEach(e=>audio?.removeEventListener(e,signal));
+ window.dispatchEvent(new CustomEvent('dialogue',{detail:false}));
+ cancelAnimationFrame(frame);reduced.removeEventListener('change',restart)}
  },[pose,voice,clip]);
  return <canvas className="sit-portrait" ref={canvas} aria-hidden="true"/>;
 }

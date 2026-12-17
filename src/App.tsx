@@ -291,6 +291,12 @@ export default function App() {
 
   const { settings } = useAudio();
   
+  const [talking,setTalking]=useState(false);
+  useEffect(()=>{
+    const listen=(event:Event)=>setTalking((event as CustomEvent<boolean>).detail);
+    window.addEventListener('dialogue',listen);
+    return ()=>window.removeEventListener('dialogue',listen);
+  },[]);
   // Sync volume based on screen changes without restarting
   useEffect(() => {
     if (introAudioRef.current) {
@@ -298,17 +304,27 @@ export default function App() {
       const baseVolume = isIntroScreen ? 0.6 : 0.05;
       
       if (settings.musicEnabled) {
-        introAudioRef.current.volume = baseVolume * (settings.musicVolume / 100) * (settings.masterVolume / 100);
+        const music=introAudioRef.current;
+        const start=performance.now(), from=music.volume;
+        const to=baseVolume * settings.musicVolume * settings.masterVolume / 10000 * (talking ? .25 : 1);
+        let frame=0;
+        function fade(now:number){
+          const k=Math.max(0,Math.min(1,(now-start)/(talking?150:450)));
+          music.volume=from+(to-from)*k*k*(3-2*k);
+          if(k<1)frame=requestAnimationFrame(fade);
+        }
+        frame=requestAnimationFrame(fade);
         // Play if it was paused but should be playing
         if (introAudioRef.current.paused) {
           introAudioRef.current.play().catch(() => {});
         }
+        return ()=>cancelAnimationFrame(frame);
       } else {
         introAudioRef.current.volume = 0;
         introAudioRef.current.pause();
       }
     }
-  }, [currentScreen, settings.musicVolume, settings.musicEnabled]);
+  }, [currentScreen, settings.musicVolume, settings.musicEnabled, settings.masterVolume, talking]);
 
   /** Navigate to Challenge. */
   const goToChallenge = () => {
