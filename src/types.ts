@@ -132,9 +132,13 @@ export type Challenge = {
   illustration_url?: string;
   time_limit_sec?: number;
   soft_skills_impact?: any;
+  reflection?: boolean;
+  fallback?: boolean;
   steps?: {
+    correct?: string;
+    options?: {id:string; text:string}[];
     question: string;
-    responses: { id: string; text: string }[];
+    responses?: { id: string; text: string }[];
   }[];
 };
 

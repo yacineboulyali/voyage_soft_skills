@@ -18,7 +18,7 @@ const PANEAU_URL = '/assets/images/global/paneau.png';
 
 export default function CinematicIntroScreen({ city, mission, onNext, onClose }: CinematicIntroScreenProps) {
   const { language } = useSettings();
-  const { playSound } = useAudio();
+  const { playSound, settings } = useAudio();
   const theme = getCityTheme(city);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [audioObj, setAudioObj] = useState<HTMLAudioElement | null>(null);
@@ -26,7 +26,7 @@ export default function CinematicIntroScreen({ city, mission, onNext, onClose }:
   // Default GIF if none provided (checking multiple field names for robustness)
   // Priority: 1. Mission specific field from dashboard, 2. Resolve technical names, 3. City level fallback
   const rawGifUrl = mission.cinematic_gif_url || (mission as any).cinematic_gif || (mission as any).cinematic_character;
-  const cinematicGif = resolveAssetUrl(rawGifUrl, city.cinematicCharacter || (city as any).cinematic_character || "/assets/intro_caracter.gif");
+  const cinematicGif = resolveAssetUrl(rawGifUrl, city.cinematicCharacter || (city as any).cinematic_character || "/assets/intro_caracter.webp");
   const isAr = language === 'ar';
   const cinematicText = isAr ? (mission.cinematic_text_ar || mission.description_ar || mission.description_fr) : (mission.cinematic_text || mission.description_fr || "Préparez-vous pour une nouvelle aventure passionnante !");
 
@@ -39,26 +39,27 @@ export default function CinematicIntroScreen({ city, mission, onNext, onClose }:
     // Auto-play cinematic audio if provided
     if (mission.cinematic_audio_url) {
       const audio = new Audio(mission.cinematic_audio_url);
-      audio.play().then(() => setIsAudioPlaying(true)).catch(e => console.log("Audio autoplay blocked:", e));
+      audio.volume=settings.masterVolume*settings.voiceVolume/10000;
+      audio.onplaying=()=>setIsAudioPlaying(true);
+      audio.onpause=audio.onended=audio.onerror=()=>setIsAudioPlaying(false);
+      if(settings.voicesEnabled)audio.play().catch(()=>setIsAudioPlaying(false));
       setAudioObj(audio);
       return () => {
+        audio.onplaying=audio.onpause=audio.onended=audio.onerror=null;
         audio.pause();
         audio.src = "";
       };
     }
-  }, [mission.cinematic_audio_url]);
+  }, [mission.cinematic_audio_url,settings.voicesEnabled,settings.masterVolume,settings.voiceVolume]);
 
   const toggleAudio = () => {
     if (!audioObj) return;
     if (isAudioPlaying) {
       audioObj.pause();
     } else {
-      audioObj.play();
+      audioObj.play().catch(()=>setIsAudioPlaying(false));
     }
-    setIsAudioPlaying(!isAudioPlaying);
   };
-
-
 
   return (
     <div className="h-screen w-full bg-slate-50 text-slate-900 overflow-hidden flex flex-col relative font-sans">
@@ -96,6 +97,7 @@ export default function CinematicIntroScreen({ city, mission, onNext, onClose }:
             {mission.cinematic_audio_url ? (
               <button
                 onClick={toggleAudio}
+                aria-label={isAr ? (isAudioPlaying?'إيقاف مؤقت':'تشغيل الصوت') : (isAudioPlaying?'Pause':'Écouter')}
                 className="p-3 bg-white hover:bg-slate-50 rounded-2xl transition-all border border-slate-200 shadow-md text-slate-600 animate-pressable"
               >
                 {isAudioPlaying ? (
@@ -141,7 +143,7 @@ export default function CinematicIntroScreen({ city, mission, onNext, onClose }:
               referrerPolicy="no-referrer"
               onError={(e) => {
                 console.warn("Cinematic GIF load failed, using fallback");
-                e.currentTarget.src = "/assets/intro_caracter.gif";
+                e.currentTarget.src = "/assets/intro_caracter.webp";
               }}
             />
           </motion.div>

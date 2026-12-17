@@ -1,3 +1,4 @@
+import {sameSequence,sameSelection} from '../localExercises.mjs';
 import { useState, useEffect, useRef, useCallback, type FC, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -193,13 +194,17 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
   const [isSavingAudio, setIsSavingAudio] = useState(false);
   const { settings: audio, updateSettings: updateAudio, playSound: playEffect, playVoice, saveToCloud: saveAudioToCloud, openSettings } = useAudio();
 
-  const challenge = questions[currentIdx];
+  const base = questions[currentIdx];
+  const stage = base?.steps?.[currentStepIdx];
+  const [history, setHistory] = useState<string[]>([]);
+  const challenge = stage?.correct && stage.options
+    ? {...base,options:stage.options,correctOptionId:stage.correct} : base;
 
   // Timer & Skip state
   const DEFAULT_QUESTION_TIME = 110; // seconds (1 minute 50 seconds)
   const timer = useTimer({
     initialSeconds: DEFAULT_QUESTION_TIME,
-    enabled: !showFeedback,
+    enabled: !showFeedback && !loadingQuestions && !!challenge && !challenge.reflection,
     onTimeExpired: () => handleTimeExpired(),
   });
 
@@ -247,6 +252,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
     setStartTime(Date.now());
     setAttempts(0);
     setCurrentStepIdx(0);
+    setHistory([]);
     setTimerStartTime(Date.now());
     setIsTimerPaused(false);
   }, [currentIdx]);
@@ -376,6 +382,12 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
 
   const handleConfirm = () => {
     if (canConfirm()) {
+      if(stage?.correct && currentStepIdx+1 < (base.steps?.length || 0)){
+        setHistory(prev=>[...prev,selectedOptionId!]);
+        setSelectedOptionId(null);
+        setCurrentStepIdx(n=>n+1);
+        return;
+      }
       timeoutHandledRef.current = true;
       if (autoNextTimeoutRef.current) {
         clearTimeout(autoNextTimeoutRef.current);
@@ -460,7 +472,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
     if (['multiple-choice', 'true-false', 'scenario-decision', 'scenario-dialogue', 'scenario-cascade', 'short-answer', 'puzzle-riddle', 'time-attack'].includes(type)) return !!selectedOptionId;
     if (type === 'glitch') return selectedWordIdx !== null;
     if (type === 'ranking') return selectedRankIds.length === (challenge.options?.length || 0);
-    if (type === 'fill-in-blanks') return Object.keys(blanksValues).length > 0;
+    if (type === 'fill-in-blanks') return Object.keys(blanksValues).length === challenge.correctOptionId?.split(/[|,]/).length;
     if (type === 'matching') return Object.keys(matchingSelections).length === matchingOptions.length;
     if (type === 'team-roles') return Object.keys(teamRoleValues).length > 0;
     if (type === 'error-detection') return selectedMultiIds.length > 0;
@@ -473,26 +485,26 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
     const type = challenge.type;
     if (type === 'error-detection') {
       const errorIds = normalizedOptions.filter(o => o.isError).map(o => o.id);
-      if (errorIds.length === 0) return true; // No errors to find
-      return errorIds.every(id => selectedMultiIds.includes(id)) && selectedMultiIds.length === errorIds.length;
+      return sameSelection(selectedMultiIds,errorIds);
     }
     if (type === 'glitch') return selectedWordIdx === parseInt(challenge.correctOptionId || '0');
-    if (type === 'ranking') return selectedRankIds.join(',') === challenge.correctOptionId;
+    if (type === 'ranking') return sameSequence(selectedRankIds,challenge.correctOptionId?.split(',')||[]);
     if (type === 'fill-in-blanks') {
       const sorted = Object.keys(blanksValues)
         .sort((a, b) => Number(a) - Number(b))
         .map(k => blanksValues[k]);
       const correct = challenge.correctOptionId?.split(/[|,,]/).map(s => s.trim()) || [];
-      return sorted.join('|') === correct.join('|');
+      return sameSequence(sorted,correct);
     }
     if (type === 'matching') {
-      return matchingOptions.every((opt, idx) => matchingSelections[String(idx)] === opt.match);
+      return sameSequence(matchingOptions.map((_,i)=>matchingSelections[i]),matchingOptions.map(o=>o.match));
     }
     if (type === 'team-roles') return true;
     if (type === 'zellige') {
       return Object.values(matchingSelections).every(angle => parseInt(angle as string) % 360 === 0);
     }
-    return selectedOptionId === challenge.correctOptionId;
+    if(stage?.correct)return sameSequence([...history,selectedOptionId],base.steps!.map(s=>s.correct));
+    return sameSequence([selectedOptionId],[challenge.correctOptionId]);
   };
 
   const handleNext = useCallback(() => {
@@ -643,6 +655,13 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
       timeSpent,
     };
 
+    if(stage?.correct && base.steps){
+      const answers=[...history,selectedOptionId];
+      result.givenAnswer=base.steps.map((st,i)=>getOptionText(answers[i],st.options||[])).join(' → ');
+      result.correctAnswer=base.steps.map(st=>getOptionText(st.correct,st.options||[])).join(' → ');
+      return result;
+    }
+
     if (['multiple-choice', 'true-false', 'scenario-decision', 'scenario-dialogue', 'scenario-cascade', 'puzzle-riddle', 'time-attack', 'error-detection'].includes(challenge.type)) {
       if (challenge.type === 'error-detection') {
         const selectedTexts = selectedMultiIds.map(id => normalizedOptions.find(o => o.id === id)?.text).filter(Boolean);
@@ -729,6 +748,19 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
     );
   }
 
+  if(challenge?.reflection){
+    const ar=language==='ar';
+    return <section data-reflection={challenge.id} dir={ar?'rtl':'ltr'} className="h-full overflow-y-auto p-6 bg-voyage-sand text-duo-eel">
+      <p className="font-bold">{currentIdx+1}/{questions.length} · {ar?'تأمل دون تنقيط':'Réflexion non notée'}</p>
+      <h2 className="my-6 text-xl font-bold" dir="auto">{challenge.question}</h2>
+      {normalizedOptions.filter(o=>o.text).map((o,i)=><p dir="auto" key={i}>{o.text}</p>)}
+      <p className="my-5">{ar?'المعطيات غير كافية للتصحيح الآلي. يمكنك التفكير في الإجابة أو المتابعة.':'Données insuffisantes pour une correction automatique. Réfléchis à ta réponse ou continue.'}</p>
+      <textarea key={challenge.id} aria-label={ar?'تأملي':'Ma réflexion'} className="w-full rounded-xl p-4 bg-white" />
+      <button className="btn-voyage-accent w-full my-6" onClick={handleNext}>{ar?'متابعة':'Continuer'}</button>
+      <button onClick={onBack}>{translations[language].back}</button>
+    </section>
+  }
+
   // Handle case where challenge data might be incomplete
   if (challenge && (!challenge.options || (Array.isArray(challenge.options) && challenge.options.length === 0))) {
     const typeNoOptions = ['short-answer', 'puzzle-riddle', 'glitch', 'scenario-cascade', 'scenario-decision', 'scenario-dialogue', 'zellige', 'team-roles'];
@@ -743,7 +775,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
             <p className="text-duo-wolf font-bold">{language === 'ar' ? 'هذا التمرين ليس جاهزاً بعد. لا تقلق، يمكنك تخطيه !' : "Cet exercice n'est pas encore prêt. Ne t'inquiète pas, tu peux le passer !"}</p>
           </div>
           <button
-            onClick={() => setCurrentIdx(prev => prev + 1)}
+            onClick={handleSkip}
             className="btn-voyage-accent w-full max-w-xs"
           >
             {language === 'ar' ? 'تخطي هذا التمرين' : 'Passer cet exercice'}
@@ -766,7 +798,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
   const theme = getThemeConfig(challenge?.type || 'multiple-choice', language);
 
   return (
-    <div dir={language === 'ar' ? 'rtl' : 'ltr'} className={cn("h-full w-full flex flex-col relative overflow-hidden transition-colors duration-500", theme.bgClass)}>
+    <div data-exercise={challenge.id} data-stage={currentStepIdx} dir={language === 'ar' ? 'rtl' : 'ltr'} className={cn("h-full w-full flex flex-col relative overflow-hidden transition-colors duration-500", theme.bgClass)}>
       {/* Dynamic Background Pattern */}
       <div className="absolute inset-0 opacity-[0.02] pointer-events-none">
         {theme.pattern === 'grid' && (
@@ -908,6 +940,8 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
           )}
 
           <div className="space-y-4 text-center mb-10">
+            {challenge.fallback && <small>النص الأصلي بالفرنسية</small>}
+            {stage?.correct && <p dir="auto">{base.question} · {currentStepIdx+1}/{base.steps?.length}</p>}
             <h2 className="text-3xl font-semibold text-duo-eel leading-tight tracking-tight px-4">
               {challenge.type === 'scenario-cascade' && challenge.steps && challenge.steps[currentStepIdx]
                 ? challenge.steps[currentStepIdx].question
@@ -938,7 +972,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
 
                 return (
                   <button
-                    key={opt.id}
+                    key={opt.id} data-choice={opt.id}
                     disabled={showFeedback}
                     onClick={() => {
                       playSound('click');
@@ -1022,7 +1056,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
 
                   return (
                     <button
-                      key={opt.id}
+                      key={opt.id} data-choice={opt.id}
                       disabled={showFeedback}
                       onClick={() => {
                         playSound('click');
@@ -1075,10 +1109,11 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
               </div>
               <div className="flex flex-wrap gap-3 justify-center">
                 {normalizedOptions.map((opt) => {
-                  const isUsed = Object.values(blanksValues).includes(opt.text);
+                  const isUsed = Object.values(blanksValues).filter(v=>v===opt.text).length >=
+                  normalizedOptions.filter(o=>o.text===opt.text).length;
                   return (
                     <button
-                      key={opt.id}
+                      key={opt.id} data-choice={opt.id}
                       disabled={isUsed || showFeedback}
                       onClick={() => {
                         playSound('click');
@@ -1103,6 +1138,18 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
             </div>
           )}
 
+          {challenge.type === 'matching' && (
+            <details className="mb-3">
+              <summary>{language==='ar'?'الاختيار دون سحب':'Associer sans glisser'}</summary>
+              {matchingOptions.map((o,i)=><label key={i} className="block my-3">{o.text}
+                <select className="w-full bg-white p-2" disabled={showFeedback} value={matchingSelections[i]||''}
+                  onChange={e=>{const v=e.target.value;setMatchingSelections(prev=>({...prev,[i]:v}))}}>
+                  <option value="" disabled>—</option>
+                  {matchingTargets.map(t=><option key={t} value={t}>{t}</option>)}
+                </select>
+              </label>)}
+            </details>
+          )}
           {challenge.type === 'matching' && (
             <DndContext
               sensors={sensors}
@@ -1237,7 +1284,8 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
                           language === 'ar' ? 'text-right flex-row-reverse' : 'text-left'
                         )}
                       >
-                        <span className="font-bold text-duo-eel text-base">{opt.text}</span>
+                        <button type="button" data-rank={opt.id} disabled={showFeedback} className="font-bold text-duo-eel text-base"
+                          onClick={()=>setSelectedRankIds(prev=>prev.includes(opt.id)?prev:[...prev,opt.id])}>{opt.text}</button>
                       </DraggableCard>
                     ))}
                     {rankingOptions.filter((opt) => !selectedRankIds.includes(opt.id)).length === 0 && (
@@ -1363,7 +1411,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
 
                   return (
                     <button
-                      key={opt.id}
+                      key={opt.id} data-choice={opt.id}
                       disabled={showFeedback}
                       onClick={() => {
                         playSound('click');
@@ -1423,7 +1471,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
                 <div className="grid grid-cols-2 gap-4">
                   {normalizedOptions.map((opt) => (
                     <button
-                      key={opt.id}
+                      key={opt.id} data-choice={opt.id}
                       disabled={showFeedback}
                       onClick={() => {
                         playSound('click');
@@ -1540,7 +1588,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
               >
                 <Lightbulb size={24} />
               </motion.button>
-              <motion.button whileTap={{ scale: 0.95 }} onClick={handleNext} className={cn("grow text-xl py-5 font-black uppercase tracking-tight", isCorrect() ? "btn-voyage-primary" : "bg-voyage-terracotta text-white border-b-4 border-voyage-terracotta-dark rounded-2xl")}>
+              <motion.button whileTap={{ scale: 0.95 }} data-continue onClick={handleNext} className={cn("grow text-xl py-5 font-black uppercase tracking-tight", isCorrect() ? "btn-voyage-primary" : "bg-voyage-terracotta text-white border-b-4 border-voyage-terracotta-dark rounded-2xl")}>
                 {currentIdx === questions.length - 1
                   ? (language === 'ar' ? 'عرض النتيجة' : "VOIR LE RÉSULTAT")
                   : (language === 'ar' ? 'متابعة' : "CONTINUER")}
@@ -1577,7 +1625,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
                 <SkipForward size={24} />
               </button>
               <motion.button
-                disabled={!canConfirm()} whileTap={{ scale: 0.95 }} onClick={handleConfirm}
+                disabled={!canConfirm()} whileTap={{ scale: 0.95 }} data-check onClick={handleConfirm}
                 className={cn("grow text-xl py-5 font-black uppercase tracking-tight transition-all", canConfirm() ? "btn-voyage" : "bg-voyage-secondary/20 text-voyage-primary/30 border-voyage-secondary/10 cursor-not-allowed border-b-0")}
               >
                 {language === 'ar' ? 'تحقق' : 'Vérifier'}

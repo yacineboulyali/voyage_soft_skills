@@ -113,5 +113,5 @@ export default function Portrait({pose,voice,clip}:Props){
  window.dispatchEvent(new CustomEvent('dialogue',{detail:false}));
  cancelAnimationFrame(frame);reduced.removeEventListener('change',restart)}
  },[pose,voice,clip]);
- return <canvas className="sit-portrait" ref={canvas} aria-hidden="true"/>;
+ return <canvas data-pose={pose} className="sit-portrait" ref={canvas} aria-hidden="true"/>;
 }

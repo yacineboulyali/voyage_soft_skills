@@ -1,0 +1,120 @@
+const {chromium}=require(process.env.PW || 'playwright-core');
+const assert=require('node:assert/strict');
+const briefs=require('../src/briefs.json');
+const source=require('../offline/questions_clean.json');
+const {prepare}=require('../src/localExercises.mjs');
+async function exercises(p,lang,i){
+ const id=i?briefs[i-1].id:'550e8400-e29b-41d4-a716-446655441111';
+ const list=source.filter(q=>q.mission_id===id).sort((a,b)=>a.sort_order-b.sort_order).map(q=>{
+   const options=(q.options?.pairs||[]).map(o=>({text:(lang==='ar'&&o.left_ar)||o.left_fr,match:(lang==='ar'&&o.right_ar)||o.right_fr}));
+   return prepare({...q,type:q.question_type},lang,{id:q.id,type:q.question_type,correctOptionId:q.correct_answer,options});
+ });
+ assert(list.length);
+ await p.waitForSelector('[data-exercise],[data-reflection]');
+ return await p.evaluate(async ({list,lang})=>{
+   const tick=()=>new Promise(r=>setTimeout(r,10));
+   const get=s=>document.querySelector(s);
+   const wait=async s=>{for(let j=0;j<150;j++){if(get(s))return get(s);await tick()}throw Error('missing '+s)};
+   const click=async el=>{if(!el||el.disabled)throw Error('disabled '+el?.innerText);el.click();await tick()};
+   let count=0,ref=0;
+   for(const q of list){
+    if(q.reflection){await click(await wait('[data-reflection="'+q.id+'"] button'));ref++;continue}
+    await wait('[data-exercise="'+q.id+'"]');
+    const pick=async id=>click(get('[data-choice="'+id+'"]:not(:disabled)'));
+    if(q.steps){
+      for(const [j,st] of q.steps.entries()){
+       await wait('[data-stage="'+j+'"]');
+       await pick(st.correct);
+       if(j<q.steps.length-1)await click(get('[data-check]'));
+      }
+    }else if(q.type==='matching'){
+      const sels=[...document.querySelectorAll('[data-exercise] select')];
+      q.options.forEach((o,n)=>{sels[n].value=o.match;sels[n].dispatchEvent(new Event('change',{bubbles:true}))});await tick();
+    }else if(q.type==='ranking'){
+      for(const id of q.correctOptionId.split(','))await click(get('[data-rank="'+id+'"]'));
+    }else if(q.type==='error_detection'){
+      for(const o of q.options.filter(o=>o.isError))await pick(o.id);
+    }else if(q.type==='fill_blanks'){
+      for(const w of q.correctOptionId.split('|'))await pick(q.options.find(o=>o.text===w).id);
+    }else await pick(q.correctOptionId);
+    await click(get('[data-check]'));
+    const next=await wait('[data-continue]');
+    if(!/Excellent|ممتاز/i.test(next.closest('footer').innerText))throw Error('incorrect '+q.type+' '+q.id);
+    count++; await click(next);
+   }
+   for(let n=0;n<200&&get('[data-exercise],[data-reflection]');n++)await tick();
+   if(get('[data-exercise],[data-reflection]'))throw Error('stalled');
+   return [count,ref,document.body.innerText.includes('NaN')?'NaN':'completed'];
+ },{list,lang});
+}
+const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',args:['--autoplay-policy=no-user-gesture-required']});
+ try{
+ await Promise.all(['fr','ar'].map(async lang=>{
+ const p=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',hasTouch:true,isMobile:true});
+ p.setDefaultTimeout(12000);
+ const errors=[];p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
+ await p.addInitScript(l=>localStorage.setItem('voyage-language',l),lang);
+ await p.goto(site,{waitUntil:'domcontentloaded'});
+ const seen=new Set(),poses=new Set();let graded=0,review=0;
+ for(let i=0;i<30;i++){
+ if(i)await p.reload({waitUntil:'domcontentloaded'});
+ try{
+ await p.locator('h3').nth(Math.floor(i/5)).locator('../..').locator('div.group').first().evaluate(e=>e.click());
+ await p.locator('button:has(h4)').last().evaluate(e=>e.click());
+ await p.locator('button.group.relative.overflow-hidden').nth(i%5).evaluate(e=>e.click());
+ await p.getByText(/C.est parti|لنبدأ التحدي/i).first().evaluate(e=>e.click());
+ if(!i)await p.getByText(/Lancer la mission|ابدأ المهمة/i).first().evaluate(e=>e.click());
+ await p.waitForSelector('.sit-phone');
+ const results=await p.evaluate(async({i,lang,keys,intro,quick,previous})=>{
+ const get=s=>document.querySelector('.sit-phone '+s);
+ const tick=()=>new Promise(r=>setTimeout(r,0));
+ const seen=new Set(keys),poses=new Set(previous);
+ const check=(v,m)=>{if(!v)throw Error(m)};
+ const click=async s=>{get(s).click();await tick()};
+ check(get('audio').src.endsWith('/'+intro+'-'+lang+'.wav'),get('audio').src);
+ async function media(){
+ if(quick)return;const a=get('audio'),key=a.src.split('/').pop();
+ const pose=get('canvas').dataset.pose;
+ if(seen.has(key)&&poses.has(pose))return;
+ const c=get('canvas');
+ for(let j=0;j<300&&(!a.currentTime||c.width===300||!get('p[aria-live]').style.backgroundSize);j++)await new Promise(r=>setTimeout(r,40));
+ check(a.currentTime>0&&a.duration>0&&c.width>300,'media '+key);
+ const snapshot=c.toDataURL();
+ await new Promise(r=>setTimeout(r,180));
+ check(snapshot.length>10000&&snapshot!==c.toDataURL(),'static '+key);
+ seen.add(key);poses.add(pose);
+ }
+ for(let k=quick?26:0;k<27;k++){
+ await media();
+ if(!i)await click('.sit-next');
+ let sum=0,score=0;
+ for(let s=0;s<3;s++){
+ await media();
+ const options=[...document.querySelectorAll('.sit-choice')];
+ check(options.length===3&&options.every(e=>e.innerText.trim().length>2),'options '+k);
+ const n=Math.floor(k/3**s)%3;
+ const id=i?(n+(i-1)*2+s+sum)%3:n;
+ sum+=id;
+ score+=Number(id===(i?0:[1,2,0][s]));
+ options[n].click();await tick();
+ }
+ if(!i){await media();await click('.sit-next')}
+ await media();
+ check(get('h2').innerText.includes(score+'/3'),'score '+k);
+ check(document.querySelectorAll('.sit-phone aside').length===3,'feedback');
+ if(k!==26)await click('.sit-choice');
+ }
+ await click('.sit-next');
+ return [[...seen],[...poses]];
+ },{i,lang,previous:[...poses],quick:!!process.env.QUICK,keys:[...seen],intro:i?briefs[i-1].key:'a0'});
+ results[0].forEach(k=>seen.add(k));results[1].forEach(k=>poses.add(k));
+ await p.waitForSelector('.sit-phone',{state:'detached'});
+ const [a,b,state]=await exercises(p,lang,i);assert.equal(state,'completed');graded+=a;review+=b;console.log(lang,i+1,seen.size,poses.size,graded,review);
+ }catch(e){console.log('FAIL',lang,i,e.message.slice(0,180),(await p.locator('body').innerText()).slice(-200));throw e}
+ }
+ assert.deepEqual(errors,[]);assert.equal(graded+review,303);if(!process.env.QUICK){assert.equal(seen.size,47);assert.equal(poses.size,16)};
+ }));
+ }finally{await browser.close();process.exitCode=0}
+})().catch(e=>{console.error(e.message);process.exitCode=1})

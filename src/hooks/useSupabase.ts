@@ -1,3 +1,4 @@
+import {prepare} from '../localExercises.mjs';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -474,7 +475,7 @@ export function useSupabaseQuestions(missionId: string) {
             content = [processed];
           }
 
-          return {
+          const mapped = {
             id: q.id,
             type,
             xp_reward: q.xp_reward || 20,
@@ -497,6 +498,8 @@ export function useSupabaseQuestions(missionId: string) {
             illustration_url: q.illustration_url,
             time_limit_sec: q.time_limit_sec
           };
+          return !import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY
+            ? prepare(q,language,mapped) : mapped;
         });
         setQuestions(mappedQuestions);
       }
@@ -504,7 +507,7 @@ export function useSupabaseQuestions(missionId: string) {
     }
 
     if (missionId) fetchQuestions();
-  }, [missionId]);
+  }, [missionId, language]);
 
   return { questions, loading };
 }
