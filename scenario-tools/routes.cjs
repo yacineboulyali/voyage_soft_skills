@@ -1,7 +1,7 @@
 const {chromium}=require(process.env.PW || 'playwright-core');
 const assert=require('node:assert/strict');
 const briefs=require('../src/briefs.json');
-const source=require('../offline/questions_clean.json');
+const source=require('../offline/questions_clean.json').map(require('../offline/enrich.cjs'));
 const {prepare}=require('../src/localExercises.mjs');
 async function exercises(p,lang,i){
  const id=i?briefs[i-1].id:'550e8400-e29b-41d4-a716-446655441111';
@@ -18,7 +18,16 @@ async function exercises(p,lang,i){
    const click=async el=>{if(!el||el.disabled)throw Error('disabled '+el?.innerText);el.click();await tick()};
    let count=0,ref=0;
    for(const q of list){
-    if(q.reflection){await click(await wait('[data-reflection="'+q.id+'"] button'));ref++;continue}
+    if(q.reflection){
+     const section=await wait('[data-reflection="'+q.id+'"]');
+     const box=section.querySelector('textarea');
+     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(box,lang==='ar'?'مثال من المهمة':'Exemple de la mission');
+     box.dispatchEvent(new Event('input',{bubbles:true}));await tick();
+     await click(get('[data-review]'));
+     for(const el of section.querySelectorAll('input[type=checkbox]'))await click(el);
+     if(!section.innerText.includes('3/3'))throw Error('review '+q.id);
+     await click(get('[data-finish]'));ref++;continue
+    }
     await wait('[data-exercise="'+q.id+'"]');
     const pick=async id=>click(get('[data-choice="'+id+'"]:not(:disabled)'));
     if(q.steps){
@@ -53,10 +62,11 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  try{
  await Promise.all(['fr','ar'].map(async lang=>{
  const p=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',hasTouch:true,isMobile:true});
- p.setDefaultTimeout(12000);
+ p.setDefaultTimeout(30000);
  const errors=[];p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
  await p.addInitScript(l=>localStorage.setItem('voyage-language',l),lang);
  await p.goto(site,{waitUntil:'domcontentloaded'});
+ assert.equal(await p.locator('meta[name=voyage-release]').getAttribute('content'),'learning-6');
  const seen=new Set(),poses=new Set();let graded=0,review=0;
  const limit=Number(process.env.MISSIONS||30);
  for(let i=0;i<limit;i++){
@@ -118,7 +128,7 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  const [a,b,state]=await exercises(p,lang,i);assert.equal(state,'completed');graded+=a;review+=b;console.log(lang,i+1,seen.size,poses.size,graded,review);
  }catch(e){console.log('FAIL',lang,i,e.message.slice(0,180),(await p.locator('body').innerText()).slice(-200));throw e}
  }
- assert.deepEqual(errors,[]);if(limit<30)return;assert.equal(graded+review,303);if(!process.env.QUICK){assert.equal(seen.size,47);assert.equal(poses.size,16)};
+ assert.deepEqual(errors,[]);if(limit<30)return;assert.equal(graded,261);assert.equal(review,42);if(!process.env.QUICK){assert.equal(seen.size,47);assert.equal(poses.size,16)};
  }));
  }finally{await browser.close();process.exitCode=0}
 })().catch(e=>{console.error(e.message);process.exitCode=1})

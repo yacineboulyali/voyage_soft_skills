@@ -9,6 +9,7 @@ export function prepare(q, language, mapped) {
     explanation_fr:q.explanation?.fr, explanation_ar:q.explanation?.ar,
     fallback:ar && !q.question_ar};
   const reflection = () => ({...row, reflection:true});
+  if(q.rubric)return {...reflection(),rubric:q.rubric};
   const raw=q.options;
   const key=q.correct_answer?.trim() || '';
   const parts=key.split(/[,|]/).map(x=>x.trim()).filter(Boolean);

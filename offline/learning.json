@@ -1,0 +1,2552 @@
+{
+  "questions": {
+    "625f41a8-b7d8-4b4b-a3a1-69c6ccbdad11": {
+      "question_ar": "اربط كل مصدر من مصادر التوتر بما يترتب عليه."
+    },
+    "a50922ce-79c5-4fba-aa29-5eb149ffb4a4": {
+      "question_ar": "حلّل حادث شغل."
+    },
+    "40daf31f-dc5b-4ab3-8693-fecf613c759e": {
+      "question_ar": "أي ركيزة من ركائز الصمود عند سيرولنيك ساعدت سعيدًا على تجاوز محنة الحرق؟"
+    },
+    "e0ad3c22-522f-4e3d-8219-1edd292e54d3": {
+      "question_ar": "ما الأخطاء في جدول سعيد؟"
+    },
+    "4bdc3a83-fda2-4ee1-b511-5028da875d25": {
+      "question_ar": "متلازمة التكيّف العام عند سيلي"
+    },
+    "1fcbbd3c-93fa-425e-9eec-e032d5d9473e": {
+      "question_ar": "حلّل بسرعة ما يحدث في المدابغ. — في المدبغة يتكرر النسيان لدى زميل منهك. ماذا تفحص؟",
+      "type": "time_attack",
+      "question_fr": "Analyse flash aux tanneries — À la tannerie, un collègue épuisé multiplie les oublis. Que faut-il examiner ?",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "La charge, les pauses et les changements récents",
+          "label_ar": "حجم العمل والاستراحات والتغيرات الأخيرة"
+        },
+        {
+          "id": "B",
+          "label_fr": "Uniquement son caractère",
+          "label_ar": "طباعه فقط"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": {
+        "fr": "Comparer les conditions de travail permet de tester plusieurs causes.",
+        "ar": "تساعد مقارنة ظروف العمل على اختبار عدة أسباب."
+      }
+    },
+    "ac63b45b-1c51-4c2e-9bcb-ab3f37fb9df8": {
+      "question_ar": "هل نحدّث أساليب العمل أم نحافظ على الموروث؟"
+    },
+    "d880d283-da73-4b7e-baf3-d8834f360d97": {
+      "question_ar": "اكتب تقريرًا تحليليًا يتضمن ثلاثة مخاطر وثلاثة حلول وأولوية واحدة.",
+      "rubric": {
+        "fr": [
+          "Identifier trois risques à la tannerie",
+          "Associer une solution à chaque risque",
+          "Justifier la priorité par la gravité ou la fréquence"
+        ],
+        "ar": [
+          "تحديد ثلاثة مخاطر في المدبغة",
+          "ربط كل خطر بحل",
+          "تبرير الأولوية بالشدة أو التكرار"
+        ]
+      }
+    },
+    "eb6b6173-b7de-4e31-897c-892c13b0f1cb": {
+      "question_ar": "«رسم سيلي خريطة مراحلي… فمن أكون؟»"
+    },
+    "276f6c77-d724-4d4c-8aa8-50f95492155e": {
+      "question_ar": "في اجتماع من ثمانية أشخاص، قال المسؤول «حسنًا»، فصمت الجميع رغم شكوكهم. ما نوع الخطأ؟"
+    },
+    "9c53c820-796d-4797-a698-b5e59c08e822": {
+      "question_ar": "حلّل أسباب فشل مشروع للتجارة الإلكترونية."
+    },
+    "dd70a1fe-44e9-44ca-8ed4-16e40e7759f3": {
+      "question_ar": "اربط كل موقف بالتحيّز الذي يعكسه."
+    },
+    "c37a928d-a2bd-4122-a946-4123e4103bef": {
+      "question_ar": "ما أخطاء دراسة السوق؟"
+    },
+    "2638a757-481c-4e0f-b7eb-a1ab7f981e0d": {
+      "question_ar": "رتّب الأولويات اللازمة للنجاح الاستراتيجي."
+    },
+    "1fe537dd-9ee6-41fa-9b1e-7b3f732c24d3": {
+      "question_ar": "نموذج سايمون المطوّر لتفادي التفكير الجمعي"
+    },
+    "561c3f45-61cd-4619-99f5-f9bde60ae1db": {
+      "question_ar": "قلّد تاجر جاره وفشل. ما السبب؟"
+    },
+    "bfe62de4-5db0-47c6-b2e0-b93b26ee05e9": {
+      "question_ar": "تعرّف بسرعة على التحيّزات. — أعجب عشرة أصدقاء بمشروعك. كيف تتحقق من الطلب؟",
+      "type": "time_attack",
+      "question_fr": "Biais au quart de tour — Dix amis approuvent ton projet. Comment vérifier la demande ?",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "Demander une seconde fois aux mêmes amis",
+          "label_ar": "إعادة سؤال الأصدقاء أنفسهم"
+        },
+        {
+          "id": "B",
+          "label_fr": "Interroger aussi des clients indépendants du groupe",
+          "label_ar": "استطلاع زبائن من خارج المجموعة أيضًا"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": {
+        "fr": "Un cercle proche ne représente pas tout le marché.",
+        "ar": "دائرة المقرّبين لا تمثّل السوق كلها."
+      }
+    },
+    "bd2d3bd4-1508-453e-8e7c-0288d42194f1": {
+      "question_ar": "قدّم توصية بشأن التجارة الإلكترونية باتّباع الخطوات الثماني.",
+      "rubric": {
+        "fr": [
+          "Dérouler les huit étapes de la décision",
+          "Comparer deux options de vente en ligne",
+          "Tester la recommandation auprès de vrais clients"
+        ],
+        "ar": [
+          "عرض مراحل القرار الثماني",
+          "مقارنة خيارين للبيع الإلكتروني",
+          "اختبار التوصية مع زبائن حقيقيين"
+        ]
+      }
+    },
+    "0fe9e3c9-faf2-4374-98fc-791bb4c3806f": {
+      "question_ar": "«تتبّع كانيمان أثري… فمن أكون؟»"
+    },
+    "9a382785-e46d-44a6-87c3-bcac99497dd3": {
+      "question_ar": "لماذا يُعدّ الترميم مسألة معقّدة وفق إطار «سينيفين» (Cynefin)؟"
+    },
+    "5fe1142f-3093-4729-b73c-c90a0b9611c4": {
+      "question_ar": "رتّب مراحل المسار الحرج للورش من الدراسة التاريخية إلى النحت.",
+      "type": "ranking",
+      "options": {
+        "order": [
+          {
+            "id": "1",
+            "text_fr": "Historien",
+            "text_ar": "المؤرخ"
+          },
+          {
+            "id": "2",
+            "text_fr": "Chimiste",
+            "text_ar": "الكيميائي"
+          },
+          {
+            "id": "3",
+            "text_fr": "Maçon",
+            "text_ar": "البنّاء"
+          },
+          {
+            "id": "4",
+            "text_fr": "Zelligeur",
+            "text_ar": "صانع الزليج"
+          },
+          {
+            "id": "5",
+            "text_fr": "Sculpteur",
+            "text_ar": "النحّات"
+          }
+        ]
+      },
+      "correct_answer": "1,2,3,4,5",
+      "explanation": {
+        "fr": "Dans ce chantier, chaque intervention dépend de la précédente. Un retard sur cette chaîne décale la livraison.",
+        "ar": "في هذا الورش يعتمد كل تدخل على سابقه. أي تأخير على المسار الحرج يؤخر التسليم."
+      },
+      "question_fr": "Ordonne le chemin critique du chantier, de l’étude historique à la sculpture."
+    },
+    "38c3595b-3e14-4982-a799-7ca402806f8c": {
+      "question_ar": "معضلة اختيار الأصباغ"
+    },
+    "25da5b3c-0b03-4b04-aae2-d7b6ae0aa746": {
+      "question_ar": "حدّد أخطاء خطة الترميم."
+    },
+    "5d9205ea-3af2-423b-8463-8dc0274c4580": {
+      "question_ar": "ميثاق البندقية"
+    },
+    "6cfacb04-399b-4253-baf5-3c61947024a9": {
+      "question_ar": "يرفض الحرفي التقنيات الحديثة. ما الحل؟"
+    },
+    "2280e546-822e-4d03-b495-6c03d176c3f3": {
+      "question_ar": "الاستعجال × الأهمية × صعوبة التراجع عن القرار"
+    },
+    "dee74bab-bf58-4b28-9850-77bd46ae537d": {
+      "question_ar": "حلّل الأسباب بسرعة. — تضع عدة فرق البلاط متلاصقًا أكثر من اللازم. ماذا تتحقق منه؟",
+      "type": "time_attack",
+      "question_fr": "Analyse flash des causes — Plusieurs équipes posent les carreaux trop serrés. Quelle piste explorer ?",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "La personnalité du dernier ouvrier",
+          "label_ar": "شخصية آخر عامل"
+        },
+        {
+          "id": "B",
+          "label_fr": "Les consignes et la formation communes",
+          "label_ar": "التعليمات والتكوين المشتركان"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": {
+        "fr": "Une erreur répétée dans plusieurs équipes invite à examiner le processus partagé.",
+        "ar": "تكرار الخطأ في فرق مختلفة يدعو إلى مراجعة طريقة العمل المشتركة."
+      }
+    },
+    "3d4c6949-1cde-43af-a1e9-9f27723fa912": {
+      "question_ar": "اكتب تقريرًا من 150 كلمة يحلّل المنظومة ويقدّم ثلاث توصيات.",
+      "rubric": {
+        "fr": [
+          "Relier deux métiers du chantier",
+          "Expliquer une conséquence en chaîne",
+          "Formuler trois recommandations vérifiables"
+        ],
+        "ar": [
+          "ربط مهنتين في الورش",
+          "توضيح أثر متسلسل",
+          "صياغة ثلاث توصيات قابلة للتحقق"
+        ],
+        "target": "150"
+      }
+    },
+    "26eb532a-8a2a-446b-8f55-a073051ca89d": {
+      "question_ar": "«أنهار إذا أجبرتني… فمن أكون؟»"
+    },
+    "db2ee574-945d-48b5-a6c1-268eb8373a64": {
+      "question_ar": "بقيت 30 دقيقة وظهرت ثلاث أزمات. ما الأولوية؟"
+    },
+    "7ae87e0b-34c3-4f6a-9d17-0fcd6134f592": {
+      "question_ar": "خلافات بين الهيئات الحرفية"
+    },
+    "d022eac9-3b05-4051-9578-ec365c738282": {
+      "question_ar": "ارسم خريطة الأطراف المعنية بالمهرجان وفق نموذج فريمان."
+    },
+    "ece2fb94-310d-4bbc-a2f9-bb63bb27a0f5": {
+      "question_ar": "راجع المهرجان مراجعة نهائية."
+    },
+    "7fc312fe-1791-4de8-aaaa-10916b094d7f": {
+      "question_ar": "سلسلة القيمة في المهرجان"
+    },
+    "a09156b3-6eed-486a-b7c0-b7b8fcce36d0": {
+      "question_ar": "نظرية التعقيد"
+    },
+    "a95a1b65-39c3-4137-b1a0-00b5d32f46a9": {
+      "question_ar": "فشل عرض فني. كيف تحلّل ما حدث؟"
+    },
+    "86d0a458-b3ed-41cc-b57f-5da80ffa4d9b": {
+      "question_ar": "«كلما كبر الحجم زادت الفعالية.»"
+    },
+    "6bd63988-83b9-4b6c-975f-2a322928250d": {
+      "question_ar": "لخّص رحلتك في فاس في 200 كلمة.",
+      "rubric": {
+        "fr": [
+          "Décrire un choix fait à Fès",
+          "Relier deux apprentissages de la ville",
+          "Transférer une méthode à un autre projet"
+        ],
+        "ar": [
+          "وصف قرار اتخذته بفاس",
+          "الربط بين مكتسبين من المدينة",
+          "نقل طريقة عمل إلى مشروع آخر"
+        ],
+        "target": "200"
+      }
+    },
+    "b3b933bb-3474-422c-bcb2-1f555ba06f92": {
+      "question_ar": "«أنا صلة الوصل بين الماضي والمستقبل، وبين الجزء والكل… فمن أكون؟»"
+    },
+    "b370c174-5786-4686-9fe9-6d2da57e0fdf": {
+      "question_ar": "توترات بين ثقافات مختلفة"
+    },
+    "9d73e40e-4685-4cc2-9b1b-342bcec7379c": {
+      "question_ar": "قيّم أداء كل مدير من عشر نقاط."
+    },
+    "a0f6750f-b8ca-479a-9ead-e88bda0681e4": {
+      "question_ar": "راجع استراتيجية الموارد البشرية."
+    },
+    "c0256375-6bf5-4e14-9e0e-0298dc953c04": {
+      "question_ar": "زبون مهمّ غاضب جدًا. كيف تستجيب بعد تقييم الموقف؟"
+    },
+    "d52fddf2-724c-40f3-bc3c-87d4bcd3fbfe": {
+      "question_ar": "نموذج هوفستد"
+    },
+    "ab03c045-1185-435a-8116-89ef9b441911": {
+      "question_ar": "موقف حسّاس يتعلّق بفصل موظف"
+    },
+    "feaf12ea-d39e-4013-bdf5-29d530db3d04": {
+      "question_ar": "اتخذ قرارات سريعة في الموارد البشرية. — تظهر في السيرة الذاتية وظائف قصيرة متعددة. ماذا تفعل؟",
+      "type": "time_attack",
+      "question_fr": "Flash RH — Un CV montre plusieurs emplois de courte durée. Que faire ?",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "Demander le contexte de chaque départ",
+          "label_ar": "السؤال عن ظروف كل مغادرة"
+        },
+        {
+          "id": "B",
+          "label_fr": "Conclure immédiatement à un manque de sérieux",
+          "label_ar": "استنتاج عدم الجدية فورًا"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": {
+        "fr": "Distingue les faits des interprétations avant de juger.",
+        "ar": "ميّز الوقائع عن التفسيرات قبل الحكم."
+      }
+    },
+    "6ee6fccc-5c83-4d76-a4ba-ac23cdb23c9d": {
+      "question_ar": "اكتب خطة لتحسين أداء الرياض في 150 كلمة.",
+      "rubric": {
+        "fr": [
+          "Décrire un écart dans le service du riad",
+          "Choisir une action avec un responsable",
+          "Définir comment recueillir l’avis des clients"
+        ],
+        "ar": [
+          "رصد خلل في خدمة الرياض",
+          "اقتراح إجراء وتعيين مسؤول",
+          "تحديد كيفية جمع آراء الزبائن"
+        ],
+        "target": "150"
+      }
+    },
+    "aea5a06e-a512-40d0-a3ed-feecb4639fd0": {
+      "question_ar": "«أرى ثمانية ألوان حيث لا يرى الآخرون سوى لون واحد…»"
+    },
+    "f248e138-1bc6-4fa6-af4c-11ef66403c96": {
+      "question_ar": "في السوق، عرض المشتري خُمس الثمن المطلوب. كيف تقيّم العرض؟"
+    },
+    "33e3d1d2-ee12-4f67-871a-8a5bba2f31b8": {
+      "question_ar": "حلّل مواقف التفاوض."
+    },
+    "cdba480b-9849-48e0-af26-79b8801d04f9": {
+      "question_ar": "ما أخطاء خطة «زيادة المبيعات»؟"
+    },
+    "977790da-7f94-43c2-9958-ef2336243022": {
+      "question_ar": "أساليب التفاوض وتقييمها"
+    },
+    "65f37fa7-afc8-48b2-92f1-d786de6e4ceb": {
+      "question_ar": "يدّعي الزبون أن المنافس يعرض سعرًا أقل. كيف تردّ؟"
+    },
+    "76181cc0-019e-472a-b037-42ed1e94d352": {
+      "question_ar": "العائد على الاستثمار على المدى الطويل"
+    },
+    "fdb04cbc-e155-4ee9-94d2-414ab183dbe3": {
+      "question_ar": "أفضل بديل لاتفاق تفاوضي (BATNA)"
+    },
+    "2ea7a47e-26a4-44f0-9ee6-26480fefa7a3": {
+      "question_ar": "اتخذ قرارات سريعة في السوق. — لم يعد أحد الزبائن. كيف تعرف السبب؟",
+      "type": "time_attack",
+      "question_fr": "Flash Souk — Un client ne revient pas. Comment comprendre pourquoi ?",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "Recueillir son avis avant de revoir le prix",
+          "label_ar": "طلب رأيه قبل مراجعة السعر"
+        },
+        {
+          "id": "B",
+          "label_fr": "Déduire que le prix était forcément trop élevé",
+          "label_ar": "الجزم بأن السعر كان مرتفعًا"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": {
+        "fr": "Une absence ne révèle pas à elle seule sa cause.",
+        "ar": "الغياب وحده لا يكشف سببه."
+      }
+    },
+    "81a4ca31-abcf-484e-8e09-328f15d415ac": {
+      "question_ar": "اكتب في 150 كلمة ما ينبغي تغييره في السوق وما يستحق الحفاظ عليه.",
+      "rubric": {
+        "fr": [
+          "Nommer une pratique du souk à préserver",
+          "Justifier une évolution pour les vendeurs et clients",
+          "Proposer un essai réversible"
+        ],
+        "ar": [
+          "تحديد ممارسة في السوق تستحق الحفاظ عليها",
+          "تبرير تغيير للبائعين والزبائن",
+          "اقتراح تجربة قابلة للتراجع"
+        ],
+        "target": "150"
+      }
+    },
+    "8996a941-c3f6-4371-afca-a837098d8009": {
+      "question_ar": "«أنا فنّ معرفة متى تقول نعم ومتى تقول لا…»"
+    },
+    "e7368b03-e158-4b05-a6b9-33c9562803f7": {
+      "question_ar": "ظهرت أزمات في حفل الزفاف. ما الأولوية؟"
+    },
+    "edc8947a-e0e8-45b0-b612-e621eebb5bb2": {
+      "question_ar": "العروس في حالة هلع"
+    },
+    "b462fee3-1533-4f38-8175-15262a62e554": {
+      "question_ar": "راجع جدول حفل الزفاف."
+    },
+    "8b891e8e-b8b7-4888-8c1c-c0a36d2f8396": {
+      "question_ar": "الأثر × مدى القدرة على التحكّم"
+    },
+    "f620d019-500f-495e-8794-7319ba072ce3": {
+      "question_ar": "بروتوكول زينب"
+    },
+    "7ef1bade-1211-4470-b664-1ff54c653f9f": {
+      "question_ar": "تأخر متعهّد الطعام وتنقصه 20 وجبة. كيف تتصرف؟"
+    },
+    "bcfa1b1a-8e39-42ee-8432-d0a00beddc23": {
+      "question_ar": "عاصفة أثناء حفل الاستقبال"
+    },
+    "523faf3f-0f25-4df8-a106-938eef44b186": {
+      "question_ar": "معايير نجاح حفل الزفاف"
+    },
+    "26ffee77-499a-4151-9722-d70dfc3943c3": {
+      "question_ar": "اكتب تقريرًا بعد حفل الزفاف في 150 كلمة.",
+      "rubric": {
+        "fr": [
+          "Comparer le déroulement au planning",
+          "Décrire une réaction à un imprévu",
+          "Proposer une amélioration pour le prochain mariage"
+        ],
+        "ar": [
+          "مقارنة التنفيذ بالجدول",
+          "وصف الاستجابة لطارئ",
+          "اقتراح تحسين للزفاف المقبل"
+        ],
+        "target": "150"
+      }
+    },
+    "27cafacb-038f-4755-bd4f-8fa8efa3575e": {
+      "question_ar": "«أنا المصفوفة التي تميّز بين العاجل والمهم…»"
+    },
+    "0ea65ae3-f31a-4bb0-8e4a-758a92ffded3": {
+      "question_ar": "التحدي الأخير هو اختيار مشروع السنة. أيّها تختار، A أم B أم C؟"
+    },
+    "e1780bae-6754-43fb-a08a-6b7fb51e277e": {
+      "question_ar": "دافع عن رؤيتك."
+    },
+    "2dc3321a-6231-44e8-8074-68de24614389": {
+      "question_ar": "خلاصة الفصل الرابع"
+    },
+    "e44c6c47-4ad0-41e4-9021-a8cc7f1a6cf2": {
+      "question_ar": "راجع مسارك في مراكش مراجعة نهائية."
+    },
+    "5d4723c2-df2e-479b-af00-5bc45324f2ad": {
+      "question_ar": "قيم القائد الذي يقيّم الأداء"
+    },
+    "335dfcec-db18-46ae-bbe1-809d92cb075c": {
+      "question_ar": "إتقان التقييم"
+    },
+    "84402d4c-caeb-417d-82af-549c79c8e959": {
+      "question_ar": "يقول زميلك «لا يمكننا تقييم كل شيء». بماذا تجيبه؟"
+    },
+    "cf67924f-35e0-465d-ba7e-1bab5ed0f83e": {
+      "question_ar": "«التقييم هو الانتقاد.»"
+    },
+    "c001dcd6-9d4b-4713-88a0-16bf42417a90": {
+      "question_ar": "لخّص رحلتك في مراكش في 200 كلمة.",
+      "rubric": {
+        "fr": [
+          "Raconter un arbitrage à Marrakech",
+          "Citer deux critères et leurs limites",
+          "Formuler une règle de décision à réutiliser"
+        ],
+        "ar": [
+          "سرد مفاضلة من مراكش",
+          "ذكر معيارين وحدودهما",
+          "صياغة قاعدة قرار قابلة لإعادة الاستخدام"
+        ],
+        "target": "200"
+      }
+    },
+    "ef262d87-8bd4-4821-b1ea-a237a8baeb63": {
+      "question_ar": "«أنا الميزان بين الظل والنور، وبين الثمن والقيمة… فمن أكون؟»"
+    },
+    "a9813534-7a60-4ad2-900a-a20d25fc3472": {
+      "question_ar": "تكوين يراعي احتياجات الجميع"
+    },
+    "1c31c823-f208-48bc-a45d-78ccad89d2cb": {
+      "question_ar": "نشب خلاف بين قبائل. ما الحل؟"
+    },
+    "df3bc6b9-68b7-4176-8b28-d0a969574f8c": {
+      "question_ar": "ميثاق الصحراء"
+    },
+    "27244a7e-b4ac-4a8c-b7ec-2dff9b336183": {
+      "question_ar": "راجع خطة التسويق وحدّد الأخطاء."
+    },
+    "bca624e2-26f3-4ddf-9341-0d492528353d": {
+      "question_ar": "التوجيه والمواكبة"
+    },
+    "f4627871-7baf-4be8-9d75-77acac1f223a": {
+      "question_ar": "تعامل مع أزمات التعاونية. — فقدت التعاونية مشتريها الرئيسي. ما أول اختبار قليل التكلفة؟",
+      "type": "time_attack",
+      "question_fr": "Crises Coop — La coopérative perd son principal acheteur. Quel premier test coûte peu ?",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "Contacter les anciens clients avec une offre ciblée",
+          "label_ar": "التواصل مع الزبائن السابقين بعرض محدد"
+        },
+        {
+          "id": "B",
+          "label_fr": "Produire davantage sans sonder la demande",
+          "label_ar": "زيادة الإنتاج دون استطلاع الطلب"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": {
+        "fr": "Le test mobilise le réseau existant avant de nouveaux engagements.",
+        "ar": "يستفيد الاختبار من العلاقات القائمة قبل أي التزام جديد."
+      }
+    },
+    "4936ebdb-b7cb-4b2d-9d81-2af19afd8a28": {
+      "question_ar": "ضع خطة لخمس سنوات لرفع عدد النساء من 25 إلى 100."
+    },
+    "50f2e676-e396-4d2c-91b8-1d89adbe0d95": {
+      "question_ar": "اكتب رسالة ترحيب من 200 كلمة لإلقائها شفهيًا.",
+      "rubric": {
+        "fr": [
+          "Accueillir une nouvelle membre sans jargon",
+          "Décrire une première activité accompagnée",
+          "Inviter à poser une question à voix haute"
+        ],
+        "ar": [
+          "الترحيب بعضوة جديدة بلغة بسيطة",
+          "وصف نشاط أول بمرافقة",
+          "دعوتها إلى طرح سؤال شفهي"
+        ],
+        "target": "200"
+      }
+    },
+    "be108b73-5ad4-4b4c-aea9-07cf8d065004": {
+      "question_ar": "«تنسجني 25 يدًا وتتغنّى بي 25 صوتًا…»"
+    },
+    "5b46b2ff-30cf-446b-8e43-cd15adeb975c": {
+      "question_ar": "ما النظام الذي تقترحه لفرز الحالات دون أدوات تقنية؟"
+    },
+    "51f299d7-9fa2-4f49-b6f6-edaea6b2bd50": {
+      "question_ar": "شخّص آثار العزلة."
+    },
+    "7e09be11-6149-428a-a192-be8180405197": {
+      "question_ar": "ما الحقيبة التي تقترحها لتكوين العاملين في القرى؟"
+    },
+    "12bc7ecf-ed7c-4594-b700-ebb2a38cda5b": {
+      "question_ar": "ما النظام الذي تقترحه للاستشارة دون اتصال بالإنترنت؟"
+    },
+    "e4970bab-41fa-4d36-bb0f-d53f0d6aa168": {
+      "question_ar": "ميثاق الطبيب العامل في منطقة معزولة"
+    },
+    "07030eea-1b34-4be2-a922-e5f18fb08361": {
+      "question_ar": "راجع المنظومة الصحية واقترح حلولًا."
+    },
+    "67f5b1fb-4dbf-4c88-9016-1c082c69062b": {
+      "question_ar": "وباء لا تحدّه الجدران"
+    },
+    "dcb51a29-74b8-463b-8e39-f5465a09ff67": {
+      "question_ar": "اقترح ابتكارات طبية. — تحتاج القرية إلى وسيلة اتصال بالطواقم الصحية. من أين تبدأ؟",
+      "type": "time_attack",
+      "question_fr": "Innovations Médicales — Le village doit concevoir un outil de liaison avec les soignants. Par où commencer ?",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "Imposer une application qui exige un réseau absent",
+          "label_ar": "فرض تطبيق يحتاج إلى شبكة غير متاحة"
+        },
+        {
+          "id": "B",
+          "label_fr": "Tester un prototype avec les soignants et les habitants",
+          "label_ar": "اختبار نموذج أولي مع الطواقم والسكان"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": {
+        "fr": "Vérifie les contraintes et les usages avec les personnes concernées.",
+        "ar": "تحقق من القيود والاستخدامات مع المعنيين."
+      }
+    },
+    "2163db59-c2cf-4f92-9805-11cef2a1d726": {
+      "question_ar": "اكتب رؤيتك لمشروع «صحة الصحراء 2030» في 200 كلمة.",
+      "rubric": {
+        "fr": [
+          "Identifier un obstacle d’accès aux soins",
+          "Associer habitants et professionnels au projet",
+          "Fixer un indicateur de couverture pour 2030"
+        ],
+        "ar": [
+          "تحديد عائق أمام الوصول للرعاية",
+          "إشراك السكان والمهنيين في المشروع",
+          "تحديد مؤشر تغطية لسنة 2030"
+        ],
+        "target": "200"
+      }
+    },
+    "64448623-4f70-4017-a1d4-8d354cf97157": {
+      "question_ar": "«أداوي دون مستشفى…»"
+    },
+    "10cc9c7a-893f-4a08-927a-1a5484270c61": {
+      "question_ar": "قرية تفتقر إلى الماء الصالح للشرب وميزانيتها 50 ألف درهم. صمّم نظامًا يعمل بالطاقة الشمسية."
+    },
+    "46fd24a4-55d7-4956-a945-4cd5f3ccc346": {
+      "question_ar": "تدبير الموارد عند حدوث عطل"
+    },
+    "11040155-74ed-43ec-a8d2-af3d24a21799": {
+      "question_ar": "أكمل مبادئ الابتكار المقتصد السبعة."
+    },
+    "103159a6-db5f-43b1-aafd-412240d840d2": {
+      "question_ar": "صمّم هيكلًا تنظيميًا لشركة ناشئة في مجال الطاقة الشمسية تخدم 100 قرية."
+    },
+    "eb7c2d07-65ae-41d9-9c14-4044f1839a34": {
+      "question_ar": "يرفض المسؤول الطاقة الشمسية ويصفها بـ«السحر». ما استراتيجيتك لإقناعه؟"
+    },
+    "b5cbede7-e4ae-4467-a1a8-afac620e3cef": {
+      "question_ar": "تراكم الرمل على الألواح. ما الحلول الثلاثة المبتكرة وقليلة التكلفة التي تقترحها؟",
+      "rubric": {
+        "fr": [
+          "Décrire trois réponses au sable",
+          "Comparer coût et entretien local",
+          "Définir un essai et une mesure de rendement"
+        ],
+        "ar": [
+          "وصف ثلاثة حلول لمشكلة الرمل",
+          "مقارنة التكلفة والصيانة المحلية",
+          "تحديد تجربة ومقياس للمردودية"
+        ]
+      }
+    },
+    "5cf97456-e45f-4c50-b9c3-e62cb21d9aed": {
+      "question_ar": "طلبت عشر قرى الاستفادة والميزانية تكفي خمسًا. ما مصفوفة الأولويات التي تقترحها؟",
+      "rubric": {
+        "fr": [
+          "Définir des critères communs aux dix villages",
+          "Donner des poids et une règle de départage",
+          "Justifier la sélection de cinq et le suivi des autres"
+        ],
+        "ar": [
+          "تحديد معايير موحدة للقرى العشر",
+          "تخصيص أوزان وقاعدة لفك التعادل",
+          "تبرير اختيار خمس قرى ومتابعة الباقي"
+        ]
+      }
+    },
+    "4b6f061b-0b48-4073-87fb-61748467024e": {
+      "question_ar": "ابتكارات سريعة بأقل الموارد"
+    },
+    "1f1d69dc-ecd2-406d-a391-07c19b800f8f": {
+      "question_ar": "أعدّ عرضًا من 200 كلمة لجمع خمسة ملايين درهم لتزويد 100 قرية بالكهرباء.",
+      "rubric": {
+        "fr": [
+          "Expliquer le besoin de 100 villages",
+          "Répartir les cinq millions de dirhams",
+          "Proposer un résultat vérifiable aux financeurs"
+        ],
+        "ar": [
+          "توضيح حاجة مئة قرية",
+          "توزيع خمسة ملايين درهم",
+          "تقديم نتيجة قابلة للتحقق للممولين"
+        ],
+        "target": "200"
+      }
+    },
+    "498185fa-9493-4edc-b048-c8e904a9621a": {
+      "question_ar": "«أحرق المتهوّرين وأغذّي أصحاب الحيلة… فمن أكون؟»"
+    },
+    "7383324f-3cc0-4e82-bbe9-a400621e7832": {
+      "question_ar": "ضع خطة تنمية من خمسة محاور وابتكر اسمًا لكل محور."
+    },
+    "cba55cee-73cf-4a75-9b48-de6f1ea00b35": {
+      "question_ar": "دافع عن الخطة وعدّلها عند الحاجة."
+    },
+    "e741732a-0a52-46c4-a763-77e2e0d39447": {
+      "question_ar": "حدّد هيكل حوكمة الخطة."
+    },
+    "202ce47b-fff2-4cbd-ad74-f702f82d1e1b": {
+      "question_ar": "حدّد ستة مخاطر رئيسية وضع خطة طوارئ لمواجهتها.",
+      "rubric": {
+        "fr": [
+          "Distinguer six risques de leurs conséquences",
+          "Associer un seuil d’alerte à chacun",
+          "Nommer une réponse et un responsable par risque"
+        ],
+        "ar": [
+          "تمييز ستة مخاطر عن آثارها",
+          "ربط كل خطر بعتبة إنذار",
+          "تحديد استجابة ومسؤول لكل خطر"
+        ]
+      }
+    },
+    "43a69769-7ad3-43ff-a820-c3cbf960aa33": {
+      "question_ar": "نظرية التغيير لمحور الشمس"
+    },
+    "f2d0eea1-4f6f-4e5a-8553-4df03013270f": {
+      "question_ar": "أعدّ خطابًا مدته خمس دقائق لحشد ألف شخص من السكان، وألقه شفهيًا."
+    },
+    "f9f31a6a-12c1-47f2-b0fd-061ed79ed2ec": {
+      "question_ar": "خمسة قرارات يتّخذها عامل الإقليم"
+    },
+    "38382b45-937f-4a1c-9370-502b0688348f": {
+      "question_ar": "ضع جدولًا زمنيًا لخمس سنوات يراعي تسلسل المراحل.",
+      "rubric": {
+        "fr": [
+          "Donner un jalon par année sur cinq ans",
+          "Expliquer quelles actions dépendent des premières",
+          "Prévoir une révision si une étape tarde"
+        ],
+        "ar": [
+          "تحديد محطة لكل سنة من السنوات الخمس",
+          "توضيح تبعية الإجراءات للمراحل الأولى",
+          "مراجعة الجدول إذا تأخرت مرحلة"
+        ]
+      }
+    },
+    "2a20185f-20e3-4889-b479-eb069a401b89": {
+      "question_ar": "اكتب رسالة إلى الملك تلخّص الخطة في 200 كلمة.",
+      "rubric": {
+        "fr": [
+          "Présenter l’objectif commun des cinq axes",
+          "Citer un engagement chiffré et réaliste",
+          "Conclure par une demande précise et respectueuse"
+        ],
+        "ar": [
+          "عرض الهدف المشترك للمحاور الخمسة",
+          "ذكر التزام رقمي واقعي",
+          "الختم بطلب واضح ومحترم"
+        ],
+        "target": "200"
+      }
+    },
+    "17e50306-c24d-49e1-9cb8-38123c90cafd": {
+      "question_ar": "«حيث لا يرى الجميع إلا الفراغ أرى بداية… فمن أكون؟»"
+    },
+    "f33fd1c5-1c9f-4447-9ace-db695277f19b": {
+      "question_ar": "غرق السفينة وشيك"
+    },
+    "d439ed9d-6dcd-400b-b9e8-0367df15e605": {
+      "question_ar": "وزّع خمسة أدوار في دقيقتين.",
+      "rubric": {
+        "fr": [
+          "Répartir commandement, mécanique, météo, veille et médiation",
+          "Justifier chaque choix par une compétence",
+          "Expliquer comment l’équipe confirme les rôles en deux minutes"
+        ],
+        "ar": [
+          "توزيع القيادة والميكانيك والطقس والمراقبة والوساطة",
+          "تبرير كل اختيار بمهارة",
+          "توضيح كيف يؤكد الفريق الأدوار في دقيقتين"
+        ]
+      }
+    },
+    "b0544e93-1abd-4b6d-973f-a7ab06f2c6a7": {
+      "question_ar": "حِكم من عالم البحر"
+    },
+    "3eb828d6-88b8-4aee-a123-7cf2abbc0e82": {
+      "question_ar": "نشب خلاف بين بحّارين وقال أحدهما «لقد سرقتني!». كيف تردّ؟"
+    },
+    "4d976830-5fb1-4630-a8a4-b216ca62326e": {
+      "question_ar": "راجع خطة السلامة وحدّد الأخطاء."
+    },
+    "629666e0-6c72-412d-b49a-8c260793514c": {
+      "question_ar": "حالات طارئة في البحر — في البحر يظن كل شخص أن الآخر أرسل الرسالة. كيف تزيل الشك؟",
+      "type": "time_attack",
+      "question_fr": "Urgences mer — En mer, deux personnes pensent que l’autre a transmis le message. Comment lever le doute ?",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "Considérer le silence comme une confirmation",
+          "label_ar": "اعتبار الصمت تأكيدًا"
+        },
+        {
+          "id": "B",
+          "label_fr": "Désigner un responsable et demander confirmation",
+          "label_ar": "تعيين مسؤول وطلب تأكيد التنفيذ"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": {
+        "fr": "La confirmation ferme la boucle de communication.",
+        "ar": "يُكمل التأكيد حلقة التواصل."
+      }
+    },
+    "53867118-6fe6-4e03-9aaa-7abeb25cfa0c": {
+      "question_ar": "رتّب أولويات البقاء في البحر."
+    },
+    "c5aecec6-1ed6-4277-a06d-21ad81370568": {
+      "question_ar": "اكتب تقريرًا موجزًا عن الحادث في 150 كلمة.",
+      "rubric": {
+        "fr": [
+          "Situer l’incident et les personnes concernées",
+          "Distinguer faits observés et hypothèses",
+          "Indiquer décisions et point à revoir"
+        ],
+        "ar": [
+          "تحديد سياق الحادث والمعنيين",
+          "تمييز الوقائع المشاهدة عن الفرضيات",
+          "ذكر القرارات ونقطة للمراجعة"
+        ],
+        "target": "150"
+      }
+    },
+    "cc8c0bff-5912-4d6b-a671-8214a4663766": {
+      "question_ar": "«أنحني كي لا أنكسر… ويمثّلني الربّان عزيز.»"
+    },
+    "a24708ac-8ce9-4721-be6b-26e758eb0827": {
+      "question_ar": "المدّ الأخضر"
+    },
+    "3620e0bb-e43c-443b-b2be-9402cacdd61f": {
+      "question_ar": "حلقات التأثير المتبادل في السياحة الجماهيرية"
+    },
+    "d37fa15d-3b79-494e-8744-06d8e851f254": {
+      "question_ar": "سلسلة العلاقات في البحيرة الساحلية"
+    },
+    "33ae45fb-2e55-4846-9ad0-e3b2c63a9567": {
+      "question_ar": "بماذا تحاجج المنعش العقاري عند التفاوض بشأن الفندق؟"
+    },
+    "5902993a-400c-4e9a-9ed3-ae97581c7d03": {
+      "question_ar": "حلّل المنظومة البيئية بسرعة. — أي اقتراح يربط السياحة بحماية البحيرة؟",
+      "type": "time_attack",
+      "question_fr": "Flash Écosystème — Quelle proposition relie tourisme et protection de la lagune ?",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "Mesurer seulement les nuitées",
+          "label_ar": "قياس عدد ليالي الإقامة فقط"
+        },
+        {
+          "id": "B",
+          "label_fr": "Financer la restauration par les séjours et suivre la qualité de l’eau",
+          "label_ar": "تمويل التأهيل من عائدات الإقامة ومتابعة جودة المياه"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": {
+        "fr": "Associe un indicateur économique à un indicateur écologique.",
+        "ar": "اربط مؤشرًا اقتصاديًا بمؤشر بيئي."
+      }
+    },
+    "d4e4c445-7af0-4656-aca4-dbb9bdee1596": {
+      "question_ar": "عوامل الصمود"
+    },
+    "b018448b-0cae-4d3b-b2df-e65fd2195634": {
+      "question_ar": "ضع خطة متكاملة لاستعادة توازن المنظومة في 150 كلمة.",
+      "rubric": {
+        "fr": [
+          "Relier tourisme et état de la lagune",
+          "Identifier une boucle qui entretient la dégradation",
+          "Associer restauration et suivi écologique"
+        ],
+        "ar": [
+          "ربط السياحة بحالة البحيرة",
+          "تحديد حلقة تزيد التدهور",
+          "ربط التأهيل بالمتابعة البيئية"
+        ],
+        "target": "150"
+      }
+    },
+    "8a8fc672-6a66-481d-9223-d25ea30329e9": {
+      "question_ar": "«لا أرى الشجرة بل أرى الغابة…»"
+    },
+    "e381f98f-5ede-46fa-b212-41ff21c143d0": {
+      "question_ar": "حدث نقص في السماد الطبيعي. كيف تدبّر الأزمة؟",
+      "rubric": {
+        "fr": [
+          "Étape 1 — estimer le manque et les besoins prioritaires",
+          "Étape 2 — comparer deux sources locales",
+          "Étape 3 — adapter le plan si la pénurie persiste"
+        ],
+        "ar": [
+          "المرحلة الأولى تقدير العجز والحاجات ذات الأولوية",
+          "الثانية مقارنة مصدرين محليين",
+          "الثالثة تعديل الخطة إذا استمر النقص"
+        ]
+      }
+    },
+    "1e81eb44-7fe0-4d0c-a1c3-1960dca32d5e": {
+      "question_ar": "وزّع الأدوار في المزرعة الدائرية وفق نقاط القوة والترابط بين المهام.",
+      "rubric": {
+        "fr": [
+          "Répartir coordination, qualité, innovation, exploitation, relations et algoculture",
+          "Justifier les affectations par des compétences",
+          "Tracer deux transmissions entre les rôles"
+        ],
+        "ar": [
+          "توزيع التنسيق والجودة والابتكار والتشغيل والعلاقات واستزراع الطحالب",
+          "تبرير التوزيع بالكفاءات",
+          "توضيح انتقال مهمتين بين الأدوار"
+        ]
+      }
+    },
+    "102c80aa-9fc9-4d41-a866-bf153a4af27d": {
+      "question_ar": "حدّد ستة عيوب لنموذج «خذ، اصنع، ارمِ» واقترح بدائل دائرية."
+    },
+    "ba80a955-cd39-4899-93da-b3e07ad0e310": {
+      "question_ar": "أكمل الفراغات بأمثلة ملموسة من المزرعة.",
+      "presentation": {
+        "fr": "1) Zéro déchet → ex : __________ \n 2) Énergie renouvelable → __________ \n 3) Conception modulaire → __________ \n 4) Proximité → __________ \n 5) Réparation → __________ \n 6) Partage → __________ \n 7) Éco-conception → __________",
+        "ar": "صفر نفايات __________ · طاقة متجددة __________ · تصميم معياري __________ · القرب __________ · الإصلاح __________ · التقاسم __________ · التصميم البيئي __________"
+      }
+    },
+    "3418d238-f505-49f0-82db-87c6a21b4993": {
+      "question_ar": "أعدّ عرضًا مدته ثلاث دقائق للحصول على قرض بمليوني درهم، وبيّن العائد البيئي والمالي على الاستثمار."
+    },
+    "c0fa8531-35eb-4c6a-b8e8-d271f366012d": {
+      "question_ar": "اتخذ أربعة قرارات تجارية سريعة."
+    },
+    "bf5ae99e-0f34-4f93-8960-befebef4daeb": {
+      "question_ar": "رتّب ثمانية إجراءات وفق أثرها الاجتماعي والبيئي والاقتصادي معًا."
+    },
+    "f1864006-0354-40c2-9b31-dc60c6e9220f": {
+      "question_ar": "قيّم المزرعة بمؤشرات متكاملة للأداء الاجتماعي والبيئي والمالي في 150 كلمة.",
+      "rubric": {
+        "fr": [
+          "Choisir un indicateur social mesurable",
+          "Relier une mesure environnementale à une mesure financière",
+          "Expliquer un compromis entre les trois résultats"
+        ],
+        "ar": [
+          "اختيار مؤشر اجتماعي قابل للقياس",
+          "ربط مقياس بيئي بمقياس مالي",
+          "شرح مفاضلة بين النتائج الثلاث"
+        ],
+        "target": "150"
+      }
+    },
+    "c3aac129-3088-4892-8b20-a5cea558cc4a": {
+      "question_ar": "«أحوّل النفايات إلى موارد، والقيود إلى فرص، والماضي إلى مستقبل. فمن أكون؟»"
+    },
+    "dcf1b8b4-1f60-48ab-98d1-3fe5c6148fd9": {
+      "question_ar": "انقطعت الكهرباء بالكامل أثناء هبوب رياح قوية. كيف تدبّر الوضع؟",
+      "rubric": {
+        "fr": [
+          "Étape 1 — recenser les services touchés",
+          "Étape 2 — désigner les interlocuteurs qualifiés",
+          "Étape 3 — actualiser le message si le vent persiste"
+        ],
+        "ar": [
+          "المرحلة الأولى حصر الخدمات المتأثرة",
+          "الثانية تعيين جهات الاتصال المؤهلة",
+          "الثالثة تحديث الرسالة إذا استمرت الرياح"
+        ]
+      }
+    },
+    "e6e301a9-c08a-4eda-ad04-0b151dc79323": {
+      "question_ar": "وزّع الأدوار على فريق الصيانة في دقيقتين.",
+      "rubric": {
+        "fr": [
+          "Répartir protocole, expérience terrain, approvisionnement, liaison et amélioration",
+          "Préciser les compétences requises",
+          "Faire confirmer les responsabilités en deux minutes"
+        ],
+        "ar": [
+          "توزيع البروتوكول والخبرة الميدانية والإمداد والتواصل والتحسين",
+          "بيان المهارات المطلوبة",
+          "تأكيد المسؤوليات في دقيقتين"
+        ]
+      }
+    },
+    "693a821b-e301-47c5-a6c0-4f009a8f8722": {
+      "question_ar": "حدّد سبع ثغرات في بروتوكول سلامة متقادم."
+    },
+    "9f1696bd-6eeb-4018-8ff1-8e760b3a969c": {
+      "question_ar": "أكمل استعارة رياح الابتكار الخمس.",
+      "presentation": {
+        "fr": "1) Vent stratégique : __________ \n 2) Vent technique : __________ \n 3) Vent social : __________ \n 4) Vent économique : __________ \n 5) Vent environnemental : __________",
+        "ar": "الريح الاستراتيجية __________ · الريح التقنية __________ · الريح الاجتماعية __________ · الريح الاقتصادية __________ · الريح البيئية __________"
+      }
+    },
+    "8a57d13c-4d43-4da9-87b4-f6e47476867f": {
+      "question_ar": "تعارضت مصالح الصيادين مع مشروع توربينات الرياح بسبب الكابلات البحرية. ابتكر حلًا."
+    },
+    "667fa61a-ebe6-4c77-a69d-5fb2c2c476af": {
+      "question_ar": "تعامل بسرعة مع أربع حالات طارئة في قطاع الطاقة."
+    },
+    "2f65d700-f2df-4bca-bd88-4e544c9ed785": {
+      "question_ar": "رتّب عشر تقنيات بحسب ملاءمتها لظروف الداخلة."
+    },
+    "cb4ca951-ba42-4623-90f6-3a35a4f5be35": {
+      "question_ar": "ضع خطة طاقة للداخلة في أفق 2040 في 200 كلمة.",
+      "rubric": {
+        "fr": [
+          "Relier les ressources locales aux besoins",
+          "Comparer deux sources et une solution de stockage",
+          "Poser un jalon mesurable avant 2040"
+        ],
+        "ar": [
+          "ربط الموارد المحلية بالاحتياجات",
+          "مقارنة مصدرين وحل للتخزين",
+          "تحديد محطة قابلة للقياس قبل 2040"
+        ],
+        "target": "200"
+      }
+    },
+    "498422b4-c363-475c-98a4-87e85aa17140": {
+      "question_ar": "«أهبّ بلا وجه، وأنقل جبال الرمل، وأدير الشفرات. فمن أكون؟»"
+    },
+    "fb418878-b44f-4db3-91e4-d5ff424330c2": {
+      "question_ar": "واجهت الخطة اعتراضًا سياسيًا يقول «هذه الخطة غير واقعية».",
+      "rubric": {
+        "fr": [
+          "Étape 1 — reformuler l’objection sans la déformer",
+          "Étape 2 — présenter un projet pilote chiffré",
+          "Étape 3 — préciser quand revoir la promesse"
+        ],
+        "ar": [
+          "المرحلة الأولى إعادة صياغة الاعتراض بأمانة",
+          "الثانية عرض مشروع تجريبي بالأرقام",
+          "الثالثة تحديد موعد مراجعة الالتزام"
+        ]
+      }
+    },
+    "87111d17-ecd4-4f51-aae5-65a1528302e7": {
+      "question_ar": "صمّم الهيكل التنظيمي لحوكمة الخطة وسمِّ المسؤولين الذين التقيتهم.",
+      "rubric": {
+        "fr": [
+          "Nommer des responsables rencontrés",
+          "Séparer décision, exécution et contrôle",
+          "Tracer la remontée d’un désaccord"
+        ],
+        "ar": [
+          "تسمية مسؤولين التقيتهم",
+          "فصل القرار عن التنفيذ والمراقبة",
+          "توضيح مسار تصعيد خلاف"
+        ]
+      }
+    },
+    "dfea3c37-1f62-444f-8515-1cfd9e507a9b": {
+      "question_ar": "فنّد انتقادات المستشار العشرة."
+    },
+    "edea3cd1-ef67-4c68-8bc0-1402b40a31ef": {
+      "question_ar": "أكمل الوصايا العشر لإتقان القيادة.",
+      "presentation": {
+        "fr": "1=__________ , 2=__________ , 3=__________ , 4=__________ , 5=__________ , 6=__________ , 7=__________ , 8=__________ , 9=__________ , 10=__________",
+        "ar": "1 __________ · 2 __________ · 3 __________ · 4 __________ · 5 __________ · 6 __________ · 7 __________ · 8 __________ · 9 __________ · 10 __________"
+      }
+    },
+    "b1ee16d1-21c7-4435-bb90-cb2a977bde8f": {
+      "question_ar": "اكتب خطابك الختامي.",
+      "rubric": {
+        "fr": [
+          "Rappeler un moment marquant du voyage",
+          "Relier une compétence à une action future",
+          "Terminer par une invitation concrète au public"
+        ],
+        "ar": [
+          "استحضار لحظة مؤثرة من الرحلة",
+          "ربط مهارة بفعل مستقبلي",
+          "الختم بدعوة عملية للجمهور"
+        ]
+      }
+    },
+    "5bfcdc16-3d6d-47b0-9ad5-7a2338bb7e86": {
+      "question_ar": "اتخذ ستة قرارات سريعة في ثلاث دقائق من الرباط إلى الداخلة."
+    },
+    "00a38882-bd12-4131-8ce8-f619e59fe2ce": {
+      "question_ar": "رتّب مستويات بلوم الستة حسب المدن."
+    },
+    "b5169c42-31ec-4372-9a3c-9688e5c930a9": {
+      "question_ar": "اكتب رسالة إسحاق إلى والده في 250 كلمة.",
+      "rubric": {
+        "fr": [
+          "Écrire à la première personne comme Ishaq",
+          "Évoquer deux expériences précises du voyage",
+          "Dire à son père ce qui changera au retour"
+        ],
+        "ar": [
+          "الكتابة بلسان إسحاق",
+          "ذكر تجربتين محددتين من الرحلة",
+          "إخبار والده بما سيتغير عند العودة"
+        ],
+        "target": "250"
+      }
+    },
+    "719932fe-bc69-4497-8844-5fb085d90245": {
+      "question_ar": "«أنا ثمرة ست أشجار، ولست تفاحة ولا تمرة… فمن أكون؟»"
+    },
+    "047e74f0-116d-4e05-9ff0-f14125630b1d": {
+      "type": "ranking",
+      "options": {
+        "order": [
+          {
+            "id": "1",
+            "text_fr": "Définir le problème",
+            "text_ar": "تحديد المشكلة"
+          },
+          {
+            "id": "2",
+            "text_fr": "Recueillir les informations",
+            "text_ar": "جمع المعلومات"
+          },
+          {
+            "id": "3",
+            "text_fr": "Produire des options",
+            "text_ar": "توليد الخيارات"
+          },
+          {
+            "id": "4",
+            "text_fr": "Comparer les options",
+            "text_ar": "تقييم الخيارات"
+          },
+          {
+            "id": "5",
+            "text_fr": "Choisir la meilleure",
+            "text_ar": "اختيار الأفضل"
+          },
+          {
+            "id": "6",
+            "text_fr": "Mettre en œuvre",
+            "text_ar": "التنفيذ"
+          }
+        ]
+      },
+      "correct_answer": "1,2,3,4,5,6",
+      "explanation": {
+        "fr": "On compare les options à partir des faits avant de mettre le choix en œuvre.",
+        "ar": "نقارن الخيارات استنادًا إلى المعطيات قبل تنفيذ القرار."
+      }
+    },
+    "70f8d80f-6e2f-4c0d-a2cb-0a5ae134d774": {
+      "type": "ranking",
+      "options": {
+        "order": [
+          {
+            "id": "1",
+            "text_fr": "Formation",
+            "text_ar": "التشكّل"
+          },
+          {
+            "id": "2",
+            "text_fr": "Confrontation",
+            "text_ar": "الصراع"
+          },
+          {
+            "id": "3",
+            "text_fr": "Normalisation",
+            "text_ar": "وضع القواعد"
+          },
+          {
+            "id": "4",
+            "text_fr": "Performance",
+            "text_ar": "الأداء"
+          },
+          {
+            "id": "5",
+            "text_fr": "Dissolution",
+            "text_ar": "اختتام الفريق"
+          }
+        ]
+      },
+      "correct_answer": "1,2,3,4,5",
+      "explanation": {
+        "fr": "Le groupe apprend à gérer ses désaccords avant de stabiliser ses règles et de produire ensemble.",
+        "ar": "يتعلم الفريق إدارة الخلاف قبل تثبيت قواعده والعمل المشترك."
+      }
+    },
+    "8816258b-41f1-42b0-88c7-92ba008a9db4": {
+      "type": "ranking",
+      "options": {
+        "order": [
+          {
+            "id": "1",
+            "text_fr": "Définir le problème",
+            "text_ar": "تحديد المشكلة"
+          },
+          {
+            "id": "2",
+            "text_fr": "Recueillir les contraintes",
+            "text_ar": "جمع المعطيات والقيود"
+          },
+          {
+            "id": "3",
+            "text_fr": "Lister les options",
+            "text_ar": "حصر الخيارات"
+          },
+          {
+            "id": "4",
+            "text_fr": "Comparer leur faisabilité",
+            "text_ar": "مقارنة قابليتها للتنفيذ"
+          },
+          {
+            "id": "5",
+            "text_fr": "Retenir une option",
+            "text_ar": "اعتماد خيار"
+          },
+          {
+            "id": "6",
+            "text_fr": "Exécuter la décision",
+            "text_ar": "تنفيذ القرار"
+          }
+        ]
+      },
+      "correct_answer": "1,2,3,4,5,6",
+      "explanation": {
+        "fr": "Il s’agit du raisonnement de Simon appliqué au cas, pas de consignes de secours.",
+        "ar": "هذا تطبيق لنموذج سايمون في اتخاذ القرار ولا يُعدّ تعليمات إنقاذ."
+      }
+    },
+    "c462c067-a2ed-49a1-9758-e8afef9cf1fb": {
+      "type": "ranking",
+      "options": {
+        "order": [
+          {
+            "id": "1",
+            "text_fr": "Recueillir le besoin",
+            "text_ar": "استطلاع الحاجة"
+          },
+          {
+            "id": "2",
+            "text_fr": "Valider le cahier des charges",
+            "text_ar": "اعتماد دفتر التحملات"
+          },
+          {
+            "id": "3",
+            "text_fr": "Proposer des idées",
+            "text_ar": "اقتراح الأفكار"
+          },
+          {
+            "id": "4",
+            "text_fr": "Sélectionner un concept",
+            "text_ar": "اختيار تصور"
+          },
+          {
+            "id": "5",
+            "text_fr": "Réaliser le prototype choisi",
+            "text_ar": "صنع نموذج أولي للتصور المختار"
+          },
+          {
+            "id": "6",
+            "text_fr": "Tester ce prototype",
+            "text_ar": "اختبار هذا النموذج"
+          },
+          {
+            "id": "7",
+            "text_fr": "Intégrer les retours du test",
+            "text_ar": "إدماج ملاحظات الاختبار"
+          }
+        ]
+      },
+      "correct_answer": "1,2,3,4,5,6,7",
+      "explanation": {
+        "fr": "Le besoin oriente le choix. Le prototype permet de tester ce choix puis de le corriger.",
+        "ar": "توجّه الحاجة الاختيار ويتيح النموذج اختباره وتحسينه."
+      }
+    },
+    "270fb862-7e41-4b19-874f-553e6866fa6c": {
+      "type": "vrai_faux",
+      "question_ar": "صح أم خطأ؟ «الانعزال وسيلة تكيّف فعّالة في هذا الموقف».",
+      "explanation": {
+        "fr": "Dans ce cas, se couper durablement du groupe empêche de demander du soutien.",
+        "ar": "في هذه الحالة يَحول الانعزال المستمر دون طلب الدعم من الفريق."
+      }
+    },
+    "485c0388-1184-42ea-8822-38e7a5e15c26": {
+      "options": {
+        "errors": [
+          {
+            "id": "ok",
+            "text_fr": "Prévoir une pause entre deux consultations",
+            "text_ar": "تخصيص استراحة بين استشارتين",
+            "is_error": false
+          },
+          {
+            "id": "1",
+            "label_fr": "Aucune pause quotidienne",
+            "label_ar": "لا استراحة يومية",
+            "is_error": true
+          },
+          {
+            "id": "2",
+            "label_fr": "Sommeil insuffisant (4-5h)",
+            "label_ar": "نوم غير كافٍ (4-5 ساعات)",
+            "is_error": true
+          },
+          {
+            "id": "3",
+            "label_fr": "Aucun jour de repos complet",
+            "label_ar": "لا يوم راحة كامل",
+            "is_error": true
+          },
+          {
+            "id": "4",
+            "label_fr": "Nutrition catastrophique (8 cafés)",
+            "label_ar": "تغذية كارثية (8 أكواب قهوة)",
+            "is_error": true
+          },
+          {
+            "id": "5",
+            "label_fr": "Aucun loisir / zéro sport",
+            "label_ar": "لا ترفيه / صفر رياضة",
+            "is_error": true
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "Les pauses et le repos limitent la surcharge.",
+        "ar": "تحدّ الاستراحة والراحة المنتظمة من تراكم الأعباء."
+      }
+    },
+    "52317c29-2dff-4819-9773-af2fb0efa53a": {
+      "options": {
+        "errors": [
+          {
+            "id": "1",
+            "label_fr": "Budget décidé trop vite (30 min)",
+            "label_ar": "ميزانية قُررت بسرعة (30 دقيقة)",
+            "is_error": true
+          },
+          {
+            "id": "2",
+            "label_fr": "Pas d’appel d’offres",
+            "label_ar": "لا طلب عروض",
+            "is_error": true
+          },
+          {
+            "id": "3",
+            "label_fr": "Zéro consultation employés",
+            "label_ar": "صفر استشارة للموظفين",
+            "is_error": true
+          },
+          {
+            "id": "ok",
+            "text_fr": "Tester une version pilote avec les utilisateurs",
+            "text_ar": "اختبار نسخة تجريبية مع المستخدمين",
+            "is_error": false
+          },
+          {
+            "id": "4",
+            "label_fr": "Deadline irréaliste (6 mois)",
+            "label_ar": "موعد نهائي غير واقعي (6 أشهر)",
+            "is_error": true
+          },
+          {
+            "id": "5",
+            "label_fr": "Aucun test pilote",
+            "label_ar": "لا اختبار تجريبي",
+            "is_error": true
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "Un essai limité révèle les difficultés avant le déploiement.",
+        "ar": "تكشف التجربة المحدودة الصعوبات قبل التعميم."
+      }
+    },
+    "e1d09da1-3771-4c7c-b120-5ac95a1b7f77": {
+      "options": {
+        "errors": [
+          {
+            "id": "1",
+            "label_fr": "Mentir aux employés",
+            "label_ar": "الكذب على الموظفين",
+            "is_error": true
+          },
+          {
+            "id": "ok",
+            "text_fr": "Consulter les salariés avant de modifier le plan",
+            "text_ar": "استشارة العاملين قبل تعديل الخطة",
+            "is_error": false
+          },
+          {
+            "id": "2",
+            "label_fr": "Travailler 16h/jour",
+            "label_ar": "العمل 16 ساعة/يوم",
+            "is_error": true
+          },
+          {
+            "id": "3",
+            "label_fr": "Salaires -50% sans discussion",
+            "label_ar": "تخفيض الرواتب 50% بدون نقاش",
+            "is_error": true
+          },
+          {
+            "id": "4",
+            "label_fr": "Supplier le financeur",
+            "label_ar": "التوسل للممول",
+            "is_error": true
+          },
+          {
+            "id": "5",
+            "label_fr": "Embaucher en CDI pendant la crise",
+            "label_ar": "التوظيف بعقد دائم أثناء الأزمة",
+            "is_error": true
+          },
+          {
+            "id": "6",
+            "label_fr": "Sacrifier sa propre santé",
+            "label_ar": "التضحية بصحتها الشخصية",
+            "is_error": true
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "La concertation aide à vérifier les contraintes.",
+        "ar": "يساعد التشاور على التحقق من القيود."
+      }
+    },
+    "555ffff0-b2c1-473c-8463-5fe72e855c96": {
+      "options": {
+        "errors": [
+          {
+            "id": "1",
+            "label_fr": "Données « 100% homme » suspectes",
+            "label_ar": "بيانات «100% رجال» مشبوهة",
+            "is_error": true
+          },
+          {
+            "id": "2",
+            "label_fr": "Projections sans modèle justifié",
+            "label_ar": "إسقاطات بدون نموذج مبرر",
+            "is_error": true
+          },
+          {
+            "id": "3",
+            "label_fr": "Conclusion sur seulement 10 témoignages",
+            "label_ar": "استنتاج على 10 شهادات فقط",
+            "is_error": true
+          },
+          {
+            "id": "4",
+            "label_fr": "Accusations sans preuves",
+            "label_ar": "اتهامات بدون أدلة",
+            "is_error": true
+          },
+          {
+            "id": "ok",
+            "text_fr": "Citer les sources et les limites de l’échantillon",
+            "text_ar": "ذكر المصادر وحدود العيّنة",
+            "is_error": false
+          },
+          {
+            "id": "5",
+            "label_fr": "Promesse : « Tout sera fini dans 24h »",
+            "label_ar": "وعد: «كل شيء سينتهي خلال 24 ساعة»",
+            "is_error": true
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "Les limites explicites évitent les généralisations abusives.",
+        "ar": "يمنع توضيح حدود العينة التعميم المفرط."
+      }
+    },
+    "c76f3c0d-622b-4cfc-a937-e104ea42ecda": {
+      "options": {
+        "errors": [
+          {
+            "id": "1",
+            "label_fr": "Baskets de ville",
+            "label_ar": "حذاء رياضي مدني",
+            "is_error": true
+          },
+          {
+            "id": "2",
+            "label_fr": "50cl eau",
+            "label_ar": "50 مل ماء",
+            "is_error": true
+          },
+          {
+            "id": "ok",
+            "text_fr": "Partager son itinéraire avec un proche",
+            "text_ar": "إطلاع شخص مقرّب على مسار الرحلة",
+            "is_error": false
+          },
+          {
+            "id": "3",
+            "label_fr": "Départ 13h",
+            "label_ar": "انطلاق 13:00",
+            "is_error": true
+          },
+          {
+            "id": "4",
+            "label_fr": "Personne ne sait où il va",
+            "label_ar": "لا أحد يعرف أين يذهب",
+            "is_error": true
+          },
+          {
+            "id": "5",
+            "label_fr": "Téléphone à 40%",
+            "label_ar": "هاتف 40%",
+            "is_error": true
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "Le trajet doit être connu et le matériel adapté au contexte.",
+        "ar": "ينبغي أن يكون المسار معلومًا والتجهيز ملائمًا للسياق."
+      }
+    },
+    "2b13c258-153a-42ba-8d97-6eb71fe9b9bb": {
+      "options": {
+        "errors": [
+          {
+            "id": "ok",
+            "text_fr": "Conclure par une décision et un responsable désigné",
+            "text_ar": "اختتام الاجتماع بقرار وتعيين مسؤول",
+            "is_error": false
+          },
+          {
+            "id": "1",
+            "label_fr": "Décision unilatérale",
+            "label_ar": "قرار من جانب واحد",
+            "is_error": true
+          },
+          {
+            "id": "2",
+            "label_fr": "Attaque personnelle",
+            "label_ar": "هجوم شخصي",
+            "is_error": true
+          },
+          {
+            "id": "3",
+            "label_fr": "Désengagement (téléphone)",
+            "label_ar": "انسحاب (هاتف)",
+            "is_error": true
+          },
+          {
+            "id": "4",
+            "label_fr": "Ignorer qualité",
+            "label_ar": "تجاهل الجودة",
+            "is_error": true
+          },
+          {
+            "id": "5",
+            "label_fr": "Réunion sans résolution",
+            "label_ar": "اجتماع دون حل",
+            "is_error": true
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "Une décision attribuée facilite le suivi.",
+        "ar": "تعيين مسؤول للقرار يسهّل المتابعة."
+      }
+    },
+    "54bda93f-a421-4b66-adcb-9a0fe1761f49": {
+      "options": {
+        "errors": [
+          {
+            "id": "1",
+            "label_fr": "100% économies (risque ruine)",
+            "label_ar": "100% مدخرات (خطر الإفلاس)",
+            "is_error": true
+          },
+          {
+            "id": "2",
+            "label_fr": "Étude « j’ai mangé à Tanger » (subjective)",
+            "label_ar": "دراسة « أكلت في طنجة » (ذاتية)",
+            "is_error": true
+          },
+          {
+            "id": "ok",
+            "text_fr": "Comparer la demande dans les deux quartiers",
+            "text_ar": "مقارنة الطلب في الحيّين",
+            "is_error": false
+          },
+          {
+            "id": "3",
+            "label_fr": "Emplacement choisi par un ami (non visité)",
+            "label_ar": "موقع اختاره صديق (غير مزار)",
+            "is_error": true
+          },
+          {
+            "id": "4",
+            "label_fr": "Gérer seul 2 restaurants (burnout)",
+            "label_ar": "إدارة مطعمين بمفرده (احتراق)",
+            "is_error": true
+          },
+          {
+            "id": "5",
+            "label_fr": "Menu identique (clientèle différente)",
+            "label_ar": "قائمة متطابقة (زبائن مختلفون)",
+            "is_error": true
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "La comparaison teste les hypothèses du projet.",
+        "ar": "تختبر المقارنة فرضيات المشروع."
+      }
+    },
+    "4e48bc09-3662-4305-8909-ad91604fc67f": {
+      "options": {
+        "errors": [
+          {
+            "id": "1",
+            "label_fr": "13h30 sans pause",
+            "label_ar": "13:30 بدون استراحة",
+            "is_error": true
+          },
+          {
+            "id": "ok",
+            "text_fr": "Garder du temps pour les proches",
+            "text_ar": "تخصيص وقت للمقرّبين",
+            "is_error": false
+          },
+          {
+            "id": "2",
+            "label_fr": "Écran 3h avant coucher",
+            "label_ar": "شاشة 3 ساعات قبل النوم",
+            "is_error": true
+          },
+          {
+            "id": "3",
+            "label_fr": "Zéro sport",
+            "label_ar": "بدون رياضة",
+            "is_error": true
+          },
+          {
+            "id": "4",
+            "label_fr": "Isolement social",
+            "label_ar": "عزلة اجتماعية",
+            "is_error": true
+          },
+          {
+            "id": "5",
+            "label_fr": "Aucune vacance depuis 2 ans",
+            "label_ar": "لا إجازات منذ سنتين",
+            "is_error": true
+          },
+          {
+            "id": "6",
+            "label_fr": "3 cafés matin vide",
+            "label_ar": "3 قهوات صباحاً على معدة فارغة",
+            "is_error": true
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "Le maintien des liens rompt l’isolement.",
+        "ar": "يساعد التواصل مع المقرّبين على كسر العزلة."
+      }
+    },
+    "e694d184-d534-433e-8842-2b64ba639ff3": {
+      "options": {
+        "errors": [
+          {
+            "id": "1",
+            "label_fr": "Discours 45 min (trop long)",
+            "label_ar": "خطاب 45 دقيقة (طويل جداً)",
+            "is_error": true
+          },
+          {
+            "id": "2",
+            "label_fr": "Tous ateliers même salle",
+            "label_ar": "كل الورش في نفس القاعة",
+            "is_error": true
+          },
+          {
+            "id": "3",
+            "label_fr": "Pas de menu alternatif",
+            "label_ar": "لا قائمة بديلة",
+            "is_error": true
+          },
+          {
+            "id": "4",
+            "label_fr": "Jury = Nabil seul",
+            "label_ar": "لجنة تحكيم = نبيل وحده",
+            "is_error": true
+          },
+          {
+            "id": "ok",
+            "text_fr": "Prévoir une salle de repli",
+            "text_ar": "تجهيز قاعة بديلة",
+            "is_error": false
+          },
+          {
+            "id": "5",
+            "label_fr": "Pas de remerciement artisans",
+            "label_ar": "لا شكر للحرفيين",
+            "is_error": true
+          },
+          {
+            "id": "6",
+            "label_fr": "1 agent sécurité / 5 000 visiteurs",
+            "label_ar": "1 حارس أمن / 5000 زائر",
+            "is_error": true
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "Un espace de repli permet de gérer les imprévus.",
+        "ar": "تتيح القاعة البديلة التعامل مع الطوارئ."
+      }
+    },
+    "f3ae2dbe-48d5-4e32-ac5a-917a2145a3d4": {
+      "type": "matching",
+      "options": {
+        "pairs": [
+          {
+            "left_fr": "Conférence de presse",
+            "left_ar": "الندوة الصحفية",
+            "right_fr": "Sarah",
+            "right_ar": "سارة"
+          },
+          {
+            "left_fr": "Réseaux sociaux",
+            "left_ar": "شبكات التواصل",
+            "right_fr": "Sarah",
+            "right_ar": "سارة"
+          },
+          {
+            "left_fr": "Visite à l’hôpital",
+            "left_ar": "زيارة المستشفى",
+            "right_fr": "Imam",
+            "right_ar": "إمام"
+          },
+          {
+            "left_fr": "Fermeture de la source",
+            "left_ar": "إغلاق المنبع",
+            "right_fr": "Hassan",
+            "right_ar": "حسن"
+          },
+          {
+            "left_fr": "Rapport",
+            "left_ar": "إعداد التقرير",
+            "right_fr": "Fatima",
+            "right_ar": "فاطمة"
+          },
+          {
+            "left_fr": "Leçons apprises",
+            "left_ar": "استخلاص الدروس",
+            "right_fr": "Fatima",
+            "right_ar": "فاطمة"
+          },
+          {
+            "left_fr": "Données",
+            "left_ar": "البيانات",
+            "right_fr": "Youssef",
+            "right_ar": "يوسف"
+          },
+          {
+            "left_fr": "Coordination des hôpitaux",
+            "left_ar": "تنسيق المستشفيات",
+            "right_fr": "Dr Karim",
+            "right_ar": "الدكتور كريم"
+          }
+        ]
+      },
+      "explanation": {
+        "fr": "Un même membre peut recevoir deux tâches qui mobilisent la même expertise.",
+        "ar": "يمكن إسناد مهمتين إلى الشخص نفسه حين تتطلبان الخبرة ذاتها."
+      }
+    },
+    "7ba03b94-1c0a-4bac-8f5c-c6821463bec2": {
+      "type": "time_attack",
+      "question_fr": "Évaluations flash en startup — Trois clients demandent une nouveauté coûteuse. Première vérification ?",
+      "question_ar": "تقييمات سريعة في الشركة الناشئة — طلب ثلاثة زبائن ميزة مكلفة. ما أول خطوة للتحقق؟",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "Tester l’intérêt sur un échantillon plus large",
+          "label_ar": "اختبار الاهتمام لدى عيّنة أوسع"
+        },
+        {
+          "id": "B",
+          "label_fr": "Généraliser leur avis à toute la clientèle",
+          "label_ar": "تعميم رأيهم على جميع الزبائن"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": {
+        "fr": "Une demande isolée est une hypothèse à tester.",
+        "ar": "الطلب المحدود فرضية تحتاج إلى اختبار."
+      }
+    },
+    "995401f0-9d89-4b83-8865-93154f8ee3a3": {
+      "type": "time_attack",
+      "question_fr": "Urgences isolées — Le réseau est coupé et les habitants sont inquiets. Comment coordonner les messages ?",
+      "question_ar": "حالات طوارئ معزولة — انقطعت الشبكة والسكان قلقون. كيف تنسّق الرسائل؟",
+      "options": [
+        {
+          "id": "A",
+          "label_fr": "Laisser chacun relayer les rumeurs disponibles",
+          "label_ar": "ترك كل شخص ينقل الشائعات المتداولة"
+        },
+        {
+          "id": "B",
+          "label_fr": "Fixer un relais identifié et une heure de mise à jour",
+          "label_ar": "تعيين جهة اتصال وموعد للتحديث"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": {
+        "fr": "Un relais connu facilite la vérification des informations.",
+        "ar": "تسهّل جهة الاتصال المعروفة التحقق من المعلومات."
+      }
+    },
+    "811ffc3a-5fe0-47bf-969f-c2433b0b6fee": {
+      "rubric": {
+        "fr": [
+          "Distinguer urgence et importance pour les six tâches",
+          "Expliquer le premier choix",
+          "Préciser quoi déléguer et à qui"
+        ],
+        "ar": [
+          "تمييز الاستعجال عن الأهمية في المهام الست",
+          "تبرير الأولوية الأولى",
+          "تحديد ما يمكن تفويضه ولمن"
+        ]
+      },
+      "choices": [
+        "Courriel du ministre (urgent et important)",
+        "Appel urgent d’un journaliste",
+        "Préparer la réunion de 11 h",
+        "Réserver une salle pour la semaine prochaine",
+        "Fournitures pour deux semaines en stock",
+        "Mettre à jour le site"
+      ]
+    },
+    "4ee82767-5edb-4526-b95c-0eee4e10459a": {
+      "rubric": {
+        "fr": [
+          "Nommer la décision et l’objectif",
+          "Décrire six étapes de la définition à l’exécution",
+          "Nommer un biais et une parade"
+        ],
+        "ar": [
+          "تحديد القرار والهدف",
+          "وصف ست خطوات من تحديد المشكلة حتى التنفيذ",
+          "تسمية تحيّز وطريقة للحد منه"
+        ]
+      }
+    },
+    "24165562-52b4-4f0e-af17-e03fcc744e68": {
+      "rubric": {
+        "fr": [
+          "Dire ce qui change et ce qui reste incertain",
+          "Reconnaître une inquiétude des salariés",
+          "Annoncer une prochaine étape datée"
+        ],
+        "ar": [
+          "توضيح ما سيتغير وما لم يُحسم",
+          "الاعتراف بأحد مخاوف العاملين",
+          "تحديد المرحلة التالية وموعدها"
+        ]
+      }
+    },
+    "abcca1d7-d9f6-4890-b558-258bfb3e522e": {
+      "rubric": {
+        "fr": [
+          "Fixer des priorités pour les 100 jours",
+          "Attribuer chaque action à une équipe",
+          "Prévoir une alerte et un point de suivi"
+        ],
+        "ar": [
+          "تحديد أولويات المئة يوم",
+          "تعيين فريق لكل إجراء",
+          "تحديد إشارة إنذار وموعد متابعة"
+        ]
+      }
+    },
+    "9c722418-4300-4fb6-964a-8d61427fb204": {
+      "rubric": {
+        "fr": [
+          "Proposer huit tâches de cuisine et de service",
+          "Classer chacune par urgence et importance",
+          "Justifier deux arbitrages et une délégation"
+        ],
+        "ar": [
+          "اقتراح ثماني مهام للمطبخ والخدمة",
+          "تصنيفها وفق الاستعجال والأهمية",
+          "تبرير مفاضلتين وتفويض واحد"
+        ]
+      }
+    },
+    "9df548e5-7945-41ba-aec2-749b631532ee": {
+      "rubric": {
+        "fr": [
+          "Appuyer la demande sur un indice du marché",
+          "Chiffrer un besoin de financement",
+          "Prévoir une équipe et des échéances"
+        ],
+        "ar": [
+          "الاستدلال على الطلب بمؤشر سوقي",
+          "تقدير حاجة التمويل بالأرقام",
+          "تحديد الفريق والمواعيد"
+        ],
+        "target": "80-120"
+      }
+    },
+    "5b6226e2-99b5-4bec-aa20-5a9a75aab441": {
+      "rubric": {
+        "fr": [
+          "Définir six actions réalistes pour Zineb",
+          "Classer les actions par priorité et faisabilité",
+          "Prévoir un point de suivi avec elle"
+        ],
+        "ar": [
+          "تحديد ستة إجراءات واقعية لزينب",
+          "ترتيبها حسب الأولوية وإمكان التنفيذ",
+          "الاتفاق معها على موعد للمتابعة"
+        ]
+      }
+    },
+    "5ba72525-f1ba-491e-ab5f-7ea4bdea8464": {
+      "rubric": {
+        "fr": [
+          "Relier sens, liens, humour et corps à des gestes",
+          "Illustrer apprentissage, créativité, espoir et spiritualité",
+          "Encourager sans imposer de choix"
+        ],
+        "ar": [
+          "ربط المعنى والعلاقات والفكاهة والجسد بأفعال",
+          "تقديم أمثلة للتعلم والإبداع والأمل والروحانية",
+          "التشجيع دون فرض الاختيارات"
+        ],
+        "target": "80-120"
+      }
+    },
+    "93d4836a-9bee-410e-8436-c15c61bfbc91": {
+      "rubric": {
+        "fr": [
+          "Citer une réussite observable du festival",
+          "Expliquer un écart avec le programme",
+          "Proposer un changement mesurable pour la prochaine édition"
+        ],
+        "ar": [
+          "ذكر نجاح ملموس للمهرجان",
+          "شرح اختلاف عن البرنامج",
+          "اقتراح تحسين قابل للقياس للدورة المقبلة"
+        ],
+        "target": "120-150"
+      }
+    },
+    "14a7dc95-4a3e-4b04-8931-ec39f7dab082": {
+      "rubric": {
+        "fr": [
+          "Illustrer une force d’Idris",
+          "Montrer une limite et son effet sur l’équipe",
+          "Conseiller un comportement observable"
+        ],
+        "ar": [
+          "توضيح نقطة قوة لإدريس بمثال",
+          "تحديد قصور وأثره على الفريق",
+          "اقتراح سلوك يمكن ملاحظته"
+        ]
+      }
+    },
+    "a3959f05-cb71-4da4-bdd2-6c360d1bde30": {
+      "rubric": {
+        "fr": [
+          "Distinguer force et faiblesse internes",
+          "Identifier opportunité et menace externes",
+          "Relier la recommandation au diagnostic SWOT"
+        ],
+        "ar": [
+          "تمييز قوة وضعف داخليين",
+          "تحديد فرصة وتهديد خارجيين",
+          "ربط التوصية بالتحليل الرباعي"
+        ],
+        "target": "150"
+      }
+    },
+    "5f5a77e8-96fb-45e4-bd3d-0fc5389ce141": {
+      "rubric": {
+        "fr": [
+          "Décrire une difficulté liée à l’isolement",
+          "Proposer une routine et un soutien collectif",
+          "Indiquer comment demander une aide adaptée"
+        ],
+        "ar": [
+          "وصف صعوبة مرتبطة بالعزلة",
+          "اقتراح روتين ودعم جماعي",
+          "توضيح كيفية طلب المساعدة المناسبة"
+        ],
+        "target": "200"
+      }
+    },
+    "80238199-f8b4-46f4-b8a6-fd8d6b7a5789": {
+      "rubric": {
+        "fr": [
+          "Relier énergie, eau et agriculture",
+          "Intégrer tourisme, économie bleue et éducation",
+          "Décrire un progrès observable en 2040"
+        ],
+        "ar": [
+          "ربط الطاقة بالماء والزراعة",
+          "إدماج السياحة والاقتصاد الأزرق والتعليم",
+          "وصف تقدم ملموس في أفق 2040"
+        ]
+      }
+    }
+  },
+  "terms": {
+    "Vrai": "صحيح",
+    "Faux": "خطأ",
+    "Pas de hiérarchie": "غياب التسلسل الإداري",
+    "Aucune spécialisation": "غياب التخصص",
+    "Feedback annuel": "ملاحظات سنوية",
+    "Recrutement sans essai": "توظيف دون تجربة",
+    "2 jours théorie puis production": "يومان نظريان ثم بدء الإنتاج",
+    "Turnover 80%": "معدل دوران الموظفين 80٪",
+    "Éthique": "الأخلاق",
+    "Philosophie": "الفلسفة",
+    "Enseigner": "التدريس",
+    "Geste": "الحركة المهنية",
+    "Gestion": "التدبير",
+    "Client": "الزبون",
+    "Innovation": "الابتكار",
+    "communauté": "المجتمع",
+    "participation": "مشاركة",
+    "périphérique": "هامشية",
+    "légitime": "مشروعة",
+    "Posture penchée": "وضعية منحنية",
+    "Ergonomique (TMS)": "مرتبط بوضعية العمل واضطرابات العضلات والمفاصل",
+    "Odeurs chimiques": "روائح كيميائية",
+    "Chimique": "كيميائي",
+    "Soleil direct": "الشمس المباشرة",
+    "Environnemental": "بيئي",
+    "Gestes répétitifs": "حركات متكررة",
+    "Biomécanique": "ميكانيكي حيوي",
+    "Cause immédiate de la chute ?": "ما السبب المباشر للسقوط؟",
+    "Maladresse": "قلة المهارة",
+    "Multi-facteurs (Fromage Suisse)": "تضافر عوامل متعددة وفق نموذج الجبن السويسري",
+    "Cause systémique ?": "ما السبب المرتبط بالمنظومة؟",
+    "Imprudence": "التهور",
+    "Absence de protocole sécurité": "غياب بروتوكول السلامة",
+    "Plan d’amélioration ?": "ما خطة التحسين؟",
+    "Punition": "العقاب",
+    "Equipement + Formation + Culture": "التجهيز والتكوين وثقافة السلامة",
+    "Humour": "الفكاهة",
+    "Sens (« Ma famille »)": "المعنى «أسرتي»",
+    "5h sans pause": "خمس ساعات دون استراحة",
+    "Boire quand on a soif": "الشرب عند الشعور بالعطش",
+    "Pas de gants": "دون قفازات",
+    "Zéro étirement": "غياب تمارين التمدد",
+    "alarme": "الإنذار",
+    "résistance": "المقاومة",
+    "épuisement": "الإنهاك",
+    "Tout moderniser": "تحديث كل شيء",
+    "Synthèse : Protéger santé + Garder techniques": "الجمع بين حماية الصحة والحفاظ على التقنيات",
+    "La fatigue": "التعب",
+    "Le stress": "التوتر",
+    "Erreur cognitive": "خطأ معرفي",
+    "Groupthink (Janis)": "التفكير الجمعي عند جانيس",
+    "Données manquantes lors de la collecte ?": "ما البيانات التي أُغفلت أثناء الجمع؟",
+    "Rien": "لا شيء",
+    "Compétences, coûts, concurrence": "المهارات والتكاليف والمنافسة",
+    "Pourquoi le vote 60/40 a échoué ?": "لماذا فشل التصويت بنسبة 60 مقابل 40؟",
+    "Malchance": "سوء الحظ",
+    "Biais de disponibilité + Groupthink": "تحيّز التوافر والتفكير الجمعي",
+    "Quelle approche Lean ?": "أي نهج رشيق نعتمد؟",
+    "Tout investir": "استثمار كل شيء",
+    "Phase pilote MVP": "تجربة منتج أولي قابل للاستخدام",
+    "Tramway comme Rabat": "ترامواي مثل الرباط",
+    "Conformité": "المسايرة",
+    "« Mon père faisait ainsi »": "«كان والدي يفعل ذلك»",
+    "Ancrage": "الارتساء",
+    "Choisir le plus célèbre": "اختيار الأشهر",
+    "Halo": "تأثير الهالة",
+    "15 amis": "15 صديقًا",
+    "100% de oui": "إجابات بنعم بنسبة 100٪",
+    "Zéro business plan": "لا خطة عمل",
+    "Instinct pur": "الحدس وحده",
+    "Qualité": "الجودة",
+    "Adaptation": "التكيّف",
+    "Coûts": "التكاليف",
+    "collecter": "جمع المعلومات",
+    "générer": "توليد الخيارات",
+    "feedback": "التغذية الراجعة",
+    "avocat du diable": "الناقد المعارض",
+    "Pas de chance": "سوء الحظ",
+    "Copier sans analyser le contexte spécifique.": "التقليد دون تحليل السياق الخاص",
+    "L’erreur": "الخطأ",
+    "Le biais cognitif": "التحيّز المعرفي",
+    "Trop d’étapes": "كثرة المراحل",
+    "Interactions imprévisibles experts/normes/patrimoine.": "تفاعلات يصعب توقعها بين الخبراء والمعايير والتراث",
+    "Historien -> E1": "المؤرخ ← المرحلة 1",
+    "Chimiste -> E2": "الكيميائي ← المرحلة 2",
+    "Maçon -> E3": "البنّاء ← المرحلة 3",
+    "Zelligeur -> E4": "صانع الزليج ← المرحلة 4",
+    "Pigments toxiques vs modernes. Type ?": "أصباغ سامة أم حديثة؟ ما طبيعة المسألة؟",
+    "Simple": "بسيطة",
+    "Dilemme éthique (Patrimoine vs Santé)": "معضلة أخلاقية بين التراث والصحة",
+    "Solution analytique ?": "ما الحل المبني على التحليل؟",
+    "Santé d'abord": "الصحة أولًا",
+    "Hybride : Aspect original + Composition sûre": "الحفاظ على المظهر الأصلي بتركيبة آمنة",
+    "Qui décide ?": "من يقرّر؟",
+    "Architecte seul": "المهندس المعماري وحده",
+    "Comité pluridisciplinaire": "لجنة متعددة التخصصات",
+    "Ciment Portland": "إسمنت بورتلاند",
+    "Budget sans imprévu": "ميزانية دون احتياط للطوارئ",
+    "Pas de documentation": "غياب التوثيق",
+    "Chef seul décideur": "المسؤول وحده يقرّر",
+    "minimalisme": "الحد الأدنى من التدخل",
+    "réversibilité": "قابلية التراجع",
+    "compatibilité": "التوافق",
+    "L’obliger": "إجباره",
+    "Couche visible traditionnelle + Structure moderne.": "طبقة خارجية تقليدية وبنية حديثة",
+    "Fondations": "الأساسات",
+    "Toiture": "السقف",
+    "Zelliges": "الزليج",
+    "Décoration": "الزخرفة",
+    "La pierre": "الحجر",
+    "La tradition": "التقاليد",
+    "Sono": "نظام الصوت",
+    "Conflit humain → Sono → Politique": "الخلاف البشري ثم الصوت ثم السياسة",
+    "Rivalité ancienne. Approche ?": "خصومة قديمة، ما النهج المناسب؟",
+    "Négociation de positions": "التفاوض انطلاقًا من المواقف",
+    "Cartographie des intérêts (Freeman)": "رسم خريطة المصالح وفق فريمان",
+    "Solution de synthèse ?": "ما الحل التوفيقي؟",
+    "Choisir un gagnant": "اختيار فائز",
+    "Exposition commune par étapes": "معرض مشترك على مراحل",
+    "Mesure de succès ?": "كيف نقيس النجاح؟",
+    "Ventes": "المبيعات",
+    "Réduction des incidents + Collaboration future": "انخفاض الحوادث واستمرار التعاون",
+    "Artisans": "الحرفيون",
+    "Cœur de métier": "جوهر النشاط",
+    "Public": "الجمهور",
+    "Bénéficiaires": "المستفيدون",
+    "Sponsors": "الرعاة",
+    "Financeurs": "المموّلون",
+    "État": "الدولة",
+    "Régulateurs": "الجهات المنظّمة",
+    "Zéro médiation": "غياب الوساطة",
+    "Budget 100% public": "تمويل عمومي بالكامل",
+    "Pas de plan de secours": "لا خطة بديلة",
+    "Exclusion des jeunes": "إقصاء الشباب",
+    "Identité": "الهوية",
+    "Artistes": "الفنانون",
+    "Logistique": "الخدمات اللوجستية",
+    "Marketing": "التسويق",
+    "émergence": "الانبثاق",
+    "boucle": "حلقة",
+    "rétroaction": "التغذية الراجعة",
+    "Mauvais artiste": "فنان سيئ",
+    "Désalignement attente public / environnement / performance.": "عدم توافق توقعات الجمهور والبيئة والأداء",
+    "La ville": "المدينة",
+    "La synthèse analytique": "التركيب التحليلي",
+    "51% = perte de contrôle": "51٪ تعني فقدان السيطرة",
+    "Non-concurrence 10 ans": "منع المنافسة لعشر سنوات",
+    "Rendement 500% en 3 ans": "عائد 500٪ في ثلاث سنوات",
+    "Signez avant vendredi (pression)": "وقّع قبل الجمعة تحت الضغط",
+    "hypothèse": "فرضية",
+    "mesurer": "القياس",
+    "pivoter": "تغيير الاتجاه",
+    "« Les Français sont arrogants ». Évaluez.": "قيّم مقولة «الفرنسيون متعجرفون».",
+    "Ressenti légitime mais généralisation abusive (50% biais).": "شعور مفهوم لكن التعميم مفرط، والتحيّز 50٪",
+    "Solution ?": "ما الحل؟",
+    "Formation": "التكوين",
+    "Médiation où chacun évalue ses biais + règles communes.": "وساطة يراجع فيها كل طرف تحيّزاته مع وضع قواعد مشتركة",
+    "Youssef (8/10)": "يوسف (8/10)",
+    "Omar (7/10)": "عمر (7/10)",
+    "Sarah (6/10)": "سارة (6/10)",
+    "Karim (5/10)": "كريم (5/10)",
+    "Caméras partout": "كاميرات في كل مكان",
+    "Bonus compétition toxique": "مكافآت تُذكي منافسة مؤذية",
+    "Formation en FR seulement": "التكوين بالفرنسية فقط",
+    "Capituler": "الاستسلام",
+    "Identifier ce qui est vrai, nuancer l’interprétation, compensation juste.": "التحقق من الوقائع وتدقيق التفسير وتقديم تعويض عادل",
+    "distance": "المسافة",
+    "individualisme": "الفردية",
+    "masculinité": "الذكورية",
+    "Karim est toxique. Gravité ?": "سلوك كريم مؤذٍ. ما درجة الخطورة؟",
+    "Normale": "عادية",
+    "Élevée (8/10) : pattern systémique.": "مرتفعة (8/10)، نمط متكرر في المنظومة",
+    "Approche ?": "ما النهج؟",
+    "Humilier": "الإهانة",
+    "Licenciement avec dignité et respect.": "إنهاء العمل بكرامة واحترام",
+    "L’empathie": "التعاطف",
+    "L’intelligence interculturelle": "الذكاء بين الثقافات",
+    "Bonne": "جيدة",
+    "Rationnelle (ancrage) mais offensive culturellement.": "منطقية من حيث الارتساء لكنها جارحة ثقافيًا",
+    "Céder à -55% en 2 min. Évaluation ?": "تخفيض السعر 55٪ في دقيقتين. ما تقييمك؟",
+    "OK": "مقبول",
+    "Mauvaise : pas de BATNA, panique.": "قرار سيئ بسبب الذعر وغياب بديل تفاوضي",
+    "Silence du client. Action ?": "صمت الزبون، ماذا تفعل؟",
+    "Baisser le prix": "تخفيض الثمن",
+    "Attendre (le silence est une arme).": "الانتظار لأن الصمت وسيلة تفاوض",
+    "Baisser prix 30%": "خفض الأسعار 30٪",
+    "Supprimer le thé": "إلغاء تقديم الشاي",
+    "Prix fixes au souk": "أسعار ثابتة في السوق",
+    "Montrer un défaut": "إظهار عيب",
+    "Crée confiance": "يبني الثقة",
+    "BATNA": "أفضل بديل تفاوضي",
+    "Donne pouvoir": "يمنح قوة تفاوضية",
+    "Walk away": "الانسحاب",
+    "Pression ultime": "أقصى درجات الضغط",
+    "Céder": "التنازل",
+    "« À ce prix, je vous en achète 100 ! Mais vous n’en trouverez pas. Mon prix est... »": "«بهذا الثمن أشتري منك مئة قطعة! لكنك لن تجدها. سعري هو…»",
+    "Expérience": "التجربة",
+    "Programme Fidélité": "برنامج ولاء",
+    "Prix Bas": "سعر منخفض",
+    "meilleure": "أفضل",
+    "alternative": "بديل",
+    "seuil": "عتبة",
+    "L’instinct": "الغريزة",
+    "La négociation évaluée": "التفاوض المبني على التقييم",
+    "Mariée panique (Priorité émotionnelle)": "هلع العروس، أولوية عاطفية",
+    "Hyperventilation. Action ?": "فرط التنفس، ما التصرف؟",
+    "Urgence": "حالة طارئة",
+    "4-7-8 + Présence silencieuse.": "تقنية 4-7-8 وحضور هادئ",
+    "« Je ne suis pas sûre ». Réponse ?": "«لست متأكدة». ماذا تقول؟",
+    "Normal": "هذا طبيعي",
+    "« Qu’est-ce qui t’a fait dire OUI au début ? »": "«ما الذي جعلك تقولين نعم في البداية؟»",
+    "Zéro Plan B": "غياب خطة بديلة",
+    "Gâteau non réfrigéré": "كعكة غير مبرّدة",
+    "Pas de marge temps": "لا هامش زمني",
+    "Pluie": "المطر",
+    "Impact haut / Contrôle bas": "أثر مرتفع وتحكّم ضعيف",
+    "DJ absent": "غياب منسق الموسيقى",
+    "Impact haut / Contrôle haut (backup)": "أثر مرتفع وتحكّم مرتفع بوجود بديل",
+    "Chaises abîmées": "كراسٍ تالفة",
+    "Impact bas / Contrôle haut": "أثر ضعيف وتحكّم مرتفع",
+    "respirer": "التنفس",
+    "évaluer": "التقييم",
+    "déléguer": "التفويض",
+    "Accepter": "القبول",
+    "Paiement 70% + livraison urgente. Fin de contrat.": "دفع 70٪ والتسليم العاجل وإنهاء العقد",
+    "Orage imminent. Action ?": "عاصفة وشيكة، ماذا تفعل؟",
+    "Minimiser": "التهوين",
+    "Bâches + Préparation intérieur (Plan B).": "أغطية وتجهيز فضاء داخلي بديل",
+    "Communication invités ?": "كيف تخبر الضيوف؟",
+    "Panique": "الذعر",
+    "Info transparente + Autonomie de choix.": "معلومات شفافة وحرية الاختيار",
+    "Sérénité mariée": "طمأنينة العروس",
+    "Sécurité": "السلامة",
+    "Ponctualité": "احترام المواعيد",
+    "Eisenhower": "أيزنهاور",
+    "Matrice Impact/Contrôle": "مصفوفة الأثر والتحكّم",
+    "Projet A (Profit max)": "المشروع A بأعلى ربح",
+    "Projet B (Impact social + Viabilité)": "المشروع B بأثر اجتماعي وقابلية للاستمرار",
+    "Opposition forte. Action ?": "معارضة قوية، كيف تتصرف؟",
+    "Évaluer les critiques, intégrer les 20% valides, rejeter le reste.": "تقييم الانتقادات وتبنّي الجزء الوجيه البالغ 20٪ ورفض الباقي",
+    "Vote final. Biais à éviter ?": "التصويت النهائي، ما التحيّز الواجب تفاديه؟",
+    "Objectivité": "الموضوعية",
+    "Biais de confirmation et effet de halo.": "تحيّز التأكيد وتأثير الهالة",
+    "Startup": "شركة ناشئة",
+    "Due diligence": "الفحص النافي للجهالة",
+    "Riad": "رياض",
+    "Interculturel": "التعامل بين الثقافات",
+    "Souk": "السوق",
+    "Palais": "القصر",
+    "Impact/Contrôle": "الأثر والتحكّم",
+    "Jugement sans preuve": "حكم دون دليل",
+    "Généralisation culturelle": "تعميم ثقافي",
+    "Concession sans BATNA": "تنازل دون بديل تفاوضي",
+    "Intégrité": "النزاهة",
+    "Nuance": "الدقة في التمييز",
+    "Rapidité": "السرعة",
+    "critères": "معايير",
+    "preuves": "أدلة",
+    "justification": "تبرير",
+    "D’accord": "أوافق",
+    "« On peut tout évaluer si on a les bons indicateurs (quantis ou qualis). »": "«يمكن تقييم كل شيء بمؤشرات مناسبة، كمية أو نوعية.»",
+    "Le Jugement Évaluatif": "الحكم التقييمي",
+    "Départ 12h (chaleur)": "الانطلاق ظهرًا في الحر",
+    "1 seul véhicule": "مركبة واحدة",
+    "Pas de plan B": "لا خطة بديلة",
+    "Ombre": "الظل",
+    "Eau": "الماء",
+    "Moral": "المعنويات",
+    "Nourriture": "الغذاء",
+    "Apprendre sans écrit. Semaine 1 ?": "تعلّم دون كتابة، ماذا نفعل في الأسبوع الأول؟",
+    "Manuels": "الكتيّبات",
+    "Observation + Tutoring + Création perso.": "الملاحظة والمواكبة وإبداع شخصي",
+    "Suivi progrès ?": "كيف نتابع التقدم؟",
+    "Rapports": "التقارير",
+    "Tableau mural couleurs (Vert/Jaune/Rouge).": "لوحة جدارية بالأخضر والأصفر والأحمر",
+    "Séparer": "الفصل",
+    "But supra-ordonné : Projet commun irrésistible.": "هدف جامع يتمثل في مشروع مشترك جذاب",
+    "respect": "الاحترام",
+    "consensus": "التوافق",
+    "transmission": "نقل المعرفة",
+    "Zéro digital": "غياب الحضور الرقمي",
+    "Packaging inexistant": "لا تغليف",
+    "Prix trop bas": "سعر منخفض جدًا",
+    "Critères mentore ?": "ما معايير اختيار المرشدة؟",
+    "Technique seule": "التقنية وحدها",
+    "Expérience + Patience + Bienveillance.": "الخبرة والصبر وحسن المعاملة",
+    "Évaluation ?": "كيف نقيّم؟",
+    "Examen": "امتحان",
+    "Rencontre orale + Feedback collectif.": "لقاء شفهي وملاحظات جماعية",
+    "Stabiliser": "تثبيت النشاط",
+    "Former Mentores": "تكوين المرشدات",
+    "Essaimage": "نشر التجربة",
+    "E-commerce": "التجارة الإلكترونية",
+    "La chanson": "الأغنية",
+    "La communauté": "المجتمع",
+    "Attente": "الانتظار",
+    "Rubans 3 couleurs : Rouge (Urgent), Jaune, Vert.": "أشرطة بثلاثة ألوان، الأحمر للعاجل ثم الأصفر والأخضر",
+    "Douleur abdominale. 5Q ?": "ألم بطني، ما الأسئلة الخمسة؟",
+    "Vagues": "أسئلة مبهمة",
+    "Où? Quand? Fièvre? Sang? Antécédents?": "أين؟ متى؟ هل توجد حمى؟ دم؟ سوابق؟",
+    "Hélico dans 4h. Plan ?": "وصول المروحية بعد أربع ساعات، ما الخطة؟",
+    "0-1h: Semi-assis ; 1-2h: IV ; 2-4h: Signal SOS.": "الساعة الأولى وضعية نصف جلوس، الثانية تسريب وريدي، ومن الثانية إلى الرابعة إشارة استغاثة",
+    "Tech": "التقنية",
+    "Profil respecté + Formation 5j + Kit (Rubans, Radio).": "شخص يحظى بالاحترام وتكوين خمسة أيام وحقيبة أشرطة ومذياع اتصال",
+    "SMS Protocole + Photos + Appel vocal local.": "بروتوكول برسالة قصيرة وصور ومكالمة صوتية محلية",
+    "nuire": "الإضرار",
+    "traiter": "العلاج",
+    "consentement": "الموافقة",
+    "Zéro radio": "غياب الاتصال اللاسلكي",
+    "Pas de stock meds": "نفاد الأدوية",
+    "Isolement psy": "العزلة النفسية",
+    "Confinement ?": "هل يُفرض الحجر؟",
+    "Strict": "صارم",
+    "Distanciation + Masques tissu + Drap rouge (SOS).": "تباعد وكمامات قماشية وقطعة قماش حمراء للاستغاثة",
+    "Logistique ?": "كيف تُنظَّم الإمدادات؟",
+    "Attendre": "الانتظار",
+    "Dépôt vivres par moto à point relais.": "نقل المؤن بدراجة نارية إلى نقطة تسليم",
+    "Le médicament": "الدواء",
+    "La médecine humaine": "الطب الإنساني",
+    "Moto-pompe essence": "مضخة تعمل بالبنزين",
+    "Camions-citernes": "شاحنات صهريجية",
+    "Pompe solaire (20k) + Réservoir (15k) + Gravité (10k) + Maintenance (5k).": "مضخة شمسية بـ20 ألفًا وخزان بـ15 ألفًا وتوزيع بالجاذبية بـ10 آلاف وصيانة بـ5 آلاف",
+    "Panne solaire pleine chaleur. Diagnostic sans outils ?": "تعطّل النظام الشمسي في الحر، كيف تشخّص المشكلة دون أدوات؟",
+    "Attendre technicien": "انتظار التقني",
+    "Visuel (connexions), Propreté (sable), État batterie, Sentir les surtensions.": "فحص التوصيلات بصريًا ونظافة الألواح من الرمل وحالة البطارية وملاحظة علامات ارتفاع الجهد",
+    "Créez un système de backup.": "صمّم نظامًا احتياطيًا.",
+    "Improviser": "الارتجال",
+    "Batteries supp, Rationnement (distribution frais), Priorité vitale (boisson).": "بطاريات إضافية وتقنين التوزيع في أوقات البرودة وإعطاء الأولوية للشرب",
+    "Plan de communication aux villageois.": "ضع خطة تواصل مع السكان.",
+    "Cacher": "الإخفاء",
+    "Annonce orale : 24h rép, 2L/pers, priorité enfants/malades.": "إعلان شفهي عن الإصلاح خلال 24 ساعة ولترين لكل شخص مع أولوية الأطفال والمرضى",
+    "simplicité": "البساطة",
+    "existant": "المتاح",
+    "zéro": "صفر",
+    "partagées": "مشتركة",
+    "local": "محلي",
+    "évolutivité": "قابلية التوسّع",
+    "contexte": "السياق",
+    "Direction": "الإدارة",
+    "CEO (vision)": "المدير العام للرؤية",
+    "Technique": "التقنية",
+    "CTO (terrain)": "المدير التقني للميدان",
+    "Contact": "التواصل",
+    "Commercial (villages)": "مسؤول المبيعات للقرى",
+    "Savoir": "المعرفة",
+    "Formateur (villageois)": "مدرّب السكان",
+    "Pérennité": "الاستمرارية",
+    "Maintenance local": "الصيانة المحلية",
+    "Argumenter technique": "الاحتجاج بحجج تقنية",
+    "Démonstration : petit panneau pour mosquée/école. Impliquer notables.": "تجربة لوح صغير للمسجد أو المدرسة وإشراك وجهاء القرية",
+    "Four solaire.": "فرن شمسي",
+    "Carton + alu + vitre + noir. 1-3h.": "كرتون وألمنيوم وزجاج ولون أسود، من ساعة إلى ثلاث",
+    "Bois rare": "خشب نادر",
+    "Chargeur téléphone solaire.": "شاحن هاتف شمسي",
+    "Panneau recyclé (10-20W) + régulateur + USB.": "لوح معاد الاستخدام بقدرة 10 إلى 20 واط ومنظّم ومنفذ USB",
+    "Batterie jetable": "بطارية أحادية الاستخدام",
+    "Réfrigérateur désertique.": "ثلاجة صحراوية",
+    "Pots terre + sable mouillé (Zeer). Évaporation.": "جرّتان فخاريتان ورمل مبلّل للتبريد بالتبخر",
+    "Frigo élec": "ثلاجة كهربائية",
+    "Éclairage public.": "إنارة عمومية",
+    "Panneau 20W + batterie + LED + crépusculaire.": "لوح 20 واط وبطارية ومصباح LED وحساس للغسق",
+    "Kérosène": "الكيروسين",
+    "Le feu": "النار",
+    "Le soleil": "الشمس",
+    "La chaleur": "الحرارة",
+    "L’énergie": "الطاقة",
+    "Plan standard": "خطة تقليدية",
+    "1) SOLEIL (Énergie), 2) OASIS (Eau/Agri), 3) CARAVANE (Tourisme), 4) TRIBU (Édu), 5) ÉTOILE (Connectivité).": "1) الشمس للطاقة، 2) الواحة للماء والزراعة، 3) القافلة للسياحة، 4) القبيلة للتعليم، 5) النجمة للاتصال",
+    "Budget -50%. Créez une réponse.": "انخفضت الميزانية إلى النصف. اقترح حلًا.",
+    "Réduire tout": "خفض كل البنود",
+    "Phasage : Axe SOLEIL + Axe TRIBU (revenus/emplois) financent la suite.": "التنفيذ على مراحل، يمول محورا الشمس والقبيلة بقية الخطة عبر الدخل والعمل",
+    "Opposant : « Ignore les traditions ». Réponse ?": "يقول معارض «تتجاهلون التقاليد». كيف تردّ؟",
+    "Nier": "الإنكار",
+    "CARAVANE valorise culture, TRIBU s’appuie sur structure sociale. On amplifie.": "القافلة تبرز الثقافة والقبيلة تستند إلى البنية الاجتماعية، فنقوّيهما",
+    "Jeune sans diplôme : « Et moi ? » Réponse ?": "يسأل شاب بلا شهادة «وماذا عني؟». كيف تجيبه؟",
+    "Vague": "إجابة غامضة",
+    "TRIBU te forme (6 mois), SOLEIL t’emploie, ÉTOILE t’incube. Entrepreneur en 2 ans.": "تكوّنك القبيلة ستة أشهر وتشغّلك الشمس وتحتضنك النجمة لتصبح مقاولًا خلال سنتين",
+    "Stratégique": "استراتيجي",
+    "Wali + chefs d’axes": "الوالي ورؤساء المحاور",
+    "Comité experts": "لجنة الخبراء",
+    "Citoyen": "مواطن",
+    "Représentants élus": "ممثلون منتخبون",
+    "Fréquence": "الوتيرة",
+    "Trimestrielle": "كل ثلاثة أشهر",
+    "Décision": "القرار",
+    "Consensus (75%)": "توافق بنسبة 75٪",
+    "Sécheresse (stockage eau)": "الجفاف وتخزين الماء",
+    "Financement (fonds réserve)": "التمويل وصندوق الاحتياط",
+    "Résistance locale (médiation)": "المقاومة المحلية والوساطة",
+    "Panne tech (maintenance locale)": "العطل التقني والصيانة المحلية",
+    "Instabilité pol (transparence)": "عدم الاستقرار السياسي والشفافية",
+    "Urgence sanitaire (kits pré-positionnés)": "الطوارئ الصحية والحقائب المجهزة مسبقًا",
+    "Étude d'impact": "دراسة الأثر",
+    "inputs": "المدخلات",
+    "activités": "الأنشطة",
+    "outputs": "المخرجات",
+    "outcomes": "النتائج",
+    "impact": "الأثر",
+    "Technocratique": "تكنوقراطي",
+    "« Le désert devient bénédiction (Soleil/Espace). Projets pilotes, formation, emploi. »": "«الصحراء تصبح نعمة بفضل الشمس والمساحة. مشاريع تجريبية وتكوين وفرص عمل.»",
+    "Crue soudaine, village isolé.": "فيضان مفاجئ يعزل قرية",
+    "Hélico évac + vivres parachutés + ponton.": "إجلاء بالمروحية وإنزال مؤن بالمظلات وجسر عائم",
+    "Attendre évaluation": "انتظار التقييم",
+    "Conflit tribus sur un puits.": "خلاف قبلي حول بئر",
+    "Décret": "مرسوم",
+    "Chaudière mixte (tribus+experts). Patrouille de paix.": "هيئة مشتركة تضم القبائل والخبراء ودورية لحفظ السلم",
+    "Ferme crevettes vs Lagune.": "مزرعة روبيان أم حماية البحيرة؟",
+    "Refuser sauf étude impact irréprochable + compensation.": "الرفض ما لم تتوفر دراسة أثر دقيقة وتعويض",
+    "Pénurie de profs.": "نقص الأساتذة",
+    "Former assistants locaux + salaire attractif + logement.": "تكوين مساعدين محليين وأجر جذاب وسكن",
+    "Recrutement national": "توظيف وطني",
+    "Arrivée massive migrants.": "وصول أعداد كبيرة من المهاجرين",
+    "Réquisition tentes prot civile + coordination ONG + aide nat.": "تعبئة خيام الوقاية المدنية والتنسيق مع الجمعيات وطلب دعم وطني",
+    "Attendre ordres": "انتظار التعليمات",
+    "L’innovation": "الابتكار",
+    "La créativité": "الإبداع",
+    "L’imagination": "الخيال",
+    "Le génie": "العبقرية",
+    "3 gilets pour 5. Action ?": "ثلاث سترات لخمسة أشخاص، ما التصرف؟",
+    "Tous": "الجميع",
+    "3 moins bons nageurs = gilets. Moi et le meilleur nageur sans.": "السترات لأضعف ثلاثة سبّاحين، وأبقى أنا وأفضل سبّاح دون سترة",
+    "Moral équipe ?": "ماذا عن معنويات الفريق؟",
+    "« On va s’en sortir. Racontez votre meilleur souvenir. »": "«سنتجاوز المحنة. احكوا أجمل ذكرياتكم.»",
+    "marin": "بحّار",
+    "peurs": "مخاوف",
+    "horizon": "الأفق",
+    "Long discours": "خطاب طويل",
+    "« Stop. On respire. Chacun raconte, puis on partage la prise. »": "«توقّفوا ولنتنفّس. ليروِ كل واحد قصته ثم نقتسم الصيد.»",
+    "Gilets non vérifiés": "سترات لم تُفحص",
+    "Pas de radio secours": "غياب جهاز اتصال احتياطي",
+    "Zéro formation": "انعدام التكوين",
+    "Gilet": "سترة نجاة",
+    "Radio": "جهاز اتصال لاسلكي",
+    "La force": "القوة",
+    "La Maîtrise (Sagesse)": "التمكّن والحكمة",
+    "Diagnostic 3Q ?": "ما أسئلة التشخيص الثلاثة؟",
+    "Origine? Concentration? Dynamique?": "ما المصدر؟ ما التركيز؟ كيف يتطور؟",
+    "Solutions ?": "ما الحلول؟",
+    "Palliative": "حلول مؤقتة",
+    "Filtres source + Valorisation biogaz.": "مرشحات عند المصدر وإنتاج الغاز الحيوي",
+    "Plus touristes → dégradation → moins touristes": "زيادة السياح ثم التدهور ثم تراجع السياح",
+    "Béton → moins d’attrait": "الإسمنت يقلّل الجاذبية",
+    "Bruit → départ faune": "الضجيج يطرد الحيوانات",
+    "phytoplancton": "العوالق النباتية",
+    "poissons": "الأسماك",
+    "oiseaux": "الطيور",
+    "Refus": "الرفض",
+    "« Éco-conception + 5% fonds lagune. Gagnant-gagnant. »": "«تصميم بيئي و5٪ لصندوق البحيرة، فالجميع رابح.»",
+    "Diversité": "التنوّع",
+    "Connectivité": "الترابط",
+    "Redondance": "تعدد البدائل الاحتياطية",
+    "Taille": "الحجم",
+    "La vue": "البصر",
+    "La Pensée Systémique": "التفكير المنظومي",
+    "Déchets non valorisés": "نفايات غير مستغلّة",
+    "Énergie fossile": "الطاقة الأحفورية",
+    "Mono-culture": "الزراعة الأحادية",
+    "Eau perdue": "هدر المياه",
+    "Transport lointain": "النقل لمسافات بعيدة",
+    "Obsolescence": "التقادم",
+    "compost": "سماد عضوي",
+    "panneaux solaires": "ألواح شمسية",
+    "bassins extensibles": "أحواض قابلة للتوسعة",
+    "clients locaux": "زبائن محليون",
+    "maintenance interne": "صيانة داخلية",
+    "mutualisation d’outils": "تقاسم الأدوات",
+    "emballages biodégradables": "أغلفة قابلة للتحلّل الحيوي",
+    "« 2M DH, remboursable en 5 ans. ROI écologique : économie d’eau de 70%. ROI financier : marge doublée label éco-circulaire. »": "«مليونا درهم تُسدّد خلال خمس سنوات. العائد البيئي توفير 70٪ من الماء والمالي مضاعفة الهامش بعلامة الاقتصاد الدائري البيئي.»",
+    "« Prêtez-nous 2M DH car nous sauvons la planète, même si ce n'est pas rentable. »": "«أقرضونا مليوني درهم لأننا ننقذ الكوكب ولو لم نحقّق ربحًا.»",
+    "Lot plus petit à prix réduit + échantillon": "دفعة أصغر بسعر مخفّض مع عيّنة",
+    "Baisser le prix sans contrepartie": "خفض السعر دون مقابل",
+    "Client refuse car trop cher.": "يرفض الزبون بسبب ارتفاع الثمن.",
+    "S'aligner sur le prix": "مسايرة السعر",
+    "Mettre en avant certification et traçabilité": "إبراز الشهادة وإمكانية التتبّع",
+    "Concurrent à -20%.": "منافس أقل سعرًا بنسبة 20٪",
+    "Accepter avec intérêt 3% + avance": "القبول بفائدة 3٪ ودفعة مقدّمة",
+    "Refuser net": "الرفض القاطع",
+    "Client demande 90 jours de délai.": "يطلب الزبون مهلة 90 يومًا.",
+    "Alternative locale ou récupération": "بديل محلي أو إعادة استعمال",
+    "Accepter la hausse sans négocier": "قبول الزيادة دون تفاوض",
+    "Hausse 30% matière première.": "ارتفاع ثمن المادة الأولية 30٪",
+    "1) Réduction des déchets (triple impact)": "1) تقليص النفايات بأثر ثلاثي",
+    "2) Énergie renouvelable": "2) الطاقة المتجددة",
+    "3) Sécurité des travailleurs": "3) سلامة العاملين",
+    "4) Égalité salariale": "4) المساواة في الأجور",
+    "5) Formation continue": "5) التكوين المستمر",
+    "6) Achats locaux": "6) المشتريات المحلية",
+    "7) Mécénat": "7) الرعاية",
+    "8) Bilan carbone": "8) الحصيلة الكربونية",
+    "Le recyclage": "إعادة التدوير",
+    "L’économie circulaire": "الاقتصاد الدائري",
+    "Pas de double vérification": "غياب التحقق المزدوج",
+    "Gants non adaptés au froid": "قفازات لا تناسب البرد",
+    "Echelles non certifiées": "سلالم غير معتمدة",
+    "Absence de balisage zone danger": "غياب علامات تحدد منطقة الخطر",
+    "Pas de téléphone satellite": "لا هاتف بالأقمار الصناعية",
+    "Formation trop rare (annuelle)": "تكوين متباعد مرّة في السنة",
+    "Pas de retour d’expérience formalisé": "غياب توثيق الدروس المستفادة",
+    "vision long terme": "رؤية بعيدة المدى",
+    "R&D": "البحث والتطوير",
+    "acceptation locale": "القبول المحلي",
+    "financement": "التمويل",
+    "bilan carbone": "الحصيلة الكربونية",
+    "Technique : pose différée (reproduction) + gainage. Social : comité de suivi + compensation.": "تقنيًا تأجيل التركيب خلال التكاثر وتغليف الكابلات، واجتماعيًا لجنة متابعة وتعويض",
+    "Offrir un chèque sans changer la technique.": "تقديم شيك دون تغيير التقنية",
+    "Couper lignes non critiques": "فصل الخطوط غير الأساسية",
+    "Ignorer": "التجاهل",
+    "Surtension sur le réseau.": "ارتفاع الجهد في الشبكة",
+    "Couper alim + pompiers": "قطع التغذية والاتصال بالإطفاء",
+    "Arroser immédiatement": "رش الماء فورًا",
+    "Incendie au pied d’une éolienne.": "حريق عند قاعدة توربين رياح",
+    "Arrêt complet parc + inspection": "إيقاف المحطة بالكامل وفحصها",
+    "Continuer la production": "مواصلة الإنتاج",
+    "Chute de pale (pas de blessé).": "سقوط شفرة دون إصابات",
+    "Mode manuel local + isolement": "تشغيل يدوي محلي وعزل النظام",
+    "Redémarrer le serveur": "إعادة تشغيل الخادم",
+    "Cyberattaque sur pilotage.": "هجوم إلكتروني على نظام التحكّم",
+    "1) Solaire (abondant)": "1) الطاقة الشمسية لوفرتها",
+    "2) Éolien (vent régulier)": "2) طاقة الرياح لانتظامها",
+    "3) Hydrolien (courant)": "3) طاقة التيارات المائية",
+    "4) Biomasse (algues)": "4) الكتلة الحيوية من الطحالب",
+    "5) Stockage batterie": "5) التخزين بالبطاريات",
+    "6) Réseau intelligent": "6) الشبكة الذكية",
+    "7) Énergie marémotrice": "7) طاقة المد والجزر",
+    "8) Géothermie peu profonde": "8) الطاقة الحرارية الأرضية السطحية",
+    "9) Hydrogène vert": "9) الهيدروجين الأخضر",
+    "10) Nucléaire": "10) الطاقة النووية",
+    "L’air": "الهواء",
+    "Le vent": "الرياح",
+    "Solaire ne produit pas la nuit": "الطاقة الشمسية لا تنتج كهرباء ليلًا",
+    "Dessalement trop énergivore": "التحلية تستهلك طاقة مفرطة",
+    "Algoculture non rentable": "استزراع الطحالب غير مربح",
+    "Tourisme durable peu attractif": "السياحة المستدامة قليلة الجاذبية",
+    "Jeunes préfèrent la ville": "الشباب يفضّلون المدينة",
+    "Femmes refusent de travailler": "النساء يرفضن العمل",
+    "Lagune polluée irrécupérable": "تلوّث البحيرة غير قابل للإصلاح",
+    "Pêcheurs conservateurs": "الصيادون محافظون",
+    "Vent imprévisible": "الرياح غير متوقعة",
+    "Budget insuffisant": "الميزانية غير كافية",
+    "calme": "الهدوء",
+    "intuition": "الحدس",
+    "systèmes": "المنظومات",
+    "parties prenantes": "الأطراف المعنية",
+    "création": "الإبداع",
+    "adaptation": "التكيّف",
+    "silence": "الصمت",
+    "présence": "الحضور",
+    "confiance": "الثقة",
+    "humour": "الفكاهة",
+    "Aigu": "حادّ",
+    "Chronique": "مزمن",
+    "Rabat : type de stress ?": "الرباط، ما نوع التوتر؟",
+    "STOP": "توقّف",
+    "GO": "انطلق",
+    "Chefchaouen : technique ?": "شفشاون، ما التقنية؟",
+    "Systémique": "منظومي",
+    "Linéaire": "خطّي",
+    "Fès : analyse ?": "فاس، ما نوع التحليل؟",
+    "Multicritère": "متعدد المعايير",
+    "Unicritère": "أحادي المعيار",
+    "Marrakech : évaluation ?": "مراكش، ما نوع التقييم؟",
+    "Frugale": "مقتصد",
+    "Coûteuse": "مكلف",
+    "Laâyoune : création ?": "العيون، ما نمط الابتكار؟",
+    "Maîtrise": "التمكّن",
+    "Apprentissage": "التعلّم",
+    "Dakhla : état final ?": "الداخلة، ما الحالة النهائية؟",
+    "1) Connaître (Rabat)": "1) المعرفة (الرباط)",
+    "2) Appliquer (Chefchaouen)": "2) التطبيق (شفشاون)",
+    "3) Analyser (Fès)": "3) التحليل (فاس)",
+    "4) Évaluer (Marrakech)": "4) التقييم (مراكش)",
+    "5) Créer (Laâyoune)": "5) الإبداع (العيون)",
+    "6) Maîtriser (Dakhla)": "6) التمكّن (الداخلة)",
+    "La sagesse": "الحكمة",
+    "La compétence": "الكفاءة"
+  }
+}

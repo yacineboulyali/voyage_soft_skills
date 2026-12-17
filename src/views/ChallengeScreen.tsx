@@ -1,3 +1,4 @@
+import GuidedPractice from './GuidedPractice';
 import {sameSequence,sameSelection} from '../localExercises.mjs';
 import { useState, useEffect, useRef, useCallback, type FC, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -746,6 +747,13 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
         <button onClick={onBack} className="btn-voyage-accent px-12 py-4 uppercase font-black tracking-tight">{translations[language].back}</button>
       </div>
     );
+  }
+
+  if(challenge?.rubric){
+    return <GuidedPractice key={challenge.id} id={challenge.id} ar={language==='ar'}
+      title={challenge.question} position={[(currentIdx+1),questions.length].join('/')}
+      criteria={challenge.rubric} items={normalizedOptions.map(o=>o.text).filter(Boolean)}
+      next={handleNext} back={onBack}/>;
   }
 
   if(challenge?.reflection){

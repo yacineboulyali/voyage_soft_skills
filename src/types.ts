@@ -132,6 +132,7 @@ export type Challenge = {
   illustration_url?: string;
   time_limit_sec?: number;
   soft_skills_impact?: any;
+  rubric?: import('./views/GuidedPractice').Rubric;
   reflection?: boolean;
   fallback?: boolean;
   steps?: {
