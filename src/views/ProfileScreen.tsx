@@ -1026,7 +1026,7 @@ export default function ProfileScreen({ onBack, onSettings, onShowBadges, onLogo
           </motion.button>
         </div>
 
-        {/* Logout Button */}
+        {session && (
         <div className="pt-8 pb-32">
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -1048,7 +1048,7 @@ export default function ProfileScreen({ onBack, onSettings, onShowBadges, onLogo
               </span>
             </div>
           </motion.button>
-        </div>
+        </div>)}
 
         <AnimatePresence>
           {showDevModal && (

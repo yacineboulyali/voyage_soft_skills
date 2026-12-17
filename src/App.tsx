@@ -55,7 +55,7 @@ const guestSession = {
 };
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState<Screen>(Screen.Splash);
+  const [currentScreen, setCurrentScreen] = useState<Screen>(localMode ? Screen.Map : Screen.Splash);
   const [selectedCity, setSelectedCity] = useState<City | null>(null); 
   const [selectedMission, setSelectedMission] = useState<Mission | null>(null);
   const [completedMissions, setCompletedMissions] = useState<string[]>([]);
@@ -66,7 +66,7 @@ export default function App() {
   const [missionSummary, setMissionSummary] = useState<MissionCompletionSummary | null>(null);
   const [redoQuestionIds, setRedoQuestionIds] = useState<string[] | undefined>(undefined);
   const [showFullscreenPrompt, setShowFullscreenPrompt] = useState(false);
-  const [fullscreenShownOnce, setFullscreenShownOnce] = useState(false);
+  const [fullscreenShownOnce, setFullscreenShownOnce] = useState(localMode);
 
 
   useEffect(() => {
