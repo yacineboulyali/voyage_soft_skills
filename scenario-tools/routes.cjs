@@ -58,7 +58,8 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  await p.addInitScript(l=>localStorage.setItem('voyage-language',l),lang);
  await p.goto(site,{waitUntil:'domcontentloaded'});
  const seen=new Set(),poses=new Set();let graded=0,review=0;
- for(let i=0;i<30;i++){
+ const limit=Number(process.env.MISSIONS||30);
+ for(let i=0;i<limit;i++){
  if(i)await p.reload({waitUntil:'domcontentloaded'});
  try{
  await p.locator('h3').nth(Math.floor(i/5)).locator('../..').locator('div.group').first().evaluate(e=>e.click());
@@ -79,10 +80,13 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  const pose=get('canvas').dataset.pose;
  if(seen.has(key)&&poses.has(pose))return;
  const c=get('canvas');
- for(let j=0;j<300&&(!a.currentTime||c.width===300||!get('p[aria-live]').style.backgroundSize);j++)await new Promise(r=>setTimeout(r,40));
- check(a.currentTime>0&&a.duration>0&&c.width>300,'media '+key);
+ for(let j=0;j<1200&&(!a.currentTime||c.dataset.rendered!==pose||!get('p[aria-live]').style.backgroundSize);j++)await new Promise(r=>setTimeout(r,40));
+ check(a.currentTime>0&&a.duration>0&&c.dataset.rendered===pose&&c.width>300,'media '+key);
  const snapshot=c.toDataURL();
- await new Promise(r=>setTimeout(r,180));
+ for(let attempt=0;attempt<12;attempt++){
+   await new Promise(r=>setTimeout(r,100));
+   if(snapshot!==c.toDataURL())break;
+ }
  check(snapshot.length>10000&&snapshot!==c.toDataURL(),'static '+key);
  seen.add(key);poses.add(pose);
  }
@@ -114,7 +118,7 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  const [a,b,state]=await exercises(p,lang,i);assert.equal(state,'completed');graded+=a;review+=b;console.log(lang,i+1,seen.size,poses.size,graded,review);
  }catch(e){console.log('FAIL',lang,i,e.message.slice(0,180),(await p.locator('body').innerText()).slice(-200));throw e}
  }
- assert.deepEqual(errors,[]);assert.equal(graded+review,303);if(!process.env.QUICK){assert.equal(seen.size,47);assert.equal(poses.size,16)};
+ assert.deepEqual(errors,[]);if(limit<30)return;assert.equal(graded+review,303);if(!process.env.QUICK){assert.equal(seen.size,47);assert.equal(poses.size,16)};
  }));
  }finally{await browser.close();process.exitCode=0}
 })().catch(e=>{console.error(e.message);process.exitCode=1})

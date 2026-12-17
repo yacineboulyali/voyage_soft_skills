@@ -85,6 +85,14 @@ export default function Portrait({pose,voice,clip}:Props){
  if(!reduced.matches)frame=requestAnimationFrame(paint);
  }
  function restart(){cancelAnimationFrame(frame);if(art.naturalWidth)paint(performance.now())}
+ const audio=voice.current;
+ if(audio)audio.dataset.waitingForPortrait='true';
+ function ready(){
+   if(disposed||!audio)return;
+   delete audio.dataset.waitingForPortrait;
+   audio.dispatchEvent(new Event('portraitready'));
+ }
+ art.onerror=ready;
  art.onload=()=>{if(disposed)return;el.width=art.naturalWidth;el.height=art.naturalHeight;
  c.drawImage(art,0,0);
  if(!['3','4','5'].includes(pose)&&!pose.startsWith('actor1')){
@@ -92,10 +100,11 @@ export default function Portrait({pose,voice,clip}:Props){
  const rgb=[0,1,2].map(k=>{let v=0;for(let i=k;i<data.length;i+=4)v+=data[i];return Math.round(v/20)});
  if(rgb[0]>155)tint='rgb('+rgb.join(',')+')';
  }
- restart()};
+ restart();
+ el.dataset.rendered=pose;
+ ready()};
  art.fetchPriority='high';
  art.src='/situation/'+pose+'.png';
- const audio=voice.current;
  const caption=audio?.nextElementSibling as HTMLElement|null;
  const progress=()=>{
    if(!caption||!audio)return;
@@ -108,7 +117,7 @@ export default function Portrait({pose,voice,clip}:Props){
  const events=['playing','pause','waiting','ended','volumechange'];
  events.forEach(e=>audio?.addEventListener(e,signal));
  reduced.addEventListener('change',restart);
- return ()=>{disposed=true;audio?.removeEventListener('timeupdate',progress);
+ return ()=>{disposed=true;delete el.dataset.rendered;audio?.removeEventListener('timeupdate',progress);
  events.forEach(e=>audio?.removeEventListener(e,signal));
  window.dispatchEvent(new CustomEvent('dialogue',{detail:false}));
  cancelAnimationFrame(frame);reduced.removeEventListener('change',restart)}

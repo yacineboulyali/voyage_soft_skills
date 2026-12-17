@@ -43,9 +43,11 @@ export default function FieldScene({index,onClose,onNext}:Props){
  useEffect(()=>{
  const a=speaker.current!;
  a.volume=settings.masterVolume*settings.voiceVolume/10000;
- if(!muted)a.play().catch(()=>{});
- return ()=>a.pause();
- },[recording,muted,settings.masterVolume,settings.voiceVolume]);
+ const play=()=>{if(!muted)a.play().catch(()=>{})};
+  if(a.dataset.waitingForPortrait)a.addEventListener('portraitready',play,{once:true});
+  else play();
+  return ()=>{a.removeEventListener('portraitready',play);a.pause()};
+ },[recording,muted,language,settings.masterVolume,settings.voiceVolume]);
  useEffect(()=>{panel.current?.scrollTo(0,0)},[s]);
  function choose(i:number){
   playSound('click');
@@ -64,7 +66,7 @@ export default function FieldScene({index,onClose,onNext}:Props){
  <div className="sit-tags">{labels.map((label,i)=><small key={i} data-mark={i>=s?'':path[i]===0?'yes':'try'}>{i>=s?'':path[i]===0?'✓ ':'↻ '}{label}</small>)}</div>
  <div className="sit-name"><strong>{[t('Salma','سلمى'),t('Idriss','إدريس'),t('Mariam','مريم'),t('Younès','يونس')][b.actor]}</strong>
  <button disabled={muted} aria-label={t('Réécouter','إعادة الاستماع')} onClick={()=>{const a=speaker.current!;a.currentTime=0;a.play().catch(()=>{})}}><RotateCcw size={17}/></button></div>
- <audio key={recording} ref={speaker} src={'/situation/'+recording+'-'+language+'.wav'}/>
+ <audio preload="auto" key={recording} ref={speaker} src={'/situation/'+recording+'-'+language+'.wav'}/>
  <p aria-live="polite">{s?cues[cue]:b.line[l]}</p>
  {s<3?<>{s>0&&<aside>{effects[s-1][path[s-1]]}</aside>}
  <h2>{s+1}/3 · {[t('Ishaq, par où commencer ?','يا إسحاق، بماذا تبدأ؟'),t('Comment associer l’équipe ?','كيف تشرك الفريق؟'),t('Quel suivi proposes-tu ?','كيف تتابع النتيجة؟')][s]}</h2>

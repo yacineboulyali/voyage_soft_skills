@@ -48,9 +48,11 @@ function Reception({onClose,onNext}:ComponentProps<typeof Intro>){
  useEffect(()=>{
   const a=sound.current!;
   a.volume=settings.masterVolume*settings.voiceVolume/10000;
-  if(!muted)a.play().catch(()=>{});
-  return ()=>a.pause();
- },[step,muted,settings.masterVolume,settings.voiceVolume]);
+  const play=()=>{if(!muted)a.play().catch(()=>{})};
+  if(a.dataset.waitingForPortrait)a.addEventListener('portraitready',play,{once:true});
+  else play();
+  return ()=>{a.removeEventListener('portraitready',play);a.pause()};
+ },[step,muted,language,settings.masterVolume,settings.voiceVolume]);
  useEffect(()=>{panel.current?.scrollTo(0,0)},[step]);
  function go(s:number){playSound('click');move(s)}
  return <div className="sit-shell" dir={ar?'rtl':'ltr'}><div ref={panel} className="sit-phone">
@@ -64,7 +66,7 @@ function Reception({onClose,onNext}:ComponentProps<typeof Intro>){
  <div className="sit-tags">{skills.map((s,i)=><small key={i} data-mark={i<path.length?good[i]?'yes':'try':''}>{i<path.length?(good[i]?'✓ ':'↻ '):''}{s}</small>)}</div>
  <div className="sit-name"><strong>{doctor?t('Dr Amina','د. أمينة'):t('Le visiteur','المرتفق')}</strong>
  <button disabled={muted} aria-label={t('Réécouter','إعادة الاستماع')} onClick={()=>{const a=sound.current!;a.currentTime=0;a.play().catch(()=>{})}}><RotateCcw size={17}/></button></div>
- <audio key={id} ref={sound} src={'/situation/'+id+'-'+language+'.wav'}/>
+ <audio preload="auto" key={id} ref={sound} src={'/situation/'+id+'-'+language+'.wav'}/>
  <p aria-live="polite">{lines[id][ar?1:0]}</p>
  {step===0&&<><h2>{t('Ta mission','مهمتك')}</h2><p>{t('Tu es Ishaq, stagiaire à l’accueil. Oriente le visiteur sans perdre le fil de ton travail. Trois décisions, puis un bilan.','أنت إسحاق، متدرب في الاستقبال. وجّه المرتفق وحافظ على سير العمل. ستتخذ ثلاثة قرارات ثم تراجع أثرها.')}</p><button className="sit-next" onClick={()=>go(1)}>{t('Prendre mon poste','أبدأ عملي')}</button></>}
  {step>0&&step<5&&<>
