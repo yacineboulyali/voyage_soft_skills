@@ -43,6 +43,18 @@ async function exercises(p,lang,i){
      await click(modal.querySelector('button'));
     }
     const pick=async id=>click(get('[data-choice="'+id+'"]:not(:disabled)'));
+    if(q.type==='matching'||q.type==='fill_blanks'){
+      await window.dragCard(q.type);
+      if(q.type==='matching'){
+        if(!get('[data-exercise] select').value)throw Error('match drop '+q.id);
+      }else{
+        const word=get('[data-choice]');
+        if(!word.disabled)throw Error('word drop '+q.id);
+        const slot=[...document.querySelectorAll('[data-exercise] button:not([data-choice])')].find(e=>e.textContent===word.textContent);
+        await click(slot);
+        if(word.disabled)throw Error('word clear '+q.id);
+      }
+    }
     if(q.steps){
       for(const [j,st] of q.steps.entries()){
        await wait('[data-stage="'+j+'"]');
@@ -53,6 +65,7 @@ async function exercises(p,lang,i){
       const sels=[...document.querySelectorAll('[data-exercise] select')];
       q.options.forEach((o,n)=>{sels[n].value=o.match;sels[n].dispatchEvent(new Event('change',{bubbles:true}))});await tick();
     }else if(q.type==='ranking'){
+      await window.dragCard('ranking');
       for(const id of q.correctOptionId.split(','))await click(get('[data-rank="'+id+'"]'));
     }else if(q.type==='error_detection'){
       for(const o of q.options.filter(o=>o.isError))await pick(o.id);
@@ -62,7 +75,7 @@ async function exercises(p,lang,i){
     await click(get('[data-check]'));
     const next=await wait('[data-continue]');
     if(!get('[data-solution]')?.textContent?.trim()||get('[data-solution]').textContent==='—')throw Error('solution '+q.id);
-    if(/Excellent|ممتاز/i.test(next.closest('footer').innerText)===wrong)throw Error('incorrect '+q.type+' '+q.id);
+    if(!(wrong?/Pas tout|ليس تمام/:/Excellent|ممتاز/).test(next.closest('footer').querySelector('h3').innerText))throw Error('incorrect '+q.type+' '+q.id);
     count++; await click(next);
    }
    if(drag)return [count,ref,"completed"];
@@ -97,6 +110,37 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  await Promise.all(['fr','ar'].map(async lang=>{
  const p=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',hasTouch:true,isMobile:true});
  p.setDefaultTimeout(90000);
+ const drags={matching:0,fill_blanks:0,ranking:0};
+ await p.exposeFunction('dragCard',async type=>{
+   const match=type==='matching';
+   const rank=type==='ranking';
+   const grid=p.locator('[data-exercise] .grid.grid-cols-2.gap-8').first();
+   const pool=p.locator('[data-exercise] .grid.grid-cols-1.gap-5').first();
+   const from=rank?pool.locator('[data-rank]').last():match?grid.locator('[role=button]').first():p.locator('[data-choice]').first();
+   const to=rank?pool.locator(':scope > div:nth-child(2) > div').first():match?grid.locator(':scope > div:nth-child(2) > div').first():p.locator('[data-exercise] button').filter({hasText:/^\.\.\.\.$/}).last();
+   await from.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+   await p.waitForTimeout(500);
+   const a=await from.boundingBox(),b=await to.boundingBox();
+   await p.mouse.move(a.x+a.width/2,a.y+a.height/2);
+   await p.mouse.down();
+   await p.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:10});
+   await p.mouse.up();
+   await p.waitForTimeout(180);
+   if(rank){
+     const placed=to.locator('[role=button]');
+     await placed.waitFor({timeout:2500});
+     await p.waitForTimeout(400);
+     const pos=await placed.boundingBox(),bank=await pool.locator(':scope > div').first().boundingBox();
+     await p.mouse.move(pos.x+15,pos.y+10);
+     await p.mouse.down();
+     await p.mouse.move(bank.x+25,bank.y+bank.height-30,{steps:10});
+     await p.mouse.up();
+     await placed.waitFor({state:'detached',timeout:2500});
+     // Allow the drag sensor to release its click suppression before tapping.
+     await p.waitForTimeout(250);
+   }
+   drags[type]++;
+ });
  const errors=[];p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
  await p.addInitScript(l=>localStorage.setItem('voyage-language',l),lang);
  async function visit(){
@@ -109,7 +153,7 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
   }
  }
  await visit();
- assert.equal(await p.locator('meta[name=voyage-release]').getAttribute('content'),'brief-10');
+ assert.equal(await p.locator('meta[name=voyage-release]').getAttribute('content'),'drop-11');
  let graded=0,review=0;
  const limit=process.env.DRAG?1:Number(process.env.MISSIONS||30);
  for(let i=0;i<limit;i++){
@@ -125,11 +169,22 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
    const frame=document.querySelector('[data-brief]'),a=frame?.querySelector('audio'),c=frame?.querySelector('canvas');
    return frame?.dataset.brief===key && a?.src.endsWith('/'+key+'-'+lang+'.wav') && a.currentTime>0 && c?.dataset.rendered===c?.dataset.pose;
  },{key,lang});
+ const pose=i?'actor'+briefs[i-1].actor+'1':'1';
+ await p.locator('[data-brief]').evaluate(async (frame,pose)=>{
+   const c=frame.querySelector('canvas'),a=frame.querySelector('audio');
+   if(c.dataset.pose!==pose||c.width<300||!a.duration||a.muted||!a.volume)throw Error('portrait/audio '+pose);
+   const start=c.toDataURL();
+   for(let n=0;n<20;n++){
+     await new Promise(r=>setTimeout(r,80));
+     if(c.toDataURL()!==start)return;
+   }
+   throw Error('static portrait '+pose);
+ },pose);
  assert.equal(await p.locator('[data-brief] p').textContent(),script[key][Number(lang==='ar')]);
  assert.equal(await p.locator('[data-brief] li').count(),3);
  await p.getByText(/Lancer la mission|ابدأ المهمة/i).first().evaluate(e=>e.click());
  assert.equal(await p.locator('.sit-phone').count(),0);
- const [a,b,state]=await exercises(p,lang,i);assert.equal(state,'completed');graded+=a;review+=b;console.log(lang,i+1,graded,review);
+ const [a,b,state]=await exercises(p,lang,i);assert.equal(state,'completed');graded+=a;review+=b;console.log(lang,i+1,graded,review,drags);
  }catch(e){console.log('FAIL',lang,i,e.message.slice(0,180),(await p.locator('body').innerText()).slice(-200));throw e}
  }
  assert.deepEqual(errors,[]);if(limit<30)return;assert.equal(graded,261);assert.equal(review,42);

@@ -1122,7 +1122,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
           {challenge.type === 'matching' && (
             <DndContext
               sensors={sensors}
-              collisionDetection={closestCenter}
+              collisionDetection={args=>args.pointerCoordinates ? pointerWithin(args) : closestCenter(args)}
               onDragStart={handleDragStart}
               onDragOver={handleDragOver}
               onDragEnd={handleDragEnd}
@@ -1222,7 +1222,7 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
           {challenge.type === 'ranking' && (
             <DndContext
               sensors={sensors}
-              collisionDetection={closestCenter}
+              collisionDetection={args=>args.pointerCoordinates ? pointerWithin(args) : closestCenter(args)}
               onDragStart={handleDragStart}
               onDragOver={handleDragOver}
               onDragEnd={handleDragEnd}
