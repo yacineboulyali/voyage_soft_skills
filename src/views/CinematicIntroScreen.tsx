@@ -1,9 +1,14 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import Portrait from './Portrait';
+import briefs from '../briefs.json';
+import lines from '../situation.json';
+import reflection from '../reflection.json';
+import './situation.css';
+import { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import { X, Play, Volume2, SkipForward, MapPin, Sparkles } from 'lucide-react';
 import { type City, type Mission } from '../types';
 import { useAudio } from '../hooks/useAudio';
-import { getCityTheme, optimizeSupabaseUrl, resolveAssetUrl } from '../lib/city-theme';
+import { getCityTheme, optimizeSupabaseUrl } from '../lib/city-theme';
 import GameButton from '../components/GameButton';
 import { useSettings } from '../contexts/SettingsContext';
 
@@ -21,38 +26,29 @@ export default function CinematicIntroScreen({ city, mission, onNext, onClose }:
   const { playSound, settings } = useAudio();
   const theme = getCityTheme(city);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
-  const [audioObj, setAudioObj] = useState<HTMLAudioElement | null>(null);
-
-  // Default GIF if none provided (checking multiple field names for robustness)
-  // Priority: 1. Mission specific field from dashboard, 2. Resolve technical names, 3. City level fallback
-  const rawGifUrl = mission.cinematic_gif_url || (mission as any).cinematic_gif || (mission as any).cinematic_character;
-  const cinematicGif = resolveAssetUrl(rawGifUrl, city.cinematicCharacter || (city as any).cinematic_character || "/assets/intro_caracter.webp");
+  const speaker = useRef<HTMLAudioElement>(null);
+  const index = briefs.findIndex(b=>b.id===mission.id);
+  const brief = briefs[index];
+  const key = brief?.key || 'a0';
+  const clip = key+'-'+language+'.wav';
   const isAr = language === 'ar';
   const cinematicText = isAr ? (mission.cinematic_text_ar || mission.description_ar || mission.description_fr) : (mission.cinematic_text || mission.description_fr || "Préparez-vous pour une nouvelle aventure passionnante !");
 
-  useEffect(() => {
-    console.log("🎬 CinematicIntroScreen mounted for mission:", mission.title_fr);
-    console.log("🖼️ GIF URL resolved to:", cinematicGif);
-  }, [mission.id, cinematicGif]);
-
-  useEffect(() => {
-    // Auto-play cinematic audio if provided
-    if (mission.cinematic_audio_url) {
-      const audio = new Audio(mission.cinematic_audio_url);
-      audio.volume=settings.masterVolume*settings.voiceVolume/10000;
-      audio.onplaying=()=>setIsAudioPlaying(true);
-      audio.onpause=audio.onended=audio.onerror=()=>setIsAudioPlaying(false);
-      if(settings.voicesEnabled)audio.play().catch(()=>setIsAudioPlaying(false));
-      setAudioObj(audio);
-      return () => {
-        audio.onplaying=audio.onpause=audio.onended=audio.onerror=null;
-        audio.pause();
-        audio.src = "";
-      };
-    }
-  }, [mission.cinematic_audio_url,settings.voicesEnabled,settings.masterVolume,settings.voiceVolume]);
+  const lang = Number(isAr);
+  const guide = brief ? [['Salma','سلمى'],['Idriss','إدريس'],['Mariam','مريم'],['Younès','يونس']][brief.actor] : ['Dr Amina','د. أمينة'];
+  const prompts=reflection[key as keyof typeof reflection];
+  const skills=brief ? [['Analyse','التحليل'],['Concertation','التشاور'],['Suivi','التتبع']] : [['Écoute','الإنصات'],['Vérification','التحقق'],['Gestion du stress','تدبير الضغط']];
+  useEffect(()=>{
+    const audio=speaker.current!;
+    audio.volume=settings.masterVolume*settings.voiceVolume/10000;
+    const play=()=>{if(settings.voicesEnabled)audio.play().catch(()=>setIsAudioPlaying(false))};
+    if(audio.dataset.waitingForPortrait)audio.addEventListener('portraitready',play,{once:true});
+    else play();
+    return ()=>{audio.removeEventListener('portraitready',play);audio.pause()};
+  },[clip,settings.voicesEnabled,settings.masterVolume,settings.voiceVolume]);
 
   const toggleAudio = () => {
+    const audioObj=speaker.current;
     if (!audioObj) return;
     if (isAudioPlaying) {
       audioObj.pause();
@@ -94,7 +90,7 @@ export default function CinematicIntroScreen({ city, mission, onNext, onClose }:
             initial={{ x: isAr ? -20 : 20, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
           >
-            {mission.cinematic_audio_url ? (
+            {clip ? (
               <button
                 onClick={toggleAudio}
                 aria-label={isAr ? (isAudioPlaying?'إيقاف مؤقت':'تشغيل الصوت') : (isAudioPlaying?'Pause':'Écouter')}
@@ -132,20 +128,23 @@ export default function CinematicIntroScreen({ city, mission, onNext, onClose }:
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative mb-8"
+            className="relative mb-8 w-full max-w-md overflow-hidden rounded-3xl bg-[#fff8e9] text-[#552d19] shadow-md"
+            dir={isAr?'rtl':'ltr'}
+            data-brief={key}
           >
-            <div className="absolute inset-0 bg-white/5 rounded-full blur-3xl" />
-            <img
-              key={mission.id}
-              src={cinematicGif}
-              alt="Guide"
-              className="w-80 h-80 object-contain relative z-10 drop-shadow-[0_20px_50px_rgba(212,164,62,0.15)]"
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                console.warn("Cinematic GIF load failed, using fallback");
-                e.currentTarget.src = "/assets/intro_caracter.webp";
-              }}
-            />
+            <div className="sit-stage" style={brief?{backgroundImage:'url(/situation/city'+Math.floor((index+1)/5)+'.webp)'}:{}}>
+              <Portrait pose={brief?'actor'+brief.actor+'1':'1'} voice={speaker} clip={clip}/>
+              <span>{guide[lang]}</span>
+            </div>
+            <div className="p-4">
+              <audio key={clip} ref={speaker} src={'/situation/'+clip} preload="auto"
+                onPlaying={()=>setIsAudioPlaying(true)} onPause={()=>setIsAudioPlaying(false)}
+                onEnded={()=>setIsAudioPlaying(false)} onError={()=>setIsAudioPlaying(false)}/>
+              <p aria-live="polite" className="pb-2 leading-relaxed">{(brief?.line||lines.a0)[lang]}</p>
+              <ul className="mt-2 space-y-2 text-sm">
+                {skills.map((skill,i)=><li key={i}><strong className="text-[#00766e]">{skill[lang]}</strong> · {prompts[2*i+lang]}</li>)}
+              </ul>
+            </div>
           </motion.div>
 
           {/* Narrative Content Card */}
@@ -164,7 +163,7 @@ export default function CinematicIntroScreen({ city, mission, onNext, onClose }:
                 className="inline-block px-3 py-1 bg-voyage-accent/20 border border-voyage-accent/30 rounded-md mb-2"
               >
                 <span className={`text-[10px] font-black text-voyage-accent uppercase tracking-[0.3em] ${isAr ? 'arabic-font text-[11px] tracking-normal' : ''}`}>
-                  {isAr ? "مهمة الفصل الأول" : "Mission de l'Acte I"}
+                  {isAr?'المهمة':'Mission'} {(index+1)%5+1} / 5
                 </span>
               </motion.div>
 

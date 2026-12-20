@@ -109,7 +109,7 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
   }
  }
  await visit();
- assert.equal(await p.locator('meta[name=voyage-release]').getAttribute('content'),'prototype-9');
+ assert.equal(await p.locator('meta[name=voyage-release]').getAttribute('content'),'brief-10');
  let graded=0,review=0;
  const limit=process.env.DRAG?1:Number(process.env.MISSIONS||30);
  for(let i=0;i<limit;i++){
@@ -119,6 +119,14 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  await p.locator('button:has(h4)').last().evaluate(e=>e.click());
  await p.locator('button.group.relative.overflow-hidden').nth(i%5).evaluate(e=>e.click());
  await p.getByText(/C.est parti|لنبدأ التحدي/i).first().evaluate(e=>e.click());
+ const key=i?briefs[i-1].key:'a0';
+ const script=i?require('./voice.json'):require('../src/situation.json');
+ await p.waitForFunction(({key,lang})=>{
+   const frame=document.querySelector('[data-brief]'),a=frame?.querySelector('audio'),c=frame?.querySelector('canvas');
+   return frame?.dataset.brief===key && a?.src.endsWith('/'+key+'-'+lang+'.wav') && a.currentTime>0 && c?.dataset.rendered===c?.dataset.pose;
+ },{key,lang});
+ assert.equal(await p.locator('[data-brief] p').textContent(),script[key][Number(lang==='ar')]);
+ assert.equal(await p.locator('[data-brief] li').count(),3);
  await p.getByText(/Lancer la mission|ابدأ المهمة/i).first().evaluate(e=>e.click());
  assert.equal(await p.locator('.sit-phone').count(),0);
  const [a,b,state]=await exercises(p,lang,i);assert.equal(state,'completed');graded+=a;review+=b;console.log(lang,i+1,graded,review);
