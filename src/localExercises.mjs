@@ -5,7 +5,9 @@ export function prepare(q, language, mapped) {
   const options = items => items.map((o,i)=>({
     id: String(o.id || i+1), text:label(o), label:String.fromCharCode(65+i), isError:!!o.is_error
   }));
-  const row = {...mapped, hint:undefined, feedbackPositive:undefined,feedbackNegative:undefined,
+  const row = {...mapped, hint:q.hint?.[language],
+    feedbackPositive:q.feedback_positive?.[language],
+    feedbackNegative:q.feedback_negative?.[language],
     explanation_fr:q.explanation?.fr, explanation_ar:q.explanation?.ar,
     fallback:ar && !q.question_ar};
   const reflection = () => ({...row, reflection:true});

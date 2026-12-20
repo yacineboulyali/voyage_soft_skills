@@ -13,7 +13,7 @@ import {
   useSensor,
   useSensors,
   DragOverlay,
-  closestCenter,
+  closestCenter, pointerWithin,
 } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import { TrendingUp, CheckCircle2, Loader2, X, Map as MapIcon, Info, PartyPopper, Compass, Trophy, User, Settings, LayoutGrid, Sparkles, MessageSquare, RotateCcw, SkipForward, Clapperboard, Check, Wind, Lightbulb, Volume2, VolumeX, Music, Bell, Play, Save } from 'lucide-react';
@@ -178,6 +178,15 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
   const [selectedWordIdx, setSelectedWordIdx] = useState<number | null>(null);
   const [selectedRankIds, setSelectedRankIds] = useState<string[]>([]);
   const [matchingSelections, setMatchingSelections] = useState<{ [key: string]: string }>({});
+  const putWord=(slot:number,text:string)=>{
+    if(showFeedback)return;
+    setBlanksValues(prev=>{
+      const next={...prev};
+      if(text)next[slot]=text;else delete next[slot];
+      return next;
+    });
+    playSound('click');
+  };
   const [blanksValues, setBlanksValues] = useState<{ [key: string]: string }>({});
   const [teamRoleValues, setTeamRoleValues] = useState<{ [key: string]: string }>({});
   const [selectedMultiIds, setSelectedMultiIds] = useState<string[]>([]);
@@ -1043,18 +1052,24 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
           )}
 
           {challenge.type === 'fill-in-blanks' && (
+            <DndContext sensors={sensors} collisionDetection={pointerWithin}
+              onDragEnd={({active,over})=>{
+                if(!over)return;
+                const opt=normalizedOptions[Number(active.id)];
+                if(opt)putWord(Number(over.id),opt.text);
+              }}>
             <div className="space-y-10">
               <div className="bg-duo-swan/20 p-8 rounded-[2.5rem] border-2 border-duo-swan leading-loose text-xl text-duo-eel text-center font-bold">
                 {challenge.content?.[0] ? challenge.content[0].split(/\[\d+\]/).map((part, i, arr) => (
                   <span key={i}>
                     {part}
                     {i < arr.length - 1 && (
-                      <span className={cn(
+                      <BlankSlot slot={i+1} clear={()=>putWord(i+1,'')} className={cn(
                         "inline-flex items-center justify-center min-w-[120px] h-11 border-b-4 mx-1.5 rounded-xl transition-all px-4 font-black text-voyage-accent bg-white shadow-sm align-middle mb-1",
                         blanksValues[String(i + 1)] ? "border-voyage-accent text-voyage-accent" : "border-voyage-secondary/20 text-transparent"
                       )}>
                         {blanksValues[String(i + 1)] || "...."}
-                      </span>
+                      </BlankSlot>
                     )}
                   </span>
                 )) : (
@@ -1062,17 +1077,17 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
                 )}
               </div>
               <div className="flex flex-wrap gap-3 justify-center">
-                {normalizedOptions.map((opt) => {
+                {normalizedOptions.map((opt,index) => {
                   const isUsed = Object.values(blanksValues).filter(v=>v===opt.text).length >=
                   normalizedOptions.filter(o=>o.text===opt.text).length;
                   return (
+                    <DraggableCard key={opt.id} id={String(index)} disabled={isUsed||showFeedback} className="relative">
                     <button
-                      key={opt.id} data-choice={opt.id}
+                      data-choice={opt.id}
                       disabled={isUsed || showFeedback}
                       onClick={() => {
-                        playSound('click');
-                        const nextBlank = String(Object.keys(blanksValues).length + 1);
-                        setBlanksValues(prev => ({ ...prev, [nextBlank]: opt.text }));
+                        const slot=challenge.correctOptionId.split(/[|,]/).findIndex((_,j)=>!blanksValues[j+1]);
+                        if(slot>=0)putWord(slot+1,opt.text);
                       }}
                       className={cn(
                         "px-6 py-4 rounded-2xl font-black transition-all shadow-md border-b-4",
@@ -1082,14 +1097,14 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
                       )}
                     >
                       {opt.text}
-                    </button>
+                    </button></DraggableCard>
                   );
                 })}
               </div>
               <div className="flex justify-center">
                 <button onClick={() => setBlanksValues({})} disabled={showFeedback} className="text-xs font-black text-voyage-accent uppercase tracking-widest hover:opacity-70 disabled:opacity-30">{translations[language].resetConfirm}</button>
               </div>
-            </div>
+            </div></DndContext>
           )}
 
           {challenge.type === 'matching' && (
@@ -1504,9 +1519,9 @@ export default function ChallengeScreen({ city, mission, onComplete, onBack, red
                 <p className={cn("font-bold leading-relaxed", isCorrect() ? "text-voyage-primary/80" : "text-voyage-terracotta/80")}>
                   {currentQuestionResultRef.current?.isTimedOut
                     ? (language==='ar'?'انتهى الوقت. راجع الإجابة قبل المتابعة.':'Temps écoulé. Relis la réponse avant de continuer.')
-                    : (language==='ar'?'الإجابة المرجعية للموقف':'Réponse de référence pour cette situation')}
+                    : (isCorrect()?challenge.feedbackPositive:challenge.feedbackNegative) || (language==='ar'?'راجع الحل':'Consulte la correction')}
                 </p>
-                <p data-solution className="whitespace-pre-line break-words text-sm mt-2">{buildQuestionResult()?.correctAnswer}</p>
+                <p data-solution hidden={!!(isCorrect()?challenge.feedbackPositive:challenge.feedbackNegative)} className="whitespace-pre-line break-words text-sm mt-2">{buildQuestionResult()?.correctAnswer}</p>
                 {getExplanation() && (
                   <div className={cn("mt-2 p-3 rounded-xl text-sm italic font-medium", isCorrect() ? "bg-voyage-primary/5 text-voyage-primary/70" : "bg-voyage-terracotta/5 text-voyage-terracotta/70")}>
                     {(getExplanation() || '')
@@ -1782,3 +1797,8 @@ const DroppableZone: FC<{
     );
   };
 
+
+function BlankSlot({slot,clear,className,children}:{slot:number,clear:()=>void,className:string,children:ReactNode}){
+ const {setNodeRef,isOver}=useDroppable({id:String(slot)});
+ return <button type="button" ref={setNodeRef} onClick={clear} className={cn(className,isOver&&'ring-2 ring-voyage-accent')}>{children}</button>;
+}

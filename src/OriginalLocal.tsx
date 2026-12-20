@@ -13,6 +13,14 @@ const guides:Record<string,string>={rabat:'Rabat/welcome narration Rabat.gif',ch
 const icons:Record<string,string>={rabat:'Rabat',marrakech:'Marrakech',laayoune:'Laayoune'};
 type Row=Record<string,any>;
 const tables:Record<string,Row[]>={challenges:[],missions:[],app_settings:[{key:'global_free_exploration',value:true}]};
+const mentors=[
+'Dr Amina Fassi|د. أمينة الفاسي','Fatima Zerhouni|فاطمة زرهوني','Pr Youssef Benjelloun|أ. يوسف بنجلون','Salma|سلمى','Mohamed Azhari|محمد أزهري',
+'Aziz Moussaoui|عزيز الموساوي','Khadija Moussaoui|خديجة الموساوي','Omar|عمر','Zineb|زينب','Équipe du festival|فريق المهرجان',
+'Maître Idris|المعلم إدريس','Saïd|سعيد','Pr Latifa|أ. لطيفة','Youssef|يوسف','Lalla Ghita|لالة غيثة',
+'Hicham|هشام','Rachida|رشيدة','Hassan|حسن','Zineb|زينب','Le Wali|الوالي',
+'Commandant Rachid|القائد رشيد','Aicha|عائشة','Dr Mourad|د. مراد','Brahim|إبراهيم','Le Gouverneur|العامل',
+'Capitaine Aziz|الربان عزيز','Dr Malika|د. مليكة','Younès|يونس','Fatima-Zahra|فاطمة الزهراء','Aziz|عزيز'
+];
 data.forEach((c,i)=>{
  const icon=icons[c.city_id],guide=guides[c.city_id];
  tables.challenges.push({...c,city_name_fr:c.name_fr,city_name_ar:c.name_ar,city_color:c.color,sort_order:i,
@@ -21,9 +29,10 @@ data.forEach((c,i)=>{
  illustration_url:'/situation/city'+i+'.webp'});
  c.missions.forEach((m,j)=>{
  const brief=briefs.find(b=>b.id===m.id);
+ const [mentorFr,mentorAr]=mentors[i*5+j].split("|");
  const voice=voices[c.city_id]?.[j];
  tables.missions.push({...m,title_ar:m.title_ar||brief?.title[1],city_id:c.id,challenge_id:c.id,mission_type:m.type,sort_order:j,
- mentor_name:m.mentor.name_fr,mentor_role:m.mentor.role_fr,script_opening:brief?.line[0]||m.scripts.opening_fr,script_opening_ar:brief?.line[1]||m.scripts.opening_ar,
+ mentor_name:mentorFr,mentor_name_ar:mentorAr,mentor_role:m.mentor.role_fr,script_opening:m.scripts.opening_fr||brief?.line[0],script_opening_ar:m.scripts.opening_ar||brief?.line[1],
  cinematic_text:m.cinematic.text_fr,cinematic_text_ar:m.cinematic.text_ar,
  cinematic_audio_url:voice?'/audio/'+voice+'.mp3':'',cinematic_gif_url:guide?'/assets/gifs/cities/'+guide:'/assets/guide_voyage.gif'});
  });

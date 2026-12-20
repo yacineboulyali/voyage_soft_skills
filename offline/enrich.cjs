@@ -31,9 +31,14 @@ module.exports=function enrich(row){
    q.feedback_positive_ar=q.feedback_positive_fr=q.feedback_negative_ar=q.feedback_negative_fr='';
  }
  const review=pedagogy[q.id];
+ // Preserve the original word banks and ordering activities from the research prototype.
+ if(type==='fill_blanks'||(type==='ranking'&&review?.type==='matching'))return q;
  if(review){
    Object.assign(q,review);
    // Earlier hints and feedback may refer to a superseded answer or another mission.
+   if(review.options||review.correct_answer||review.type){
+     q.feedback_positive=q.feedback_negative=null;
+   }
    q.hint=null;
    q.explanation=review.explanation||null;
  }
