@@ -147,17 +147,20 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
   for(let retry=0;retry<3;retry++){
    try{
     await p.goto(site,{waitUntil:'domcontentloaded'});
+    await p.waitForSelector('video[data-opening],h3');
+    if(await p.locator('[data-skip-intro]').count())await p.locator('[data-skip-intro]').click();
     await p.waitForSelector('h3');
     return;
    }catch(error){if(retry===2)throw error}
   }
  }
  await visit();
- assert.equal(await p.locator('meta[name=voyage-release]').getAttribute('content'),'drop-11');
+ assert.equal(await p.locator('meta[name=voyage-release]').getAttribute('content'),'intro-12');
  let graded=0,review=0;
  const limit=process.env.DRAG?1:Number(process.env.MISSIONS||30);
- for(let i=0;i<limit;i++){
- if(i)await visit();
+ const first=Number(process.env.START||1)-1;
+ for(let i=first;i<limit;i++){
+ if(i>first)await visit();
  try{
  await p.locator('h3').nth(Math.floor(i/5)).locator('../..').locator('div.group').first().evaluate(e=>e.click());
  await p.locator('button:has(h4)').last().evaluate(e=>e.click());
@@ -185,9 +188,14 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  await p.getByText(/Lancer la mission|ابدأ المهمة/i).first().evaluate(e=>e.click());
  assert.equal(await p.locator('.sit-phone').count(),0);
  const [a,b,state]=await exercises(p,lang,i);assert.equal(state,'completed');graded+=a;review+=b;console.log(lang,i+1,graded,review,drags);
- }catch(e){console.log('FAIL',lang,i,e.message.slice(0,180),(await p.locator('body').innerText()).slice(-200));throw e}
+  }catch(e){
+ console.log('media',await p.evaluate(()=>{
+ const a=document.querySelector('[data-brief] audio');
+ return [a?.readyState,a?.error?.message,a?.currentTime,document.querySelector('[data-brief] canvas')?.dataset.rendered];
+ }));
+ console.log('FAIL',lang,i,e.message.slice(0,180),(await p.locator('body').innerText()).slice(-200));throw e}
  }
- assert.deepEqual(errors,[]);if(limit<30)return;assert.equal(graded,261);assert.equal(review,42);
+ assert.deepEqual(errors,[]);if(first||limit<30)return;assert.equal(graded,261);assert.equal(review,42);
  }));
  }finally{await browser.close();process.exitCode=0}
 })().catch(e=>{console.error(e.message);process.exitCode=1})

@@ -1,3 +1,4 @@
+import { useSettings } from '../contexts/SettingsContext';
 import { useMemo, useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Loader2, Sparkles, CheckCircle2, XCircle, SkipForward, Info } from 'lucide-react';
@@ -16,7 +17,7 @@ interface SplashScreenProps {
 
 const SPLASH_VIDEO_URL = '/assets/videos/global/splash_vedio.mp4';
 
-export default function SplashScreen({ onProgress, progress: externalProgress, logs = [] }: SplashScreenProps) {
+export default function SplashScreen({ onComplete, onProgress, progress: externalProgress, logs = [] }: SplashScreenProps) {
   const [videoStage, setVideoStage] = useState<'video' | 'ui'>('video');
   const logEndRef = useRef<HTMLDivElement>(null);
   
@@ -43,6 +44,7 @@ export default function SplashScreen({ onProgress, progress: externalProgress, l
   }, [logs.length]);
 
 
+  if(onComplete)return <OpeningFilm finish={onComplete}/>;
   return (
     <div
       className="relative h-full w-full flex flex-col items-center justify-center bg-voyage-sand overflow-hidden cursor-pointer"
@@ -252,4 +254,30 @@ export default function SplashScreen({ onProgress, progress: externalProgress, l
       </AnimatePresence>
     </div>
   );
+}
+
+function OpeningFilm({finish}:{finish:()=>void}){
+  const {language}=useSettings();
+  const ar=language==='ar';
+  const player=useRef<HTMLVideoElement>(null);
+  const [paused,setPaused]=useState(false);
+  const [muted,setMuted]=useState(true);
+  useEffect(()=>{
+    const video=player.current!;
+    video.play().catch(()=>setPaused(true));
+    const timer=setTimeout(()=>{if(!video.currentTime)setPaused(true)},8000);
+    return ()=>clearTimeout(timer);
+  },[]);
+  return <div dir={ar?'rtl':'ltr'} className="fixed inset-0 z-50 bg-[#26150e]">
+    <video ref={player} data-opening autoPlay muted={muted} playsInline preload="auto"
+      src={SPLASH_VIDEO_URL} className="w-full h-full object-contain"
+      onPlaying={()=>setPaused(false)} onPause={()=>setPaused(true)}
+      onEnded={finish} onError={finish}/>
+    {paused&&<button className="absolute top-1/2 left-1/2 -translate-x-1/2 rounded-full bg-white px-6 py-3 font-bold text-[#582d1c]"
+      onClick={()=>player.current?.play().catch(finish)}>{ar?'تشغيل':'Lecture'}</button>}
+    <div className="absolute inset-x-0 flex justify-between px-5 text-white font-bold" style={{bottom:'max(24px,env(safe-area-inset-bottom))'}}>
+      <button className="rounded-full bg-black/60 px-4 py-3" onClick={()=>setMuted(v=>!v)}>{ar?(muted?'تشغيل الصوت':'كتم الصوت'):(muted?'Activer le son':'Couper le son')}</button>
+      <button data-skip-intro className="rounded-full bg-black/60 px-4 py-3" onClick={finish}>{ar?'تخطّي':'Passer'} <SkipForward className="inline" size={16}/></button>
+    </div>
+  </div>;
 }

@@ -55,7 +55,7 @@ const guestSession = {
 };
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState<Screen>(localMode ? Screen.Map : Screen.Splash);
+  const [currentScreen, setCurrentScreen] = useState<Screen>(Screen.Splash);
   const [selectedCity, setSelectedCity] = useState<City | null>(null); 
   const [selectedMission, setSelectedMission] = useState<Mission | null>(null);
   const [completedMissions, setCompletedMissions] = useState<string[]>([]);
@@ -107,7 +107,7 @@ export default function App() {
 
   useEffect(() => {
     // Only start splash timer once fullscreen prompt is handled
-    if (fullscreenShownOnce && !splashTimerRef.current) {
+    if (!localMode && fullscreenShownOnce && !splashTimerRef.current) {
       splashTimerRef.current = true;
       setSplashStarted(true);
       // Fixed 5-second splash duration
@@ -489,7 +489,7 @@ export default function App() {
 
       switch (currentScreen) {
       case Screen.Splash:
-        return <SplashScreen progress={progress} extraAssets={dynamicAssets} logs={cacheState.logs} />;
+        return <SplashScreen onComplete={localMode ? () => setSplashComplete(true) : undefined} progress={progress} extraAssets={dynamicAssets} logs={cacheState.logs} />;
       case Screen.Welcome:
         return <WelcomeScreen 
           onLogin={() => setCurrentScreen(Screen.Login)}
