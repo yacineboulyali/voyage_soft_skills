@@ -14,6 +14,7 @@ const assert=require('node:assert/strict');
   assert(info[0]>0&&info[3]==='contain'&&info[4]>400);
   if(lang==='ar')await p.locator('[data-skip-intro]').click();
   else await v.evaluate(e=>e.playbackRate=3);
+  await v.waitFor({state:'detached',timeout:60000});
   await p.waitForSelector('h3',{timeout:60000});
   assert.equal(await v.count(),0);
   console.log(lang,'map');
