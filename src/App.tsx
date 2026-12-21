@@ -32,7 +32,7 @@ const LeagueCreateScreen = lazy(() => import('./views/LeagueCreateScreen'));
 const RegisterScreen = lazy(() => import('./views/RegisterScreen'));
 const LoginScreen = lazy(() => import('./views/LoginScreen'));
 const DuelCompetitionScreen = lazy(() => import('./views/DuelCompetitionScreen'));
-const LevelCompleteModal = lazy(() => import('./components/LevelCompleteModal'));
+import LevelCompleteModal from './components/LevelCompleteModal';
 import FullscreenPrompt from './components/FullscreenPrompt';
 import { useAuth } from './hooks/useSupabase';
 import { fetchDynamicAssets, getAssetsByPriority } from './lib/assets';

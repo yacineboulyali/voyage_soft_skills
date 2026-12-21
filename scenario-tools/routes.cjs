@@ -155,7 +155,7 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
   }
  }
  await visit();
- assert.equal(await p.locator('meta[name=voyage-release]').getAttribute('content'),'intro-12');
+ assert.equal(await p.locator('meta[name=voyage-release]').getAttribute('content'),'intro-13');
  let graded=0,review=0;
  const limit=process.env.DRAG?1:Number(process.env.MISSIONS||30);
  const first=Number(process.env.START||1)-1;
