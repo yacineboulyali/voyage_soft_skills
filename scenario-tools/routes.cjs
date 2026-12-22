@@ -143,6 +143,18 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  });
  const errors=[];p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
  await p.addInitScript(l=>localStorage.setItem('voyage-language',l),lang);
+ if(process.env.MIX)await p.addInitScript(()=>{
+   localStorage.setItem('voyage_audio_settings',JSON.stringify({musicEnabled:true,masterVolume:100,musicVolume:100}));
+   window.tracks=[];
+   window.Audio=class extends Audio{constructor(src){super(src);if(src?.includes('intro_music'))window.tracks.push(this)}};
+ });
+ async function checkMix(level){
+   if(!process.env.MIX)return;
+   await p.waitForFunction(level=>window.tracks.some(a=>!a.paused&&a.currentTime>0&&Math.abs(a.volume-level)<0.0001),level,{timeout:12000});
+   const active=await p.evaluate(()=>window.tracks.filter(a=>!a.paused).map(a=>a.playbackRate));
+   assert.deepEqual(active,[1]);
+   console.log(lang,'music',level);
+ }
  async function visit(){
   for(let retry=0;retry<3;retry++){
    try{
@@ -162,6 +174,7 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  for(let i=first;i<limit;i++){
  if(i>first)await visit();
  try{
+ await checkMix(.18);
  await p.locator('h3').nth(Math.floor(i/5)).locator('../..').locator('div.group').first().evaluate(e=>e.click());
  await p.locator('button:has(h4)').last().evaluate(e=>e.click());
  await p.locator('button.group.relative.overflow-hidden').nth(i%5).evaluate(e=>e.click());
@@ -172,6 +185,7 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
    const frame=document.querySelector('[data-brief]'),a=frame?.querySelector('audio'),c=frame?.querySelector('canvas');
    return frame?.dataset.brief===key && a?.src.endsWith('/'+key+'-'+lang+'.wav') && a.currentTime>0 && c?.dataset.rendered===c?.dataset.pose;
  },{key,lang});
+ await checkMix(.02);
  const pose=i?'actor'+briefs[i-1].actor+'1':'1';
  await p.locator('[data-brief]').evaluate(async (frame,pose)=>{
    const c=frame.querySelector('canvas'),a=frame.querySelector('audio');
@@ -187,6 +201,8 @@ const site=process.env.SITE||'https://voyage-de-soft-skills.netlify.app/';
  assert.equal(await p.locator('[data-brief] li').count(),3);
  await p.getByText(/Lancer la mission|ابدأ المهمة/i).first().evaluate(e=>e.click());
  assert.equal(await p.locator('.sit-phone').count(),0);
+ await p.waitForSelector('[data-exercise],[data-reflection]');
+ await checkMix(.04);
  const [a,b,state]=await exercises(p,lang,i);assert.equal(state,'completed');graded+=a;review+=b;console.log(lang,i+1,graded,review,drags);
   }catch(e){
  console.log('media',await p.evaluate(()=>{

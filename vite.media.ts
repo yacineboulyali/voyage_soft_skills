@@ -7,6 +7,6 @@ export default defineConfig(async env=>{
  plugins:[{name:'local-music',enforce:'pre' as const,transform(code:string,id:string){
  if(id.endsWith('/hooks/useSupabase.ts'))return code.replace(/let displayImage = city.illustration_url;[\s\S]*?return \{\s*id: city.id,/, "const displayImage = city.city_id === 'rabat' ? '/assets/images/cities_illustrations/Rabat/1775865430897-hz5t79e38xk-compressed.jpg' : city.illustration_url; return { id: city.id,")
  if(id.endsWith('/views/MapJourneyScreen.tsx'))return code.replace('/assets/intro_caracter.gif','/assets/intro_caracter.webp').replace('/assets/audios/cities/Rabat/','/audio/')
- if(id.endsWith('/contexts/AudioContext.tsx'))return code.replace('/audio/background-theme.mp3','/audio/intro_music.mp3').replace('musicEnabled: true','musicEnabled: false')
+ if(id.endsWith('/contexts/AudioContext.tsx'))return code.replace('musicEnabled: true','musicEnabled: false')
  }},...cfg.plugins]};
 });

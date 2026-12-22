@@ -2,7 +2,7 @@
  * AudioContext - Fournit un état global pour les réglages audio.
  */
 
-import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { useSupabaseSettings, useSupabaseProfile, useAuth } from '../hooks/useSupabase';
 
 export interface AudioSettings {
@@ -26,7 +26,6 @@ const SOUND_FILES: Record<SoundType, string> = {
   whoosh:  '/audio/whoosh.mp3',
 };
 
-const BACKGROUND_MUSIC = '/audio/background-theme.mp3';
 const STORAGE_KEY = 'voyage_audio_settings';
 
 const DEFAULT_SETTINGS: AudioSettings = {
@@ -48,6 +47,7 @@ function loadSettings(): AudioSettings {
 }
 
 interface AudioContextType {
+  musicAllowed: boolean;
   settings: AudioSettings;
   updateSettings: (patch: Partial<AudioSettings>) => void;
   playSound: (type: SoundType) => void;
@@ -78,7 +78,6 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const { profile, loading: profileLoading, updateProfile } = useSupabaseProfile(session?.user?.id);
   const [settings, setSettings] = useState<AudioSettings>(loadSettings);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const musicRef = useRef<HTMLAudioElement | null>(null);
 
   const openSettings = useCallback(() => setIsSettingsOpen(true), []);
   const closeSettings = useCallback(() => setIsSettingsOpen(false), []);
@@ -94,34 +93,6 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
   }, [settings]);
-
-  // Handle Background Music
-  useEffect(() => {
-    const globalAudio = getSetting('audio_settings');
-    const globalMusicEnabled = globalAudio?.musicEnabled ?? true;
-    const isActuallyEnabled = settings.musicEnabled && globalMusicEnabled;
-
-    if (!musicRef.current) {
-      musicRef.current = new Audio(BACKGROUND_MUSIC);
-      musicRef.current.loop = true;
-    }
-
-    if (isActuallyEnabled) {
-      musicRef.current.volume = (settings.musicVolume / 100) * (settings.masterVolume / 100);
-      musicRef.current.play().catch(() => {
-        // Autoplay might be blocked until user interaction
-        const playOnInteraction = () => {
-          if (settings.musicEnabled && globalMusicEnabled) {
-            musicRef.current?.play().catch(() => {});
-          }
-          window.removeEventListener('click', playOnInteraction);
-        };
-        window.addEventListener('click', playOnInteraction);
-      });
-    } else {
-      musicRef.current.pause();
-    }
-  }, [settings.musicEnabled, settings.musicVolume, settings.masterVolume, globalSettingsLoading]);
 
   const playSound = useCallback((type: SoundType) => {
     const globalAudio = getSetting('audio_settings');
@@ -159,6 +130,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AudioContext.Provider value={{ 
+      musicAllowed: getSetting("audio_settings")?.musicEnabled ?? true,
       settings, 
       updateSettings, 
       playSound, 

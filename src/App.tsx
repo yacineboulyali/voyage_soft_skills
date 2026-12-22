@@ -272,12 +272,7 @@ export default function App() {
       introAudioRef.current = new Audio('/audio/intro_music.mp3');
       introAudioRef.current.loop = true;
       
-      const playAudio = () => {
-        introAudioRef.current?.play().catch(() => {
-          window.addEventListener('click', playAudio, { once: true });
-        });
-      };
-      playAudio();
+      introAudioRef.current.volume = 0;
     }
 
     return () => {
@@ -289,7 +284,7 @@ export default function App() {
     };
   }, []);
 
-  const { settings } = useAudio();
+  const { settings, musicAllowed } = useAudio();
   
   const [talking,setTalking]=useState(false);
   useEffect(()=>{
@@ -300,31 +295,37 @@ export default function App() {
   // Sync volume based on screen changes without restarting
   useEffect(() => {
     if (introAudioRef.current) {
-      const isIntroScreen = [Screen.Splash, Screen.Welcome, Screen.Login, Screen.Register].includes(currentScreen);
-      const baseVolume = isIntroScreen ? 0.6 : 0.05;
+      // Keep one continuous track. Leave space for spoken prompts and exercise effects.
+      const baseVolume = currentScreen === Screen.Challenge ? 0.04
+        : currentScreen === Screen.CinematicIntro ? 0.08 : 0.18;
       
-      if (settings.musicEnabled) {
+      if (musicAllowed && settings.musicEnabled && currentScreen !== Screen.Splash) {
         const music=introAudioRef.current;
         const start=performance.now(), from=music.volume;
         const to=baseVolume * settings.musicVolume * settings.masterVolume / 10000 * (talking ? .25 : 1);
         let frame=0;
         function fade(now:number){
-          const k=Math.max(0,Math.min(1,(now-start)/(talking?150:450)));
+          const k=Math.max(0,Math.min(1,(now-start)/(talking?150:to<from?350:750)));
           music.volume=from+(to-from)*k*k*(3-2*k);
           if(k<1)frame=requestAnimationFrame(fade);
         }
         frame=requestAnimationFrame(fade);
-        // Play if it was paused but should be playing
-        if (introAudioRef.current.paused) {
-          introAudioRef.current.play().catch(() => {});
-        }
-        return ()=>cancelAnimationFrame(frame);
+        let active=true;
+        const resume=()=>music.play().catch(()=>{
+          if(active) window.addEventListener('click',resume,{once:true});
+        });
+        if(music.paused)resume();
+        return ()=>{
+          active=false;
+          window.removeEventListener('click',resume);
+          cancelAnimationFrame(frame);
+        };
       } else {
         introAudioRef.current.volume = 0;
         introAudioRef.current.pause();
       }
     }
-  }, [currentScreen, settings.musicVolume, settings.musicEnabled, settings.masterVolume, talking]);
+  }, [currentScreen, musicAllowed, settings.musicVolume, settings.musicEnabled, settings.masterVolume, talking]);
 
   /** Navigate to Challenge. */
   const goToChallenge = () => {
